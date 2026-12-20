@@ -9,7 +9,7 @@ engines against a wide, snowflake-shaped schema.
 | [`catalog`](catalog/README.md) | `db.json` and `model/en/model.json` of the TPC-DS database for DuckDB | Maven artifact `ai.koryki.tpcds:koryki-tpcds-catalog` |
 | `duckdb` | the prebuilt `tpcds.duckdb`: scale factor 1 with every dimension whole and a sample of the facts (about 35 MB) | Maven artifact `ai.koryki.tpcds:koryki-tpcds-duckdb` |
 
-## The database
+## The Database
 
 24 tables: seven fact tables (store, catalog and web sales and returns, plus inventory) and 17
 dimensions. The `duckdb` module carries **scale factor 1 with every dimension whole and a sample of
