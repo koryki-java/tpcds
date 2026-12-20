@@ -26,7 +26,8 @@ import java.sql.Statement;
 
 /**
  * Builds the TPC-DS DuckDB database with the {@code dsdgen} function of DuckDB's {@code tpcds}
- * extension. Run through the {@code buildDatabase} and {@code updateDatabase} tasks.
+ * extension. Run through the {@code restoreData} task (scripts/restore-data.sh); the committed file
+ * is a sample of its scale factor 1 output, see {@link SampleDatabase}.
  *
  * <p>The extension is not linked into the driver and is fetched on first use. That happens here, at
  * build time, and never when the committed file is read. The data is deterministic: the same scale

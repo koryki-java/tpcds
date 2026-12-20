@@ -7,23 +7,29 @@ engines against a wide, snowflake-shaped schema.
 | Module | Holds | Consumed as |
 |---|---|---|
 | [`catalog`](catalog/README.md) | `db.json` and `model/en/model.json` of the TPC-DS database for DuckDB | Maven artifact `ai.koryki.tpcds:koryki-tpcds-catalog` |
-| `duckdb` | the prebuilt `tpcds.duckdb`, generated at scale factor 0.1 (about 38 MB) | Maven artifact `ai.koryki.tpcds:koryki-tpcds-duckdb` |
+| `duckdb` | the prebuilt `tpcds.duckdb`: scale factor 1 with every dimension whole and a sample of the facts (about 35 MB) | Maven artifact `ai.koryki.tpcds:koryki-tpcds-duckdb` |
 
 ## The database
 
 24 tables: seven fact tables (store, catalog and web sales and returns, plus inventory) and 17
-dimensions. The `duckdb` module carries the data at scale factor **0.1**, about 10 percent of the
-standard 1 GB data set (288,000 store sales, 10,000 customers, 1,800 items): small enough to travel
-in a jar and to fit a Cloud Run container, large enough for grouped questions to have something to
-group. DuckDB's
-`dsdgen` generates it, deterministically:
+dimensions. The `duckdb` module carries **scale factor 1 with every dimension whole and a sample of
+the facts**: every 29th ticket and order (about 99,000 store sales lines), 12 stores, 5
+warehouses, 6 call centers, 100,000 customers, 18,000 items, inventory every 28 days. About 35 MB,
+17 MB inside the jar: small enough to travel in a jar and an image, large enough for grouped
+questions to have something to group.
+
+Why not a smaller scale factor: below 1, `dsdgen` shrinks the dimensions too, and at 0.1 there is
+a single store, warehouse and call center, so every question per store has one row. The sample
+keeps a ticket or order whole and every return with its sale; customer_demographics keeps the rows
+some table refers to. It is cut from the scale factor 1 file, deterministically:
 
 ```bash
-./gradlew :duckdb:updateDatabase                       # rebuild the committed file
-./gradlew :duckdb:updateDatabase -Pkoryki.tpcds.sf=1   # another scale factor, e.g. for a local run
+scripts/restore-data.sh                  # data/sf1/tpcds.duckdb, the source (once)
+./gradlew :duckdb:updateDatabase         # rebuild the committed file from it
+./gradlew :duckdb:updateDatabase -Pkoryki.tpcds.sample.every=10 -Pkoryki.tpcds.sample.inventoryDays=7
 ```
 
-The build fetches DuckDB's `tpcds` extension once; reading the committed file needs no network. A
+`restore-data.sh` fetches DuckDB's `tpcds` extension once; reading the committed file needs no network. A
 file beyond this size does not belong in this repository. The standard data set lives in the
 git-ignored `data/` directory and is recreated by script on any machine:
 
@@ -42,7 +48,7 @@ Three places, by size, and nothing large is ever committed:
 
 | What | Where | Size |
 |---|---|---|
-| catalog (`db.json`, `model.json`) and the scale factor 0.1 database | the two jars, from Maven | 38 MB |
+| catalog (`db.json`, `model.json`) and the sampled database | the two jars, from Maven | 35 MB |
 | scale factor 1 database | `data/sf1/tpcds.duckdb` locally (git-ignored); a Cloud Storage bucket in production | 315 MB |
 | the service | one Cloud Run service per application (`koryki-java/demosrv`), which opens whichever file it is told to | |
 
