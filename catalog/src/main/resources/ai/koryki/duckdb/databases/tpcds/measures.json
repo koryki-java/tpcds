@@ -1,357 +1,397 @@
 {
-  "tables": {
-    "store_sales": [
-      {
-        "name": "revenue",
-        "label": "Revenue",
-        "description": "What the customers paid for the store sales lines, after discounts, before tax",
-        "expression": "sum(ss_net_paid)",
-        "concept": {
-          "typeFamily": "DECIMAL"
+  "tables": [
+    {
+      "table": "store_sales",
+      "fact": true,
+      "measures": [
+        {
+          "name": "revenue",
+          "label": "Revenue",
+          "description": "What the customers paid for the store sales lines, after discounts, before tax",
+          "expression": "sum(ss_net_paid)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "total_sales",
+          "label": "Total sales",
+          "description": "Sales price times quantity of the store sales lines, before coupons",
+          "expression": "sum(ss_ext_sales_price)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "total_profit",
+          "label": "Total profit",
+          "description": "Net profit of the store sales lines",
+          "expression": "sum(ss_net_profit)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "total_quantity",
+          "label": "Units sold",
+          "expression": "sum(ss_quantity)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "tickets",
+          "label": "Tickets",
+          "description": "Number of distinct sales tickets (store visits with a purchase)",
+          "expression": "count_distinct(ss_ticket_number)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "avg_ticket_value",
+          "label": "Average ticket value",
+          "description": "Revenue per ticket: revenue divided by the number of tickets",
+          "expression": "to_double(agg(store_sales.revenue)) / agg(store_sales.tickets)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
         }
-      },
-      {
-        "name": "total_sales",
-        "label": "Total sales",
-        "description": "Sales price times quantity of the store sales lines, before coupons",
-        "expression": "sum(ss_ext_sales_price)",
-        "concept": {
-          "typeFamily": "DECIMAL"
+      ]
+    },
+    {
+      "table": "catalog_sales",
+      "fact": true,
+      "measures": [
+        {
+          "name": "revenue",
+          "label": "Revenue",
+          "description": "What the customers paid for the catalog sales lines, after discounts, before tax and shipping",
+          "expression": "sum(cs_net_paid)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "total_sales",
+          "label": "Total sales",
+          "description": "Sales price times quantity of the catalog sales lines, before coupons",
+          "expression": "sum(cs_ext_sales_price)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "total_profit",
+          "label": "Total profit",
+          "description": "Net profit of the catalog sales lines",
+          "expression": "sum(cs_net_profit)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "total_quantity",
+          "label": "Units sold",
+          "expression": "sum(cs_quantity)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "orders",
+          "label": "Orders",
+          "description": "Number of distinct catalog orders",
+          "expression": "count_distinct(cs_order_number)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "shipping_cost",
+          "label": "Shipping cost",
+          "expression": "sum(cs_ext_ship_cost)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "avg_order_value",
+          "label": "Average order value",
+          "description": "Revenue per order: revenue divided by the number of orders",
+          "expression": "to_double(agg(catalog_sales.revenue)) / agg(catalog_sales.orders)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
         }
-      },
-      {
-        "name": "total_profit",
-        "label": "Total profit",
-        "description": "Net profit of the store sales lines",
-        "expression": "sum(ss_net_profit)",
-        "concept": {
-          "typeFamily": "DECIMAL"
+      ]
+    },
+    {
+      "table": "web_sales",
+      "fact": true,
+      "measures": [
+        {
+          "name": "revenue",
+          "label": "Revenue",
+          "description": "What the customers paid for the web sales lines, after discounts, before tax and shipping",
+          "expression": "sum(ws_net_paid)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "total_sales",
+          "label": "Total sales",
+          "description": "Sales price times quantity of the web sales lines, before coupons",
+          "expression": "sum(ws_ext_sales_price)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "total_profit",
+          "label": "Total profit",
+          "description": "Net profit of the web sales lines",
+          "expression": "sum(ws_net_profit)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "total_quantity",
+          "label": "Units sold",
+          "expression": "sum(ws_quantity)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "orders",
+          "label": "Orders",
+          "description": "Number of distinct web orders",
+          "expression": "count_distinct(ws_order_number)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "shipping_cost",
+          "label": "Shipping cost",
+          "expression": "sum(ws_ext_ship_cost)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "avg_order_value",
+          "label": "Average order value",
+          "description": "Revenue per order: revenue divided by the number of orders",
+          "expression": "to_double(agg(web_sales.revenue)) / agg(web_sales.orders)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
         }
-      },
-      {
-        "name": "total_quantity",
-        "label": "Units sold",
-        "expression": "sum(ss_quantity)",
-        "concept": {
-          "typeFamily": "INTEGER"
+      ]
+    },
+    {
+      "table": "store_returns",
+      "fact": true,
+      "measures": [
+        {
+          "name": "refunded",
+          "label": "Refunded",
+          "description": "The amount refunded for store returns",
+          "expression": "sum(sr_return_amt)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "returned_quantity",
+          "label": "Units returned",
+          "expression": "sum(sr_return_quantity)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "returns",
+          "label": "Returns",
+          "description": "Number of returned store lines",
+          "expression": "count(sr_item_sk)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "net_loss",
+          "label": "Net loss",
+          "description": "What the store returns cost the company",
+          "expression": "sum(sr_net_loss)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
         }
-      },
-      {
-        "name": "tickets",
-        "label": "Tickets",
-        "description": "Number of distinct sales tickets (store visits with a purchase)",
-        "expression": "count_distinct(ss_ticket_number)",
-        "concept": {
-          "typeFamily": "INTEGER"
+      ]
+    },
+    {
+      "table": "catalog_returns",
+      "fact": true,
+      "measures": [
+        {
+          "name": "refunded",
+          "label": "Refunded",
+          "description": "The amount refunded for catalog returns",
+          "expression": "sum(cr_return_amount)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "returned_quantity",
+          "label": "Units returned",
+          "expression": "sum(cr_return_quantity)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "returns",
+          "label": "Returns",
+          "description": "Number of returned catalog lines",
+          "expression": "count(cr_item_sk)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "net_loss",
+          "label": "Net loss",
+          "description": "What the catalog returns cost the company",
+          "expression": "sum(cr_net_loss)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
         }
-      },
-      {
-        "name": "avg_ticket_value",
-        "label": "Average ticket value",
-        "description": "Revenue per ticket: revenue divided by the number of tickets",
-        "expression": "to_double(agg(store_sales.revenue)) / agg(store_sales.tickets)",
-        "concept": {
-          "typeFamily": "DECIMAL"
+      ]
+    },
+    {
+      "table": "web_returns",
+      "fact": true,
+      "measures": [
+        {
+          "name": "refunded",
+          "label": "Refunded",
+          "description": "The amount refunded for web returns",
+          "expression": "sum(wr_return_amt)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
+        },
+        {
+          "name": "returned_quantity",
+          "label": "Units returned",
+          "expression": "sum(wr_return_quantity)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "returns",
+          "label": "Returns",
+          "description": "Number of returned web lines",
+          "expression": "count(wr_item_sk)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "net_loss",
+          "label": "Net loss",
+          "description": "What the web returns cost the company",
+          "expression": "sum(wr_net_loss)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
         }
-      }
-    ],
-    "catalog_sales": [
-      {
-        "name": "revenue",
-        "label": "Revenue",
-        "description": "What the customers paid for the catalog sales lines, after discounts, before tax and shipping",
-        "expression": "sum(cs_net_paid)",
-        "concept": {
-          "typeFamily": "DECIMAL"
+      ]
+    },
+    {
+      "table": "inventory",
+      "fact": true,
+      "measures": [
+        {
+          "name": "units_on_hand",
+          "label": "Units on hand",
+          "description": "Units counted on hand, summed over every inventory count in the query: filter to one date for a stock level",
+          "expression": "sum(inv_quantity_on_hand)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
         }
-      },
-      {
-        "name": "total_sales",
-        "label": "Total sales",
-        "description": "Sales price times quantity of the catalog sales lines, before coupons",
-        "expression": "sum(cs_ext_sales_price)",
-        "concept": {
-          "typeFamily": "DECIMAL"
+      ]
+    },
+    {
+      "table": "store",
+      "measures": [
+        {
+          "name": "total_employees",
+          "label": "Employees",
+          "description": "Employees of the stores, each store counted once however many sales it has",
+          "expression": "sum(s_number_employees)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
+        },
+        {
+          "name": "floor_space",
+          "label": "Floor space",
+          "description": "Selling space of the stores in square feet, each store counted once",
+          "expression": "sum(s_floor_space)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
         }
-      },
-      {
-        "name": "total_profit",
-        "label": "Total profit",
-        "description": "Net profit of the catalog sales lines",
-        "expression": "sum(cs_net_profit)",
-        "concept": {
-          "typeFamily": "DECIMAL"
+      ]
+    },
+    {
+      "table": "customer",
+      "measures": [
+        {
+          "name": "customers",
+          "label": "Customers",
+          "description": "Number of customers, each counted once",
+          "expression": "count(c_customer_sk)"
         }
-      },
-      {
-        "name": "total_quantity",
-        "label": "Units sold",
-        "expression": "sum(cs_quantity)",
-        "concept": {
-          "typeFamily": "INTEGER"
+      ]
+    },
+    {
+      "table": "item",
+      "measures": [
+        {
+          "name": "products",
+          "label": "Products",
+          "description": "Number of distinct products: an item kept in several versions counts once",
+          "expression": "count_distinct(i_item_id)",
+          "concept": {
+            "typeFamily": "INTEGER"
+          }
         }
-      },
-      {
-        "name": "orders",
-        "label": "Orders",
-        "description": "Number of distinct catalog orders",
-        "expression": "count_distinct(cs_order_number)",
-        "concept": {
-          "typeFamily": "INTEGER"
+      ]
+    },
+    {
+      "table": "promotion",
+      "measures": [
+        {
+          "name": "promotion_cost",
+          "label": "Promotion cost",
+          "description": "Cost of the promotions, each counted once",
+          "expression": "sum(p_cost)",
+          "concept": {
+            "typeFamily": "DECIMAL"
+          }
         }
-      },
-      {
-        "name": "shipping_cost",
-        "label": "Shipping cost",
-        "expression": "sum(cs_ext_ship_cost)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      },
-      {
-        "name": "avg_order_value",
-        "label": "Average order value",
-        "description": "Revenue per order: revenue divided by the number of orders",
-        "expression": "to_double(agg(catalog_sales.revenue)) / agg(catalog_sales.orders)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      }
-    ],
-    "web_sales": [
-      {
-        "name": "revenue",
-        "label": "Revenue",
-        "description": "What the customers paid for the web sales lines, after discounts, before tax and shipping",
-        "expression": "sum(ws_net_paid)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      },
-      {
-        "name": "total_sales",
-        "label": "Total sales",
-        "description": "Sales price times quantity of the web sales lines, before coupons",
-        "expression": "sum(ws_ext_sales_price)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      },
-      {
-        "name": "total_profit",
-        "label": "Total profit",
-        "description": "Net profit of the web sales lines",
-        "expression": "sum(ws_net_profit)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      },
-      {
-        "name": "total_quantity",
-        "label": "Units sold",
-        "expression": "sum(ws_quantity)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      },
-      {
-        "name": "orders",
-        "label": "Orders",
-        "description": "Number of distinct web orders",
-        "expression": "count_distinct(ws_order_number)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      },
-      {
-        "name": "shipping_cost",
-        "label": "Shipping cost",
-        "expression": "sum(ws_ext_ship_cost)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      },
-      {
-        "name": "avg_order_value",
-        "label": "Average order value",
-        "description": "Revenue per order: revenue divided by the number of orders",
-        "expression": "to_double(agg(web_sales.revenue)) / agg(web_sales.orders)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      }
-    ],
-    "store_returns": [
-      {
-        "name": "refunded",
-        "label": "Refunded",
-        "description": "The amount refunded for store returns",
-        "expression": "sum(sr_return_amt)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      },
-      {
-        "name": "returned_quantity",
-        "label": "Units returned",
-        "expression": "sum(sr_return_quantity)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      },
-      {
-        "name": "returns",
-        "label": "Returns",
-        "description": "Number of returned store lines",
-        "expression": "count(sr_item_sk)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      },
-      {
-        "name": "net_loss",
-        "label": "Net loss",
-        "description": "What the store returns cost the company",
-        "expression": "sum(sr_net_loss)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      }
-    ],
-    "catalog_returns": [
-      {
-        "name": "refunded",
-        "label": "Refunded",
-        "description": "The amount refunded for catalog returns",
-        "expression": "sum(cr_return_amount)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      },
-      {
-        "name": "returned_quantity",
-        "label": "Units returned",
-        "expression": "sum(cr_return_quantity)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      },
-      {
-        "name": "returns",
-        "label": "Returns",
-        "description": "Number of returned catalog lines",
-        "expression": "count(cr_item_sk)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      },
-      {
-        "name": "net_loss",
-        "label": "Net loss",
-        "description": "What the catalog returns cost the company",
-        "expression": "sum(cr_net_loss)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      }
-    ],
-    "web_returns": [
-      {
-        "name": "refunded",
-        "label": "Refunded",
-        "description": "The amount refunded for web returns",
-        "expression": "sum(wr_return_amt)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      },
-      {
-        "name": "returned_quantity",
-        "label": "Units returned",
-        "expression": "sum(wr_return_quantity)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      },
-      {
-        "name": "returns",
-        "label": "Returns",
-        "description": "Number of returned web lines",
-        "expression": "count(wr_item_sk)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      },
-      {
-        "name": "net_loss",
-        "label": "Net loss",
-        "description": "What the web returns cost the company",
-        "expression": "sum(wr_net_loss)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      }
-    ],
-    "inventory": [
-      {
-        "name": "units_on_hand",
-        "label": "Units on hand",
-        "description": "Units counted on hand, summed over every inventory count in the query: filter to one date for a stock level",
-        "expression": "sum(inv_quantity_on_hand)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      }
-    ],
-    "store": [
-      {
-        "name": "total_employees",
-        "label": "Employees",
-        "description": "Employees of the stores, each store counted once however many sales it has",
-        "expression": "sum(s_number_employees)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      },
-      {
-        "name": "floor_space",
-        "label": "Floor space",
-        "description": "Selling space of the stores in square feet, each store counted once",
-        "expression": "sum(s_floor_space)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      }
-    ],
-    "customer": [
-      {
-        "name": "customers",
-        "label": "Customers",
-        "description": "Number of customers, each counted once",
-        "expression": "count(c_customer_sk)"
-      }
-    ],
-    "item": [
-      {
-        "name": "products",
-        "label": "Products",
-        "description": "Number of distinct products: an item kept in several versions counts once",
-        "expression": "count_distinct(i_item_id)",
-        "concept": {
-          "typeFamily": "INTEGER"
-        }
-      }
-    ],
-    "promotion": [
-      {
-        "name": "promotion_cost",
-        "label": "Promotion cost",
-        "description": "Cost of the promotions, each counted once",
-        "expression": "sum(p_cost)",
-        "concept": {
-          "typeFamily": "DECIMAL"
-        }
-      }
-    ]
-  }
+      ]
+    }
+  ]
 }
