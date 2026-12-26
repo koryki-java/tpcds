@@ -1,0 +1,216 @@
+{
+  "tables": {
+    "store_sales": [
+      {
+        "name": "revenue",
+        "label": "Umsatz",
+        "description": "Was die Kunden für die Filialverkäufe bezahlt haben, nach Rabatt und Gutscheinen, vor Steuer"
+      },
+      {
+        "name": "total_sales",
+        "label": "Verkaufswert",
+        "description": "Verkaufspreis mal Stückzahl der Filialverkäufe, vor Gutscheinen"
+      },
+      {
+        "name": "total_profit",
+        "label": "Gewinn",
+        "description": "Gewinn der Filialverkäufe: Umsatz minus Einkaufswert"
+      },
+      {
+        "name": "total_quantity",
+        "label": "Verkaufte Stück",
+        "description": "In den Filialverkäufen verkaufte Stückzahl"
+      },
+      {
+        "name": "tickets",
+        "label": "Kassenbons",
+        "description": "Anzahl der verschiedenen Kassenbons (Einkäufe in einer Filiale)"
+      },
+      {
+        "name": "avg_ticket_value",
+        "label": "Durchschnittlicher Bon",
+        "description": "Umsatz je Kassenbon: Umsatz geteilt durch die Zahl der Kassenbons"
+      }
+    ],
+    "catalog_sales": [
+      {
+        "name": "revenue",
+        "label": "Umsatz",
+        "description": "Was die Kunden für die Katalogverkäufe bezahlt haben, nach Rabatt und Gutscheinen, vor Steuer und Versand"
+      },
+      {
+        "name": "total_sales",
+        "label": "Verkaufswert",
+        "description": "Verkaufspreis mal Stückzahl der Katalogverkäufe, vor Gutscheinen"
+      },
+      {
+        "name": "total_profit",
+        "label": "Gewinn",
+        "description": "Gewinn der Katalogverkäufe: Umsatz minus Einkaufswert"
+      },
+      {
+        "name": "total_quantity",
+        "label": "Verkaufte Stück",
+        "description": "In den Katalogverkäufen verkaufte Stückzahl"
+      },
+      {
+        "name": "orders",
+        "label": "Bestellungen",
+        "description": "Anzahl der verschiedenen Katalogbestellungen"
+      },
+      {
+        "name": "shipping_cost",
+        "label": "Versandkosten",
+        "description": "Was der Versand der Katalogverkäufe gekostet hat"
+      },
+      {
+        "name": "avg_order_value",
+        "label": "Durchschnittlicher Bestellwert",
+        "description": "Umsatz je Bestellung: Umsatz geteilt durch die Zahl der Bestellungen"
+      }
+    ],
+    "web_sales": [
+      {
+        "name": "revenue",
+        "label": "Umsatz",
+        "description": "Was die Kunden für die Webverkäufe bezahlt haben, nach Rabatt und Gutscheinen, vor Steuer und Versand"
+      },
+      {
+        "name": "total_sales",
+        "label": "Verkaufswert",
+        "description": "Verkaufspreis mal Stückzahl der Webverkäufe, vor Gutscheinen"
+      },
+      {
+        "name": "total_profit",
+        "label": "Gewinn",
+        "description": "Gewinn der Webverkäufe: Umsatz minus Einkaufswert"
+      },
+      {
+        "name": "total_quantity",
+        "label": "Verkaufte Stück",
+        "description": "In den Webverkäufen verkaufte Stückzahl"
+      },
+      {
+        "name": "orders",
+        "label": "Bestellungen",
+        "description": "Anzahl der verschiedenen Webbestellungen"
+      },
+      {
+        "name": "shipping_cost",
+        "label": "Versandkosten",
+        "description": "Was der Versand der Webverkäufe gekostet hat"
+      },
+      {
+        "name": "avg_order_value",
+        "label": "Durchschnittlicher Bestellwert",
+        "description": "Umsatz je Bestellung: Umsatz geteilt durch die Zahl der Bestellungen"
+      }
+    ],
+    "store_returns": [
+      {
+        "name": "refunded",
+        "label": "Erstattungen",
+        "description": "Für Filialretouren erstatteter Betrag, vor Steuer"
+      },
+      {
+        "name": "returned_quantity",
+        "label": "Zurückgegebene Stück",
+        "description": "In den Filialretouren zurückgegebene Stückzahl"
+      },
+      {
+        "name": "returns",
+        "label": "Retouren",
+        "description": "Anzahl der Zeilen der Filialretouren"
+      },
+      {
+        "name": "net_loss",
+        "label": "Verlust",
+        "description": "Was die Filialretouren die Firma gekostet haben: Rückversand, Steuer und Gebühr, ohne die Erstattung selbst"
+      }
+    ],
+    "catalog_returns": [
+      {
+        "name": "refunded",
+        "label": "Erstattungen",
+        "description": "Für Katalogretouren erstatteter Betrag, vor Steuer"
+      },
+      {
+        "name": "returned_quantity",
+        "label": "Zurückgegebene Stück",
+        "description": "In den Katalogretouren zurückgegebene Stückzahl"
+      },
+      {
+        "name": "returns",
+        "label": "Retouren",
+        "description": "Anzahl der Zeilen der Katalogretouren"
+      },
+      {
+        "name": "net_loss",
+        "label": "Verlust",
+        "description": "Was die Katalogretouren die Firma gekostet haben: Rückversand, Steuer und Gebühr, ohne die Erstattung selbst"
+      }
+    ],
+    "web_returns": [
+      {
+        "name": "refunded",
+        "label": "Erstattungen",
+        "description": "Für Webretouren erstatteter Betrag, vor Steuer"
+      },
+      {
+        "name": "returned_quantity",
+        "label": "Zurückgegebene Stück",
+        "description": "In den Webretouren zurückgegebene Stückzahl"
+      },
+      {
+        "name": "returns",
+        "label": "Retouren",
+        "description": "Anzahl der Zeilen der Webretouren"
+      },
+      {
+        "name": "net_loss",
+        "label": "Verlust",
+        "description": "Was die Webretouren die Firma gekostet haben: Rückversand, Steuer und Gebühr, ohne die Erstattung selbst"
+      }
+    ],
+    "inventory": [
+      {
+        "name": "units_on_hand",
+        "label": "Bestand",
+        "description": "Gezählte Stückzahl, summiert über alle Zählungen der Abfrage: für einen Bestand auf einen Tag einschränken"
+      }
+    ],
+    "store": [
+      {
+        "name": "total_employees",
+        "label": "Beschäftigte",
+        "description": "Beschäftigte der Filialen, jede Zeile der Filialtabelle einmal gezählt, egal wie viele Verkäufe sie hat; eine Filiale mit mehreren Versionen zählt je Version"
+      },
+      {
+        "name": "floor_space",
+        "label": "Verkaufsfläche",
+        "description": "Fläche der Filialen in Quadratfuß, jede Zeile der Filialtabelle einmal gezählt; eine Filiale mit mehreren Versionen zählt je Version"
+      }
+    ],
+    "customer": [
+      {
+        "name": "customers",
+        "label": "Kunden",
+        "description": "Anzahl der Kunden, jeder einmal gezählt"
+      }
+    ],
+    "item": [
+      {
+        "name": "products",
+        "label": "Produkte",
+        "description": "Anzahl der verschiedenen Produkte: ein Artikel mit mehreren Versionen zählt einmal"
+      }
+    ],
+    "promotion": [
+      {
+        "name": "promotion_cost",
+        "label": "Aktionskosten",
+        "description": "Kosten der Werbeaktionen, jede einmal gezählt"
+      }
+    ]
+  }
+}
