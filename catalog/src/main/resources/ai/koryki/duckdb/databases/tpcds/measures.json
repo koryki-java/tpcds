@@ -31,6 +31,7 @@
       {
         "name": "total_quantity",
         "label": "Units sold",
+        "description": "Units sold over the store sales lines",
         "expression": "sum(ss_quantity)",
         "concept": {
           "typeFamily": "INTEGER"
@@ -86,6 +87,7 @@
       {
         "name": "total_quantity",
         "label": "Units sold",
+        "description": "Units sold over the catalog sales lines",
         "expression": "sum(cs_quantity)",
         "concept": {
           "typeFamily": "INTEGER"
@@ -103,6 +105,7 @@
       {
         "name": "shipping_cost",
         "label": "Shipping cost",
+        "description": "What shipping the catalog sales lines cost",
         "expression": "sum(cs_ext_ship_cost)",
         "concept": {
           "typeFamily": "DECIMAL"
@@ -149,6 +152,7 @@
       {
         "name": "total_quantity",
         "label": "Units sold",
+        "description": "Units sold over the web sales lines",
         "expression": "sum(ws_quantity)",
         "concept": {
           "typeFamily": "INTEGER"
@@ -166,6 +170,7 @@
       {
         "name": "shipping_cost",
         "label": "Shipping cost",
+        "description": "What shipping the web sales lines cost",
         "expression": "sum(ws_ext_ship_cost)",
         "concept": {
           "typeFamily": "DECIMAL"
@@ -194,6 +199,7 @@
       {
         "name": "returned_quantity",
         "label": "Units returned",
+        "description": "Units returned over the store returns lines",
         "expression": "sum(sr_return_quantity)",
         "concept": {
           "typeFamily": "INTEGER"
@@ -211,7 +217,7 @@
       {
         "name": "net_loss",
         "label": "Net loss",
-        "description": "What the store returns cost the company",
+        "description": "What the store returns cost the company: return shipping, tax and fee, without the refund itself",
         "expression": "sum(sr_net_loss)",
         "concept": {
           "typeFamily": "DECIMAL"
@@ -231,6 +237,7 @@
       {
         "name": "returned_quantity",
         "label": "Units returned",
+        "description": "Units returned over the catalog returns lines",
         "expression": "sum(cr_return_quantity)",
         "concept": {
           "typeFamily": "INTEGER"
@@ -248,7 +255,7 @@
       {
         "name": "net_loss",
         "label": "Net loss",
-        "description": "What the catalog returns cost the company",
+        "description": "What the catalog returns cost the company: return shipping, tax and fee, without the refund itself",
         "expression": "sum(cr_net_loss)",
         "concept": {
           "typeFamily": "DECIMAL"
@@ -268,6 +275,7 @@
       {
         "name": "returned_quantity",
         "label": "Units returned",
+        "description": "Units returned over the web returns lines",
         "expression": "sum(wr_return_quantity)",
         "concept": {
           "typeFamily": "INTEGER"
@@ -285,7 +293,7 @@
       {
         "name": "net_loss",
         "label": "Net loss",
-        "description": "What the web returns cost the company",
+        "description": "What the web returns cost the company: return shipping, tax and fee, without the refund itself",
         "expression": "sum(wr_net_loss)",
         "concept": {
           "typeFamily": "DECIMAL"
@@ -307,7 +315,7 @@
       {
         "name": "total_employees",
         "label": "Employees",
-        "description": "Employees of the stores, each store counted once however many sales it has",
+        "description": "Employees of the stores, each row of the store table counted once however many sales it has; a store with several versions counts once per version",
         "expression": "sum(s_number_employees)",
         "concept": {
           "typeFamily": "INTEGER"
@@ -316,7 +324,7 @@
       {
         "name": "floor_space",
         "label": "Floor space",
-        "description": "Selling space of the stores in square feet, each store counted once",
+        "description": "Floor space of the stores in square feet, each row of the store table counted once; a store with several versions counts once per version",
         "expression": "sum(s_floor_space)",
         "concept": {
           "typeFamily": "INTEGER"

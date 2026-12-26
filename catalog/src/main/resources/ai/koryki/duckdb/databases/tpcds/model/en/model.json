@@ -1,15 +1,15 @@
 {
-  "description" : "TPC-DS is the decision-support benchmark of the Transaction Processing Performance Council. It models a retailer that sells through three channels: physical stores, a mail-order catalog and a web site. Each channel has a sales table and a returns table, and one more fact table tracks inventory. Dimension tables describe dates, times, items, customers, stores and the other things a sale refers to. Every fact row is one line item of a sale (or return); line items of one order share a ticket number (store) or order number (catalog, web). Keys ending in _sk are surrogate keys that join facts to dimensions.",
+  "description" : "TPC-DS is the decision-support benchmark of the Transaction Processing Performance Council. It models a retailer that sells through three channels: stores, a mail-order catalog and web sites. Each channel has a table of sales and one of returns, and one more table holds the stock in the warehouses. The other tables describe what a sale refers to: days, times, items, customers, stores and so on. Every row of sales or returns is one item of a purchase; the items of one purchase share a ticket number (stores) or an order number (catalog, web). Columns ending in _sk are keys that lead to another table. The names, brands and descriptions are made up.",
   "entities" : [ {
     "attributes" : [ {
       "column" : "cc_call_center_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Call Center Id",
+      "comment" : "Code that stays the same over all versions of the row. Count distinct values of it to count things rather than versions.",
+      "label" : "Call center code",
       "name" : "call_center_id"
     }, {
       "column" : "cc_call_center_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Call Center",
+      "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
+      "label" : "Call center key",
       "name" : "call_center_sk"
     }, {
       "column" : "cc_city",
@@ -18,628 +18,628 @@
       "name" : "city"
     }, {
       "column" : "cc_class",
-      "comment" : "Size class of the call center, such as small, medium or large.",
-      "label" : "Class",
+      "comment" : "Size class of the call center: small, medium or large.",
+      "label" : "Size class",
       "name" : "class"
     }, {
       "column" : "cc_closed_date_sk",
-      "comment" : "Day the location closed. Foreign key to date_dim.",
-      "label" : "Closed Date",
+      "comment" : "Day it closed; empty while it is open. Refers to date_dim.",
+      "label" : "Closing date",
       "name" : "closed_date_sk"
     }, {
       "column" : "cc_company",
-      "comment" : "Identifier of the company.",
-      "label" : "Company",
+      "comment" : "Number of the company it belongs to.",
+      "label" : "Company number",
       "name" : "company"
     }, {
       "column" : "cc_company_name",
-      "comment" : "Name of the company.",
-      "label" : "Company Name",
+      "comment" : "Name of the company it belongs to.",
+      "label" : "Company name",
       "name" : "company_name"
     }, {
       "column" : "cc_country",
-      "comment" : "Country of the address.",
+      "comment" : "Country of the address, written out: United States.",
       "label" : "Country",
       "name" : "country"
     }, {
       "column" : "cc_county",
-      "comment" : "County of the address.",
+      "comment" : "County of the address, such as Williamson County.",
       "label" : "County",
       "name" : "county"
     }, {
       "column" : "cc_division",
-      "comment" : "Identifier of the division.",
-      "label" : "Division",
+      "comment" : "Number of the division it belongs to.",
+      "label" : "Division number",
       "name" : "division"
     }, {
       "column" : "cc_division_name",
-      "comment" : "Name of the division.",
-      "label" : "Division Name",
+      "comment" : "Name of the division it belongs to.",
+      "label" : "Division name",
       "name" : "division_name"
     }, {
       "column" : "cc_employees",
-      "comment" : "Number of employees.",
+      "comment" : "Number of people who work in the call center.",
       "label" : "Employees",
       "name" : "employees"
     }, {
       "column" : "cc_gmt_offset",
-      "comment" : "Offset of the local time from GMT in hours, for example -5.00.",
-      "label" : "Gmt Offset",
+      "comment" : "Difference between local time and Greenwich Mean Time in hours, such as -5.00 for the US East Coast.",
+      "label" : "Time zone offset",
       "name" : "gmt_offset"
     }, {
       "column" : "cc_hours",
-      "comment" : "Opening hours.",
-      "label" : "Hours",
+      "comment" : "Opening hours as text, such as 8AM-4PM.",
+      "label" : "Opening hours",
       "name" : "hours"
     }, {
       "column" : "cc_manager",
-      "comment" : "Name of the manager.",
+      "comment" : "Name of the person who runs it.",
       "label" : "Manager",
       "name" : "manager"
     }, {
       "column" : "cc_market_manager",
-      "comment" : "Name of the market manager.",
-      "label" : "Market Manager",
+      "comment" : "Name of the person responsible for its market.",
+      "label" : "Market manager",
       "name" : "market_manager"
     }, {
       "column" : "cc_mkt_class",
-      "comment" : "Class of the market.",
-      "label" : "Mkt Class",
+      "comment" : "Class of the market, a free text without a fixed set of values.",
+      "label" : "Market class",
       "name" : "mkt_class"
     }, {
       "column" : "cc_mkt_desc",
-      "comment" : "Description of the market.",
-      "label" : "Mkt Desc",
+      "comment" : "Description of the market, a free text.",
+      "label" : "Market description",
       "name" : "mkt_desc"
     }, {
       "column" : "cc_mkt_id",
-      "comment" : "Identifier of the market.",
-      "label" : "Mkt Id",
+      "comment" : "Number of the market it belongs to.",
+      "label" : "Market number",
       "name" : "mkt_id"
     }, {
       "column" : "cc_name",
-      "comment" : "Name.",
+      "comment" : "Name of the call center, a region such as NY Metro.",
       "label" : "Name",
       "name" : "name"
     }, {
       "column" : "cc_open_date_sk",
-      "comment" : "Day the location opened. Foreign key to date_dim.",
-      "label" : "Open Date",
+      "comment" : "Day it opened. Refers to date_dim.",
+      "label" : "Opening date",
       "name" : "open_date_sk"
     }, {
       "column" : "cc_rec_end_date",
       "comment" : "Last day this version of the row was valid; empty for the current version.",
-      "label" : "Rec End Date",
+      "label" : "Valid until",
       "name" : "rec_end_date"
     }, {
       "column" : "cc_rec_start_date",
       "comment" : "First day this version of the row was valid.",
-      "label" : "Rec Start Date",
+      "label" : "Valid from",
       "name" : "rec_start_date"
     }, {
       "column" : "cc_sq_ft",
-      "comment" : "Floor space in square feet.",
-      "label" : "Sq Ft",
+      "comment" : "Floor space of the call center in square feet.",
+      "label" : "Floor space",
       "name" : "sq_ft"
     }, {
       "column" : "cc_state",
-      "comment" : "Two-letter state code of the address.",
+      "comment" : "State of the address as its two-letter code, such as TN for Tennessee.",
       "label" : "State",
       "name" : "state"
     }, {
       "column" : "cc_street_name",
-      "comment" : "Street name of the address.",
-      "label" : "Street Name",
+      "comment" : "Name of the street, without its type and number.",
+      "label" : "Street name",
       "name" : "street_name"
     }, {
       "column" : "cc_street_number",
-      "comment" : "Street number of the address.",
-      "label" : "Street Number",
+      "comment" : "House number in the street.",
+      "label" : "Street number",
       "name" : "street_number"
     }, {
       "column" : "cc_street_type",
-      "comment" : "Street type of the address, such as Street, Avenue or Lane.",
-      "label" : "Street Type",
+      "comment" : "Type of the street, such as Avenue, Lane or Boulevard. One type can be written in several ways, such as Drive and Dr.",
+      "label" : "Street type",
       "name" : "street_type"
     }, {
       "column" : "cc_suite_number",
-      "comment" : "Suite or apartment number of the address.",
-      "label" : "Suite Number",
+      "comment" : "Suite or apartment in the building, such as Suite 150.",
+      "label" : "Suite",
       "name" : "suite_number"
     }, {
       "column" : "cc_tax_percentage",
-      "comment" : "Sales tax rate in percent.",
-      "label" : "Tax Percentage",
+      "comment" : "Sales tax rate as a fraction: 0.08 is 8 percent.",
+      "label" : "Sales tax rate",
       "name" : "tax_percentage"
     }, {
       "column" : "cc_zip",
-      "comment" : "Postal code of the address.",
-      "label" : "Zip",
+      "comment" : "Postal code of the address, five digits as text; leading zeros count.",
+      "label" : "Postal code",
       "name" : "zip"
     } ],
     "comment" : "A call center that takes catalog orders.",
-    "description" : "Call center dimension, versioned like items. Catalog sales and returns point to the call center that handled the order.",
-    "label" : "call_center",
+    "description" : "One row per version of a call center: call_center_id stays the same over the versions, rec_start_date and rec_end_date bound each. Catalog sales and returns refer to the call center that took the order.",
+    "label" : "Call center",
     "name" : "call_center",
     "table" : "call_center"
   }, {
     "attributes" : [ {
       "column" : "cp_catalog_number",
       "comment" : "Number of the catalog the page is in.",
-      "label" : "Catalog Number",
+      "label" : "Catalog number",
       "name" : "catalog_number"
     }, {
       "column" : "cp_catalog_page_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Catalog Page Id",
+      "comment" : "Code of 16 characters that names the row; there is one for every row.",
+      "label" : "Catalog page code",
       "name" : "catalog_page_id"
     }, {
       "column" : "cp_catalog_page_number",
       "comment" : "Number of the page inside its catalog.",
-      "label" : "Catalog Page Number",
+      "label" : "Page number",
       "name" : "catalog_page_number"
     }, {
       "column" : "cp_catalog_page_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Catalog Page",
+      "comment" : "Key of the row; other tables refer to it.",
+      "label" : "Catalog page key",
       "name" : "catalog_page_sk"
     }, {
       "column" : "cp_department",
-      "comment" : "Department the catalog page belongs to.",
+      "comment" : "Department the page belongs to; the same for every page of the data set.",
       "label" : "Department",
       "name" : "department"
     }, {
       "column" : "cp_description",
-      "comment" : "Description of the page.",
+      "comment" : "Description of the page, a free text.",
       "label" : "Description",
       "name" : "description"
     }, {
       "column" : "cp_end_date_sk",
-      "comment" : "Last day the row is valid or active. Foreign key to date_dim.",
-      "label" : "End Date",
+      "comment" : "Last day the catalog page is valid. Refers to date_dim.",
+      "label" : "End date",
       "name" : "end_date_sk"
     }, {
       "column" : "cp_start_date_sk",
-      "comment" : "First day the row is valid or active. Foreign key to date_dim.",
-      "label" : "Start Date",
+      "comment" : "First day the catalog page is valid. Refers to date_dim.",
+      "label" : "Start date",
       "name" : "start_date_sk"
     }, {
       "column" : "cp_type",
-      "comment" : "Type of the catalog: monthly, bi-annual or quarterly.",
-      "label" : "Type",
+      "comment" : "How often the catalog is published: monthly, quarterly or bi-annual.",
+      "label" : "Catalog type",
       "name" : "type"
     } ],
     "comment" : "A page of a printed catalog.",
-    "description" : "One page of one catalog, valid for a date range. Catalog sales and returns point to the page the item was ordered from.",
-    "label" : "catalog_page",
+    "description" : "One page of one catalog, valid from start_date to end_date. Catalog sales and returns refer to the page the item was ordered from.",
+    "label" : "Catalog page",
     "name" : "catalog_page",
     "table" : "catalog_page"
   }, {
     "attributes" : [ {
       "column" : "cr_call_center_sk",
-      "comment" : "The call center that took the order. Foreign key to call_center.",
-      "label" : "Call Center",
+      "comment" : "Call center that took the order. Refers to call_center.",
+      "label" : "Call center",
       "name" : "call_center_sk"
     }, {
       "column" : "cr_catalog_page_sk",
-      "comment" : "The catalog page the item was ordered from. Foreign key to catalog_page.",
-      "label" : "Catalog Page",
+      "comment" : "Catalog page the item was ordered from. Refers to catalog_page.",
+      "label" : "Catalog page",
       "name" : "catalog_page_sk"
     }, {
       "column" : "cr_fee",
-      "comment" : "Fee charged for processing the return.",
-      "label" : "Fee",
+      "comment" : "Fee for handling the return.",
+      "label" : "Return fee",
       "name" : "fee"
     }, {
       "column" : "cr_item_sk",
-      "comment" : "The item sold, returned or counted. Foreign key to item.",
+      "comment" : "Item the line is about. Refers to item.",
       "label" : "Item",
       "name" : "item_sk"
     }, {
       "column" : "cr_net_loss",
-      "comment" : "Loss on the returned line: refund plus fee plus shipping, less any money recovered.",
-      "label" : "Net Loss",
+      "comment" : "What the return cost the company: return shipping cost, tax and fee. The refund itself is not in it.",
+      "label" : "Net loss",
       "name" : "net_loss"
     }, {
       "column" : "cr_order_number",
-      "comment" : "Number of the order; all line items of one order share it. Together with item_sk it identifies a row.",
-      "label" : "Order Number",
+      "comment" : "Number of the order; the lines of one order share it. Together with the item it identifies the line.",
+      "label" : "Order number",
       "name" : "order_number"
     }, {
       "column" : "cr_reason_sk",
-      "comment" : "The reason for the return. Foreign key to reason.",
-      "label" : "Reason",
+      "comment" : "Reason the goods were returned for. Refers to reason.",
+      "label" : "Return reason",
       "name" : "reason_sk"
     }, {
       "column" : "cr_refunded_addr_sk",
-      "comment" : "Address of the customer who received the refund. Foreign key to customer_address.",
-      "label" : "Refunded Addr",
+      "comment" : "Address of the customer who got the money back. Refers to customer_address.",
+      "label" : "Refunded customer's address",
       "name" : "refunded_addr_sk"
     }, {
       "column" : "cr_refunded_cash",
-      "comment" : "Part of the refund paid out in cash.",
-      "label" : "Refunded Cash",
+      "comment" : "Part of the refund paid in cash.",
+      "label" : "Refunded in cash",
       "name" : "refunded_cash"
     }, {
       "column" : "cr_refunded_cdemo_sk",
-      "comment" : "Demographics of the customer who received the refund. Foreign key to customer_demographics.",
-      "label" : "Refunded Cdemo",
+      "comment" : "Profile of the customer who got the money back: gender, marital status, education and so on. Refers to customer_demographics.",
+      "label" : "Refunded customer's profile",
       "name" : "refunded_cdemo_sk"
     }, {
       "column" : "cr_refunded_customer_sk",
-      "comment" : "Customer who paid and received the refund. Foreign key to customer.",
-      "label" : "Refunded Customer",
+      "comment" : "Customer who got the money back. Refers to customer.",
+      "label" : "Refunded customer",
       "name" : "refunded_customer_sk"
     }, {
       "column" : "cr_refunded_hdemo_sk",
-      "comment" : "Household of the customer who received the refund. Foreign key to household_demographics.",
-      "label" : "Refunded Hdemo",
+      "comment" : "Household of the customer who got the money back: income, buying potential, vehicles. Refers to household_demographics.",
+      "label" : "Refunded customer's household",
       "name" : "refunded_hdemo_sk"
     }, {
       "column" : "cr_return_amount",
-      "comment" : "Amount refunded for the returned units, without tax.",
-      "label" : "Return Amount",
+      "comment" : "Amount refunded for the units, before tax: cash, card and credit together.",
+      "label" : "Refund",
       "name" : "return_amount"
     }, {
       "column" : "cr_return_amt_inc_tax",
-      "comment" : "Return amount plus tax.",
-      "label" : "Return Amt Inc Tax",
+      "comment" : "Refund plus its tax.",
+      "label" : "Refund with tax",
       "name" : "return_amt_inc_tax"
     }, {
       "column" : "cr_return_quantity",
-      "comment" : "Number of units returned.",
-      "label" : "Return Quantity",
+      "comment" : "Units returned on this line.",
+      "label" : "Units returned",
       "name" : "return_quantity"
     }, {
       "column" : "cr_return_ship_cost",
-      "comment" : "Cost of shipping the goods back.",
-      "label" : "Return Ship Cost",
+      "comment" : "What sending the goods back cost.",
+      "label" : "Return shipping cost",
       "name" : "return_ship_cost"
     }, {
       "column" : "cr_return_tax",
-      "comment" : "Tax refunded.",
-      "label" : "Return Tax",
+      "comment" : "Sales tax on the refund.",
+      "label" : "Tax refunded",
       "name" : "return_tax"
     }, {
       "column" : "cr_returned_date_sk",
-      "comment" : "Day the goods were returned. Foreign key to date_dim.",
-      "label" : "Returned Date",
+      "comment" : "Day the goods came back. Refers to date_dim.",
+      "label" : "Return date",
       "name" : "returned_date_sk"
     }, {
       "column" : "cr_returned_time_sk",
-      "comment" : "Time of day the goods were returned. Foreign key to time_dim.",
-      "label" : "Returned Time",
+      "comment" : "Time of day the goods came back. Refers to time_dim.",
+      "label" : "Return time",
       "name" : "returned_time_sk"
     }, {
       "column" : "cr_returning_addr_sk",
-      "comment" : "Address of the customer who sent the goods back. Foreign key to customer_address.",
-      "label" : "Returning Addr",
+      "comment" : "Address of the customer who sent the goods back. Refers to customer_address.",
+      "label" : "Returning customer's address",
       "name" : "returning_addr_sk"
     }, {
       "column" : "cr_returning_cdemo_sk",
-      "comment" : "Demographics of the customer who sent the goods back. Foreign key to customer_demographics.",
-      "label" : "Returning Cdemo",
+      "comment" : "Profile of the customer who sent the goods back: gender, marital status, education and so on. Refers to customer_demographics.",
+      "label" : "Returning customer's profile",
       "name" : "returning_cdemo_sk"
     }, {
       "column" : "cr_returning_customer_sk",
-      "comment" : "Customer who sent the goods back. Foreign key to customer.",
-      "label" : "Returning Customer",
+      "comment" : "Customer who sent the goods back; often another one than the refunded. Refers to customer.",
+      "label" : "Returning customer",
       "name" : "returning_customer_sk"
     }, {
       "column" : "cr_returning_hdemo_sk",
-      "comment" : "Household of the customer who sent the goods back. Foreign key to household_demographics.",
-      "label" : "Returning Hdemo",
+      "comment" : "Household of the customer who sent the goods back: income, buying potential, vehicles. Refers to household_demographics.",
+      "label" : "Returning customer's household",
       "name" : "returning_hdemo_sk"
     }, {
       "column" : "cr_reversed_charge",
       "comment" : "Part of the refund put back on the customer's card.",
-      "label" : "Reversed Charge",
+      "label" : "Refunded to the card",
       "name" : "reversed_charge"
     }, {
       "column" : "cr_ship_mode_sk",
-      "comment" : "How the goods are shipped. Foreign key to ship_mode.",
-      "label" : "Ship Mode",
+      "comment" : "How the goods were shipped back. Refers to ship_mode.",
+      "label" : "Shipping mode",
       "name" : "ship_mode_sk"
     }, {
       "column" : "cr_store_credit",
-      "comment" : "Part of the refund given as store credit.",
-      "label" : "Store Credit",
+      "comment" : "Part of the refund given as credit for another purchase.",
+      "label" : "Refunded as credit",
       "name" : "store_credit"
     }, {
       "column" : "cr_warehouse_sk",
-      "comment" : "The warehouse the goods ship from, or where stock is counted. Foreign key to warehouse.",
+      "comment" : "Warehouse the goods came back to. Refers to warehouse.",
       "label" : "Warehouse",
       "name" : "warehouse_sk"
     } ],
-    "comment" : "One line item returned from a catalog order.",
-    "description" : "Catalog channel returns fact. It belongs to the sale in catalog_sales with the same item and order number. The refunded customer is the one who paid and got the money back; the returning customer is the one who sent the goods back. They are often the same person.",
-    "label" : "catalog_returns",
+    "comment" : "One item returned from a catalog order.",
+    "description" : "One row per returned item of a catalog order, with the refund and what the return cost. It belongs to the row of catalog_sales with the same item and order number. The refunded customer got the money back, the returning customer sent the goods back; they are often two different people.",
+    "label" : "Catalog returns",
     "name" : "catalog_returns",
     "table" : "catalog_returns"
   }, {
     "attributes" : [ {
       "column" : "cs_bill_addr_sk",
-      "comment" : "Billing address. Foreign key to customer_address.",
-      "label" : "Bill Addr",
+      "comment" : "Address the bill goes to. Refers to customer_address.",
+      "label" : "Billing address",
       "name" : "bill_addr_sk"
     }, {
       "column" : "cs_bill_cdemo_sk",
-      "comment" : "Demographics of the customer who is billed. Foreign key to customer_demographics.",
-      "label" : "Bill Cdemo",
+      "comment" : "Profile of the customer who gets the bill: gender, marital status, education and so on. Refers to customer_demographics.",
+      "label" : "Billed customer's profile",
       "name" : "bill_cdemo_sk"
     }, {
       "column" : "cs_bill_customer_sk",
-      "comment" : "Customer who is billed for the order. Foreign key to customer.",
-      "label" : "Bill Customer",
+      "comment" : "Customer who gets the bill; the usual meaning of customer for an order. Refers to customer.",
+      "label" : "Billed customer",
       "name" : "bill_customer_sk"
     }, {
       "column" : "cs_bill_hdemo_sk",
-      "comment" : "Household of the customer who is billed. Foreign key to household_demographics.",
-      "label" : "Bill Hdemo",
+      "comment" : "Household of the customer who gets the bill: income, buying potential, vehicles. Refers to household_demographics.",
+      "label" : "Billed customer's household",
       "name" : "bill_hdemo_sk"
     }, {
       "column" : "cs_call_center_sk",
-      "comment" : "The call center that took the order. Foreign key to call_center.",
-      "label" : "Call Center",
+      "comment" : "Call center that took the order. Refers to call_center.",
+      "label" : "Call center",
       "name" : "call_center_sk"
     }, {
       "column" : "cs_catalog_page_sk",
-      "comment" : "The catalog page the item was ordered from. Foreign key to catalog_page.",
-      "label" : "Catalog Page",
+      "comment" : "Catalog page the item was ordered from. Refers to catalog_page.",
+      "label" : "Catalog page",
       "name" : "catalog_page_sk"
     }, {
       "column" : "cs_coupon_amt",
-      "comment" : "Value of coupons redeemed against the line.",
-      "label" : "Coupon Amt",
+      "comment" : "Value of the coupons used on the line.",
+      "label" : "Coupons",
       "name" : "coupon_amt"
     }, {
       "column" : "cs_ext_discount_amt",
-      "comment" : "Discount on the whole line: list price minus sales price, times quantity.",
-      "label" : "Ext Discount Amt",
+      "comment" : "Discount on the line: list price less sales price, times units.",
+      "label" : "Discount of the line",
       "name" : "ext_discount_amt"
     }, {
       "column" : "cs_ext_list_price",
-      "comment" : "List price times quantity.",
-      "label" : "Ext List Price",
+      "comment" : "List price per unit times units: the value before any discount.",
+      "label" : "List price of the line",
       "name" : "ext_list_price"
     }, {
       "column" : "cs_ext_sales_price",
-      "comment" : "Sales price times quantity.",
-      "label" : "Ext Sales Price",
+      "comment" : "Sales price per unit times units: after discount, before coupons, tax and shipping.",
+      "label" : "Sales price of the line",
       "name" : "ext_sales_price"
     }, {
       "column" : "cs_ext_ship_cost",
-      "comment" : "Shipping cost of the line.",
-      "label" : "Ext Ship Cost",
+      "comment" : "What shipping the line cost.",
+      "label" : "Shipping cost of the line",
       "name" : "ext_ship_cost"
     }, {
       "column" : "cs_ext_tax",
-      "comment" : "Tax on the line.",
-      "label" : "Ext Tax",
+      "comment" : "Sales tax on the line.",
+      "label" : "Tax of the line",
       "name" : "ext_tax"
     }, {
       "column" : "cs_ext_wholesale_cost",
-      "comment" : "Wholesale cost times quantity.",
-      "label" : "Ext Wholesale Cost",
+      "comment" : "Wholesale cost per unit times units.",
+      "label" : "Wholesale cost of the line",
       "name" : "ext_wholesale_cost"
     }, {
       "column" : "cs_item_sk",
-      "comment" : "The item sold, returned or counted. Foreign key to item.",
+      "comment" : "Item the line is about. Refers to item.",
       "label" : "Item",
       "name" : "item_sk"
     }, {
       "column" : "cs_list_price",
-      "comment" : "List price of one unit.",
-      "label" : "List Price",
+      "comment" : "Price of one unit before any discount.",
+      "label" : "List price per unit",
       "name" : "list_price"
     }, {
       "column" : "cs_net_paid",
-      "comment" : "Amount paid for the line: sales price times quantity less coupons, without tax and shipping.",
-      "label" : "Net Paid",
+      "comment" : "What the customer paid for the line: sales price times units less coupons, before tax and shipping.",
+      "label" : "Net paid",
       "name" : "net_paid"
     }, {
       "column" : "cs_net_paid_inc_ship",
-      "comment" : "Net paid plus shipping cost.",
-      "label" : "Net Paid Inc Ship",
+      "comment" : "Net paid plus shipping cost, before tax.",
+      "label" : "Paid with shipping",
       "name" : "net_paid_inc_ship"
     }, {
       "column" : "cs_net_paid_inc_ship_tax",
       "comment" : "Net paid plus shipping cost and tax.",
-      "label" : "Net Paid Inc Ship Tax",
+      "label" : "Paid with shipping and tax",
       "name" : "net_paid_inc_ship_tax"
     }, {
       "column" : "cs_net_paid_inc_tax",
       "comment" : "Net paid plus tax.",
-      "label" : "Net Paid Inc Tax",
+      "label" : "Paid with tax",
       "name" : "net_paid_inc_tax"
     }, {
       "column" : "cs_net_profit",
-      "comment" : "Profit on the line: net paid less the wholesale cost.",
-      "label" : "Net Profit",
+      "comment" : "Profit on the line: net paid less the wholesale cost of the line. Negative for a loss.",
+      "label" : "Net profit",
       "name" : "net_profit"
     }, {
       "column" : "cs_order_number",
-      "comment" : "Number of the order; all line items of one order share it. Together with item_sk it identifies a row.",
-      "label" : "Order Number",
+      "comment" : "Number of the order; the lines of one order share it. Together with the item it identifies the line.",
+      "label" : "Order number",
       "name" : "order_number"
     }, {
       "column" : "cs_promo_sk",
-      "comment" : "The promotion that applied. Foreign key to promotion.",
-      "label" : "Promo",
+      "comment" : "Promotion that applied to the sale. Refers to promotion.",
+      "label" : "Promotion",
       "name" : "promo_sk"
     }, {
       "column" : "cs_quantity",
-      "comment" : "Number of units sold on this line.",
-      "label" : "Quantity",
+      "comment" : "Units sold on this line.",
+      "label" : "Units sold",
       "name" : "quantity"
     }, {
       "column" : "cs_sales_price",
-      "comment" : "Price of one unit actually charged, after discount.",
-      "label" : "Sales Price",
+      "comment" : "Price of one unit after discount, before coupons.",
+      "label" : "Sales price per unit",
       "name" : "sales_price"
     }, {
       "column" : "cs_ship_addr_sk",
-      "comment" : "Shipping address. Foreign key to customer_address.",
-      "label" : "Ship Addr",
+      "comment" : "Address the goods are sent to. Refers to customer_address.",
+      "label" : "Shipping address",
       "name" : "ship_addr_sk"
     }, {
       "column" : "cs_ship_cdemo_sk",
-      "comment" : "Demographics of the customer the goods are shipped to. Foreign key to customer_demographics.",
-      "label" : "Ship Cdemo",
+      "comment" : "Profile of the customer the goods are sent to: gender, marital status, education and so on. Refers to customer_demographics.",
+      "label" : "Receiving customer's profile",
       "name" : "ship_cdemo_sk"
     }, {
       "column" : "cs_ship_customer_sk",
-      "comment" : "Customer the goods are shipped to. Foreign key to customer.",
-      "label" : "Ship Customer",
+      "comment" : "Customer the goods are sent to; often, but not always, the billed one. Refers to customer.",
+      "label" : "Receiving customer",
       "name" : "ship_customer_sk"
     }, {
       "column" : "cs_ship_date_sk",
-      "comment" : "Day the goods were shipped. Foreign key to date_dim.",
-      "label" : "Ship Date",
+      "comment" : "Day the goods were shipped. Refers to date_dim.",
+      "label" : "Ship date",
       "name" : "ship_date_sk"
     }, {
       "column" : "cs_ship_hdemo_sk",
-      "comment" : "Household of the customer the goods are shipped to. Foreign key to household_demographics.",
-      "label" : "Ship Hdemo",
+      "comment" : "Household of the customer the goods are sent to: income, buying potential, vehicles. Refers to household_demographics.",
+      "label" : "Receiving customer's household",
       "name" : "ship_hdemo_sk"
     }, {
       "column" : "cs_ship_mode_sk",
-      "comment" : "How the goods are shipped. Foreign key to ship_mode.",
-      "label" : "Ship Mode",
+      "comment" : "How the goods were shipped. Refers to ship_mode.",
+      "label" : "Shipping mode",
       "name" : "ship_mode_sk"
     }, {
       "column" : "cs_sold_date_sk",
-      "comment" : "Day the sale was made. Foreign key to date_dim.",
-      "label" : "Sold Date",
+      "comment" : "Day of the sale. Refers to date_dim.",
+      "label" : "Sold date",
       "name" : "sold_date_sk"
     }, {
       "column" : "cs_sold_time_sk",
-      "comment" : "Time of day the sale was made. Foreign key to time_dim.",
-      "label" : "Sold Time",
+      "comment" : "Time of day of the sale. Refers to time_dim.",
+      "label" : "Sold time",
       "name" : "sold_time_sk"
     }, {
       "column" : "cs_warehouse_sk",
-      "comment" : "The warehouse the goods ship from, or where stock is counted. Foreign key to warehouse.",
+      "comment" : "Warehouse the goods were shipped from. Refers to warehouse.",
       "label" : "Warehouse",
       "name" : "warehouse_sk"
     }, {
       "column" : "cs_wholesale_cost",
-      "comment" : "Wholesale cost of one unit.",
-      "label" : "Wholesale Cost",
+      "comment" : "What one unit cost the company at the time of the sale.",
+      "label" : "Wholesale cost per unit",
       "name" : "wholesale_cost"
     } ],
-    "comment" : "One line item sold through the catalog.",
-    "description" : "Catalog channel sales fact. One row per item on a catalog order; the order number groups the line items. The customer who is billed can differ from the one the goods are shipped to, so every customer, demographics and address reference comes as a bill and a ship variant.",
-    "label" : "catalog_sales",
+    "comment" : "One item sold through the catalog.",
+    "description" : "One row per item of a catalog order; the rows of one order share the order number. The customer who gets the bill can differ from the one who gets the goods, so customer, profile, household and address each come twice: as bill_ and as ship_.",
+    "label" : "Catalog sales",
     "name" : "catalog_sales",
     "table" : "catalog_sales"
   }, {
     "attributes" : [ {
       "column" : "c_birth_country",
-      "comment" : "Country of birth.",
-      "label" : "Birth Country",
+      "comment" : "Country the customer was born in, in capitals, such as FRANCE.",
+      "label" : "Country of birth",
       "name" : "birth_country"
     }, {
       "column" : "c_birth_day",
-      "comment" : "Day of the month of the birth date.",
-      "label" : "Birth Day",
+      "comment" : "Day of the month the customer was born on, 1 to 31.",
+      "label" : "Day of birth",
       "name" : "birth_day"
     }, {
       "column" : "c_birth_month",
-      "comment" : "Month of the birth date, 1 to 12.",
-      "label" : "Birth Month",
+      "comment" : "Month the customer was born in, 1 to 12.",
+      "label" : "Month of birth",
       "name" : "birth_month"
     }, {
       "column" : "c_birth_year",
-      "comment" : "Year of birth.",
-      "label" : "Birth Year",
+      "comment" : "Year the customer was born in.",
+      "label" : "Year of birth",
       "name" : "birth_year"
     }, {
       "column" : "c_current_addr_sk",
-      "comment" : "Current address of the customer. Foreign key to customer_address.",
-      "label" : "Current Addr",
+      "comment" : "Address the customer has now. The address at the time of a purchase is on the sale. Refers to customer_address.",
+      "label" : "Current address",
       "name" : "current_addr_sk"
     }, {
       "column" : "c_current_cdemo_sk",
-      "comment" : "Current demographics of the customer. Foreign key to customer_demographics.",
-      "label" : "Current Cdemo",
+      "comment" : "Profile of the customer now: gender, marital status, education and so on. Refers to customer_demographics.",
+      "label" : "Current customer profile",
       "name" : "current_cdemo_sk"
     }, {
       "column" : "c_current_hdemo_sk",
-      "comment" : "Current household of the customer. Foreign key to household_demographics.",
-      "label" : "Current Hdemo",
+      "comment" : "Profile of the customer's household now: income, buying potential, vehicles. Refers to household_demographics.",
+      "label" : "Current household profile",
       "name" : "current_hdemo_sk"
     }, {
       "column" : "c_customer_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Customer Id",
+      "comment" : "Code of 16 characters that names the row; there is one for every row.",
+      "label" : "Customer code",
       "name" : "customer_id"
     }, {
       "column" : "c_customer_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Customer",
+      "comment" : "Key of the row; other tables refer to it.",
+      "label" : "Customer key",
       "name" : "customer_sk"
     }, {
       "column" : "c_email_address",
-      "comment" : "Email address.",
-      "label" : "Email Address",
+      "comment" : "Email address of the customer.",
+      "label" : "Email address",
       "name" : "email_address"
     }, {
       "column" : "c_first_name",
-      "comment" : "First name.",
-      "label" : "First Name",
+      "comment" : "First name of the customer.",
+      "label" : "First name",
       "name" : "first_name"
     }, {
       "column" : "c_first_sales_date_sk",
-      "comment" : "Day of the customer's first purchase. Foreign key to date_dim.",
-      "label" : "First Sales Date",
+      "comment" : "Day of the customer's first purchase, as recorded with the customer. Refers to date_dim.",
+      "label" : "First purchase",
       "name" : "first_sales_date_sk"
     }, {
       "column" : "c_first_shipto_date_sk",
-      "comment" : "Day of the customer's first shipment. Foreign key to date_dim.",
-      "label" : "First Shipto Date",
+      "comment" : "Day of the first delivery to the customer, as recorded with the customer. Refers to date_dim.",
+      "label" : "First delivery",
       "name" : "first_shipto_date_sk"
     }, {
       "column" : "c_last_name",
-      "comment" : "Last name.",
-      "label" : "Last Name",
+      "comment" : "Last name of the customer.",
+      "label" : "Last name",
       "name" : "last_name"
     }, {
       "column" : "c_last_review_date_sk",
-      "comment" : "Day of the customer's last review. Foreign key to date_dim.",
-      "label" : "Last Review Date",
+      "comment" : "Day of the customer's last review. Refers to date_dim.",
+      "label" : "Last review",
       "name" : "last_review_date_sk"
     }, {
       "column" : "c_login",
-      "comment" : "Login name of the customer.",
-      "label" : "Login",
+      "comment" : "Login name of the customer; empty for every customer of the data set.",
+      "label" : "Login name",
       "name" : "login"
     }, {
       "column" : "c_preferred_cust_flag",
       "comment" : "Y if the customer is a preferred customer, otherwise N.",
-      "label" : "Preferred Cust Flag",
+      "label" : "Preferred customer",
       "name" : "preferred_cust_flag"
     }, {
       "column" : "c_salutation",
-      "comment" : "Salutation, such as Mr., Mrs. or Dr.",
-      "label" : "Salutation",
+      "comment" : "Form of address: Mr., Mrs., Ms., Miss, Dr. or Sir.",
+      "label" : "Form of address",
       "name" : "salutation"
     } ],
     "comment" : "A person who buys.",
-    "description" : "The customer dimension: one row per person, with name, birth data and contact data. The current demographics, household demographics and address are referenced here; the address at the time of a purchase is the one on the sale row.",
-    "label" : "customer",
+    "description" : "One row per person, with name, birth date and contact data. Address, customer profile and household profile here are the ones of today; those at the time of a purchase are on the sale.",
+    "label" : "Customer",
     "name" : "customer",
     "table" : "customer"
   }, {
     "attributes" : [ {
       "column" : "ca_address_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Address Id",
+      "comment" : "Code of 16 characters that names the row; there is one for every row.",
+      "label" : "Address code",
       "name" : "address_id"
     }, {
       "column" : "ca_address_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Address",
+      "comment" : "Key of the row; other tables refer to it.",
+      "label" : "Address key",
       "name" : "address_sk"
     }, {
       "column" : "ca_city",
@@ -648,192 +648,192 @@
       "name" : "city"
     }, {
       "column" : "ca_country",
-      "comment" : "Country of the address.",
+      "comment" : "Country of the address, written out: United States.",
       "label" : "Country",
       "name" : "country"
     }, {
       "column" : "ca_county",
-      "comment" : "County of the address.",
+      "comment" : "County of the address, such as Williamson County.",
       "label" : "County",
       "name" : "county"
     }, {
       "column" : "ca_gmt_offset",
-      "comment" : "Offset of the local time from GMT in hours, for example -5.00.",
-      "label" : "Gmt Offset",
+      "comment" : "Difference between local time and Greenwich Mean Time in hours, such as -5.00 for the US East Coast.",
+      "label" : "Time zone offset",
       "name" : "gmt_offset"
     }, {
       "column" : "ca_location_type",
-      "comment" : "Kind of dwelling, such as apartment, condo or single family.",
-      "label" : "Location Type",
+      "comment" : "Kind of dwelling at the address: apartment, condo or single family.",
+      "label" : "Kind of dwelling",
       "name" : "location_type"
     }, {
       "column" : "ca_state",
-      "comment" : "Two-letter state code of the address.",
+      "comment" : "State of the address as its two-letter code, such as TN for Tennessee.",
       "label" : "State",
       "name" : "state"
     }, {
       "column" : "ca_street_name",
-      "comment" : "Street name of the address.",
-      "label" : "Street Name",
+      "comment" : "Name of the street, without its type and number.",
+      "label" : "Street name",
       "name" : "street_name"
     }, {
       "column" : "ca_street_number",
-      "comment" : "Street number of the address.",
-      "label" : "Street Number",
+      "comment" : "House number in the street.",
+      "label" : "Street number",
       "name" : "street_number"
     }, {
       "column" : "ca_street_type",
-      "comment" : "Street type of the address, such as Street, Avenue or Lane.",
-      "label" : "Street Type",
+      "comment" : "Type of the street, such as Avenue, Lane or Boulevard. One type can be written in several ways, such as Drive and Dr.",
+      "label" : "Street type",
       "name" : "street_type"
     }, {
       "column" : "ca_suite_number",
-      "comment" : "Suite or apartment number of the address.",
-      "label" : "Suite Number",
+      "comment" : "Suite or apartment in the building, such as Suite 150.",
+      "label" : "Suite",
       "name" : "suite_number"
     }, {
       "column" : "ca_zip",
-      "comment" : "Postal code of the address.",
-      "label" : "Zip",
+      "comment" : "Postal code of the address, five digits as text; leading zeros count.",
+      "label" : "Postal code",
       "name" : "zip"
     } ],
     "comment" : "A postal address.",
-    "description" : "Address dimension used by customers and by the billing, shipping and refund addresses on sales and returns. One row per address, not per person.",
-    "label" : "customer_address",
+    "description" : "One row per address, not per person. Customers refer to it, and so do sales and returns for billing, shipping and refund.",
+    "label" : "Address",
     "name" : "customer_address",
     "table" : "customer_address"
   }, {
     "attributes" : [ {
       "column" : "cd_credit_rating",
-      "comment" : "Credit rating: Good, High Risk, Low Risk or Unknown.",
-      "label" : "Credit Rating",
+      "comment" : "Credit rating: Good, Low Risk, High Risk or Unknown.",
+      "label" : "Credit rating",
       "name" : "credit_rating"
     }, {
       "column" : "cd_demo_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Demo",
+      "comment" : "Key of the row; other tables refer to it.",
+      "label" : "Customer profile key",
       "name" : "demo_sk"
     }, {
       "column" : "cd_dep_college_count",
-      "comment" : "Number of dependents who attend college.",
-      "label" : "Dep College Count",
+      "comment" : "Number of dependents who go to college, 0 to 6.",
+      "label" : "Dependents in college",
       "name" : "dep_college_count"
     }, {
       "column" : "cd_dep_count",
-      "comment" : "Number of dependents.",
-      "label" : "Dep Count",
+      "comment" : "Number of people who depend on the customer, 0 to 6.",
+      "label" : "Dependents",
       "name" : "dep_count"
     }, {
       "column" : "cd_dep_employed_count",
-      "comment" : "Number of dependents who are employed.",
-      "label" : "Dep Employed Count",
+      "comment" : "Number of dependents who have a job, 0 to 6.",
+      "label" : "Employed dependents",
       "name" : "dep_employed_count"
     }, {
       "column" : "cd_education_status",
-      "comment" : "Highest education, for example Primary, College or Advanced Degree.",
-      "label" : "Education Status",
+      "comment" : "Highest education: Primary, Secondary, College, 2 yr Degree, 4 yr Degree, Advanced Degree or Unknown.",
+      "label" : "Education",
       "name" : "education_status"
     }, {
       "column" : "cd_gender",
-      "comment" : "Gender: M or F.",
+      "comment" : "Gender: M for male, F for female.",
       "label" : "Gender",
       "name" : "gender"
     }, {
       "column" : "cd_marital_status",
-      "comment" : "Marital status: M married, S single, D divorced, W widowed or U unknown.",
-      "label" : "Marital Status",
+      "comment" : "Marital status: M married, S single, D divorced, W widowed, U unknown.",
+      "label" : "Marital status",
       "name" : "marital_status"
     }, {
       "column" : "cd_purchase_estimate",
-      "comment" : "Estimated yearly purchase volume of such a customer.",
-      "label" : "Purchase Estimate",
+      "comment" : "Estimated yearly purchases of such a customer, 500 to 10000 in steps of 500.",
+      "label" : "Estimated purchases",
       "name" : "purchase_estimate"
     } ],
-    "comment" : "One combination of customer demographic attributes.",
-    "description" : "Demographics dimension: one row for every distinct combination of gender, marital status, education, purchase estimate, credit rating and dependent counts. Rows are shared by many customers, so it is a profile, not a person.",
-    "label" : "customer_demographics",
+    "comment" : "One combination of gender, marital status, education and other traits of a customer.",
+    "description" : "One row per combination of gender, marital status, education, estimated purchases, credit rating and dependents. Many customers share a row: it is a profile, not a person, so do not count rows to count customers.",
+    "label" : "Customer profile",
     "name" : "customer_demographics",
     "table" : "customer_demographics"
   }, {
     "attributes" : [ {
       "column" : "d_current_day",
-      "comment" : "Y if this is the current day of the data set, otherwise N.",
-      "label" : "Current Day",
+      "comment" : "Y for the day the data set takes as today; no day is marked in this data set.",
+      "label" : "Today",
       "name" : "current_day"
     }, {
       "column" : "d_current_month",
-      "comment" : "Y if the day is in the current month of the data set, otherwise N.",
-      "label" : "Current Month",
+      "comment" : "Y for the days of the month the data set takes as the current one, January 2003; not the month of today.",
+      "label" : "This month",
       "name" : "current_month"
     }, {
       "column" : "d_current_quarter",
-      "comment" : "Y if the day is in the current quarter of the data set, otherwise N.",
-      "label" : "Current Quarter",
+      "comment" : "Y for the days of the quarter the data set takes as the current one, the first of 2003; not the quarter of today.",
+      "label" : "This quarter",
       "name" : "current_quarter"
     }, {
       "column" : "d_current_week",
-      "comment" : "Y if the day is in the current week of the data set, otherwise N.",
-      "label" : "Current Week",
+      "comment" : "Y for the days of the week the data set takes as the current one; none is marked in this data set.",
+      "label" : "This week",
       "name" : "current_week"
     }, {
       "column" : "d_current_year",
-      "comment" : "Y if the day is in the current year of the data set, otherwise N.",
-      "label" : "Current Year",
+      "comment" : "Y for the days of the year the data set takes as the current one, 2003; not the year of today.",
+      "label" : "This year",
       "name" : "current_year"
     }, {
       "column" : "d_date",
-      "comment" : "The calendar date.",
+      "comment" : "The calendar day.",
       "label" : "Date",
       "name" : "date"
     }, {
       "column" : "d_date_id",
-      "comment" : "Business key of the date, a 16-character code.",
-      "label" : "Date Id",
+      "comment" : "Code of 16 characters that names the row; there is one for every row.",
+      "label" : "Date code",
       "name" : "date_id"
     }, {
       "column" : "d_date_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Date",
+      "comment" : "Key of the day; other tables refer to it. The keys are consecutive numbers, so their difference is a number of days.",
+      "label" : "Date key",
       "name" : "date_sk"
     }, {
       "column" : "d_day_name",
-      "comment" : "Name of the weekday, such as Monday.",
-      "label" : "Day Name",
+      "comment" : "Name of the weekday in English, such as Monday.",
+      "label" : "Weekday",
       "name" : "day_name"
     }, {
       "column" : "d_dom",
-      "comment" : "Day of month, 1 to 31.",
-      "label" : "Dom",
+      "comment" : "Day of the month, 1 to 31.",
+      "label" : "Day of month",
       "name" : "dom"
     }, {
       "column" : "d_dow",
-      "comment" : "Day of week, 0 to 6 with 0 for Sunday.",
-      "label" : "Dow",
+      "comment" : "Day of the week as a number, 0 for Sunday to 6 for Saturday. Good for sorting; day_name is the word.",
+      "label" : "Day of week",
       "name" : "dow"
     }, {
       "column" : "d_first_dom",
-      "comment" : "Surrogate key of the first day of this month.",
-      "label" : "First Dom",
+      "comment" : "Date key of the first day of this month.",
+      "label" : "First day of the month (key)",
       "name" : "first_dom"
     }, {
       "column" : "d_following_holiday",
-      "comment" : "Y if the previous day was a holiday, otherwise N.",
-      "label" : "Following Holiday",
+      "comment" : "Y if the day before was a holiday, otherwise N.",
+      "label" : "Day after a holiday",
       "name" : "following_holiday"
     }, {
       "column" : "d_fy_quarter_seq",
-      "comment" : "Fiscal quarters counted from the first one in the table.",
-      "label" : "Fy Quarter Seq",
+      "comment" : "Fiscal quarters counted through all years; the same as quarter_seq in this data set.",
+      "label" : "Fiscal quarter count",
       "name" : "fy_quarter_seq"
     }, {
       "column" : "d_fy_week_seq",
-      "comment" : "Fiscal weeks counted from the first one in the table.",
-      "label" : "Fy Week Seq",
+      "comment" : "Fiscal weeks counted through all years; the same as week_seq in this data set.",
+      "label" : "Fiscal week count",
       "name" : "fy_week_seq"
     }, {
       "column" : "d_fy_year",
-      "comment" : "Fiscal year.",
-      "label" : "Fy Year",
+      "comment" : "Fiscal year; the same as the calendar year in this data set.",
+      "label" : "Fiscal year",
       "name" : "fy_year"
     }, {
       "column" : "d_holiday",
@@ -842,422 +842,422 @@
       "name" : "holiday"
     }, {
       "column" : "d_last_dom",
-      "comment" : "Surrogate key of the last day of this month.",
-      "label" : "Last Dom",
+      "comment" : "Meant as the date key of the last day of this month, but the generator of the data set fills in another day. Take the end of the month from the date instead.",
+      "label" : "Last day of the month (key)",
       "name" : "last_dom"
     }, {
       "column" : "d_month_seq",
-      "comment" : "Months counted from the first month in the table; unique per month, so it orders months across years.",
-      "label" : "Month Seq",
+      "comment" : "Months counted through all years from January 1900, which is 0; a different number for every month, so it orders months across years.",
+      "label" : "Month count",
       "name" : "month_seq"
     }, {
       "column" : "d_moy",
-      "comment" : "Month of year, 1 to 12.",
-      "label" : "Moy",
+      "comment" : "Month of the year, 1 to 12. The same number stands for that month in every year: use it with the year, or month_seq, to tell the years apart.",
+      "label" : "Month",
       "name" : "moy"
     }, {
       "column" : "d_qoy",
-      "comment" : "Quarter of year, 1 to 4.",
-      "label" : "Qoy",
+      "comment" : "Quarter of the year, 1 to 4. The same number stands for that quarter in every year; quarter_name has the year in it.",
+      "label" : "Quarter",
       "name" : "qoy"
     }, {
       "column" : "d_quarter_name",
-      "comment" : "Name of the quarter, such as 2001Q1.",
-      "label" : "Quarter Name",
+      "comment" : "Quarter with its year, such as 2001Q1.",
+      "label" : "Quarter with year",
       "name" : "quarter_name"
     }, {
       "column" : "d_quarter_seq",
-      "comment" : "Quarters counted from the first quarter in the table; unique per quarter.",
-      "label" : "Quarter Seq",
+      "comment" : "Quarters counted through all years from the first quarter of 1900, which is 1; a different number for every quarter.",
+      "label" : "Quarter count",
       "name" : "quarter_seq"
     }, {
       "column" : "d_same_day_lq",
-      "comment" : "Surrogate key of the same day one quarter earlier.",
-      "label" : "Same Day Lq",
+      "comment" : "Date key of the same day one quarter earlier.",
+      "label" : "Same day last quarter (key)",
       "name" : "same_day_lq"
     }, {
       "column" : "d_same_day_ly",
-      "comment" : "Surrogate key of the same day one year earlier.",
-      "label" : "Same Day Ly",
+      "comment" : "Date key of the same day one year earlier.",
+      "label" : "Same day last year (key)",
       "name" : "same_day_ly"
     }, {
       "column" : "d_week_seq",
-      "comment" : "Weeks counted from the first week in the table; unique per week.",
-      "label" : "Week Seq",
+      "comment" : "Weeks counted through all years; a different number for every week. A week runs from Tuesday to Monday here.",
+      "label" : "Week count",
       "name" : "week_seq"
     }, {
       "column" : "d_weekend",
-      "comment" : "Y if the day is on the weekend, otherwise N.",
+      "comment" : "Y on Friday and Saturday, otherwise N: this data set does not count Sunday. For Saturday and Sunday use day_name.",
       "label" : "Weekend",
       "name" : "weekend"
     }, {
       "column" : "d_year",
-      "comment" : "Calendar year.",
+      "comment" : "Calendar year, such as 2001.",
       "label" : "Year",
       "name" : "year"
     } ],
     "comment" : "One calendar day.",
-    "description" : "The date dimension: one row per day over about 200 years, with the calendar and fiscal fields needed to group by year, quarter, month, week and day of week. Almost every fact table joins here, often several times in different roles such as sold, shipped and returned.",
-    "label" : "date_dim",
+    "description" : "One row per day from 1900 to 2100, with its year, quarter, month, week and weekday. Sales and returns refer to it, some of them in several roles such as sold, shipped and returned. The sales of the data set are from 1998 to the first days of 2003.",
+    "label" : "Calendar",
     "name" : "date_dim",
     "table" : "date_dim"
   }, {
     "attributes" : [ {
       "column" : "hd_buy_potential",
-      "comment" : "Buying potential of the household, as a range such as 1001-5000 or >10000.",
-      "label" : "Buy Potential",
+      "comment" : "Buying potential of the household as a range: 0-500, 501-1000, 1001-5000, 5001-10000, >10000 or Unknown.",
+      "label" : "Buying potential",
       "name" : "buy_potential"
     }, {
       "column" : "hd_demo_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Demo",
+      "comment" : "Key of the row; other tables refer to it.",
+      "label" : "Household profile key",
       "name" : "demo_sk"
     }, {
       "column" : "hd_dep_count",
-      "comment" : "Number of dependents in the household.",
-      "label" : "Dep Count",
+      "comment" : "Number of dependents in the household, 0 to 9.",
+      "label" : "Dependents",
       "name" : "dep_count"
     }, {
       "column" : "hd_income_band_sk",
-      "comment" : "Income range of the household. Foreign key to income_band.",
-      "label" : "Income Band",
+      "comment" : "Range the household's income is in. Refers to income_band.",
+      "label" : "Income band",
       "name" : "income_band_sk"
     }, {
       "column" : "hd_vehicle_count",
-      "comment" : "Number of vehicles in the household.",
-      "label" : "Vehicle Count",
+      "comment" : "Number of vehicles of the household, 0 to 4; -1 means unknown.",
+      "label" : "Vehicles",
       "name" : "vehicle_count"
     } ],
-    "comment" : "One combination of household attributes.",
-    "description" : "Household dimension: one row for each combination of income band, buy potential, dependent count and vehicle count. Shared by many households.",
-    "label" : "household_demographics",
+    "comment" : "One combination of income band, buying potential and other traits of a household.",
+    "description" : "One row per combination of income band, buying potential, number of dependents and number of vehicles. Many households share a row: it is a profile, not a household.",
+    "label" : "Household profile",
     "name" : "household_demographics",
     "table" : "household_demographics"
   }, {
     "attributes" : [ {
       "column" : "ib_income_band_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Income Band",
+      "comment" : "Key of the row; other tables refer to it.",
+      "label" : "Income band key",
       "name" : "income_band_sk"
     }, {
       "column" : "ib_lower_bound",
-      "comment" : "Lower bound of the income range, inclusive.",
-      "label" : "Lower Bound",
+      "comment" : "Smallest income of the range, inclusive.",
+      "label" : "Income from",
       "name" : "lower_bound"
     }, {
       "column" : "ib_upper_bound",
-      "comment" : "Upper bound of the income range, inclusive.",
-      "label" : "Upper Bound",
+      "comment" : "Largest income of the range, inclusive.",
+      "label" : "Income to",
       "name" : "upper_bound"
     } ],
-    "comment" : "An income range.",
-    "description" : "Twenty income ranges in steps of 10,000. household_demographics refers to one of them.",
-    "label" : "income_band",
+    "comment" : "A range of income.",
+    "description" : "Twenty ranges of 10,000 each, from 0 to 200,000. The household profile refers to one of them.",
+    "label" : "Income band",
     "name" : "income_band",
     "table" : "income_band"
   }, {
     "attributes" : [ {
       "column" : "inv_date_sk",
-      "comment" : "Date of the snapshot. Foreign key to date_dim.",
-      "label" : "Date",
+      "comment" : "Day the stock was counted. Refers to date_dim.",
+      "label" : "Count date",
       "name" : "date_sk"
     }, {
       "column" : "inv_item_sk",
-      "comment" : "The item sold, returned or counted. Foreign key to item.",
+      "comment" : "Item that was counted. Refers to item.",
       "label" : "Item",
       "name" : "item_sk"
     }, {
       "column" : "inv_quantity_on_hand",
-      "comment" : "Units of the item in the warehouse on that date.",
-      "label" : "Quantity On Hand",
+      "comment" : "Units of the item in the warehouse on that day. A stock level: do not add it up over several days.",
+      "label" : "Units on hand",
       "name" : "quantity_on_hand"
     }, {
       "column" : "inv_warehouse_sk",
-      "comment" : "The warehouse the goods ship from, or where stock is counted. Foreign key to warehouse.",
+      "comment" : "Warehouse the stock was counted in. Refers to warehouse.",
       "label" : "Warehouse",
       "name" : "warehouse_sk"
     } ],
-    "comment" : "Stock of one item in one warehouse in one week.",
-    "description" : "Inventory snapshot fact. One row per item, warehouse and date; the dates are weekly snapshots, not every day. Use quantity_on_hand to follow stock levels over time.",
-    "label" : "inventory",
+    "comment" : "Stock of one item in one warehouse on one day.",
+    "description" : "One row per item, warehouse and day of a count. The stock is counted every few weeks, not every day, so look for the days there are. It is a level: compare days or average over them, but do not add them up.",
+    "label" : "Inventory",
     "name" : "inventory",
     "table" : "inventory"
   }, {
     "attributes" : [ {
       "column" : "i_brand",
-      "comment" : "Brand name.",
+      "comment" : "Name of the brand, such as exportischolar #2.",
       "label" : "Brand",
       "name" : "brand"
     }, {
       "column" : "i_brand_id",
-      "comment" : "Identifier of the brand.",
-      "label" : "Brand Id",
+      "comment" : "Number of the brand.",
+      "label" : "Brand number",
       "name" : "brand_id"
     }, {
       "column" : "i_category",
-      "comment" : "Category of the item, such as Books, Music or Women.",
+      "comment" : "Category of the item, the top level of the range: Books, Children, Electronics, Home, Jewelry, Men, Music, Shoes, Sports or Women.",
       "label" : "Category",
       "name" : "category"
     }, {
       "column" : "i_category_id",
-      "comment" : "Identifier of the category.",
-      "label" : "Category Id",
+      "comment" : "Number of the category, 1 to 10.",
+      "label" : "Category number",
       "name" : "category_id"
     }, {
       "column" : "i_class",
-      "comment" : "Class of the item inside its category.",
+      "comment" : "Class of the item inside its category, such as pop or country in Music.",
       "label" : "Class",
       "name" : "class"
     }, {
       "column" : "i_class_id",
-      "comment" : "Identifier of the class.",
-      "label" : "Class Id",
+      "comment" : "Number of the class inside its category; the same number means another class in another category.",
+      "label" : "Class number",
       "name" : "class_id"
     }, {
       "column" : "i_color",
-      "comment" : "Color of the item.",
+      "comment" : "Color of the item, in lower case, such as almond or yellow.",
       "label" : "Color",
       "name" : "color"
     }, {
       "column" : "i_container",
-      "comment" : "Container the item is packed in.",
+      "comment" : "Container the item is packed in; Unknown for every item of the data set.",
       "label" : "Container",
       "name" : "container"
     }, {
       "column" : "i_current_price",
-      "comment" : "Current list price of one unit.",
-      "label" : "Current Price",
+      "comment" : "List price of one unit now. The price at the time of a sale is on the sale.",
+      "label" : "Current price",
       "name" : "current_price"
     }, {
       "column" : "i_formulation",
-      "comment" : "Formulation of the item.",
+      "comment" : "Formulation of the item, a made-up code.",
       "label" : "Formulation",
       "name" : "formulation"
     }, {
       "column" : "i_item_desc",
-      "comment" : "Description of the item.",
-      "label" : "Item Desc",
+      "comment" : "Description of the item, a free text.",
+      "label" : "Item description",
       "name" : "item_desc"
     }, {
       "column" : "i_item_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Item Id",
+      "comment" : "Code that stays the same over all versions of the row. Count distinct values of it to count things rather than versions.",
+      "label" : "Item code",
       "name" : "item_id"
     }, {
       "column" : "i_item_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Item",
+      "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
+      "label" : "Item key",
       "name" : "item_sk"
     }, {
       "column" : "i_manager_id",
-      "comment" : "Identifier of the manager responsible for the item.",
-      "label" : "Manager Id",
+      "comment" : "Number of the person responsible for the item.",
+      "label" : "Manager number",
       "name" : "manager_id"
     }, {
       "column" : "i_manufact",
-      "comment" : "Manufacturer name.",
-      "label" : "Manufact",
+      "comment" : "Name of the manufacturer.",
+      "label" : "Manufacturer",
       "name" : "manufact"
     }, {
       "column" : "i_manufact_id",
-      "comment" : "Identifier of the manufacturer.",
-      "label" : "Manufact Id",
+      "comment" : "Number of the manufacturer.",
+      "label" : "Manufacturer number",
       "name" : "manufact_id"
     }, {
       "column" : "i_product_name",
       "comment" : "Name of the product.",
-      "label" : "Product Name",
+      "label" : "Product name",
       "name" : "product_name"
     }, {
       "column" : "i_rec_end_date",
       "comment" : "Last day this version of the row was valid; empty for the current version.",
-      "label" : "Rec End Date",
+      "label" : "Valid until",
       "name" : "rec_end_date"
     }, {
       "column" : "i_rec_start_date",
       "comment" : "First day this version of the row was valid.",
-      "label" : "Rec Start Date",
+      "label" : "Valid from",
       "name" : "rec_start_date"
     }, {
       "column" : "i_size",
-      "comment" : "Size of the item, such as small or large.",
+      "comment" : "Size of the item: petite, small, medium, large, extra large, economy or N/A.",
       "label" : "Size",
       "name" : "size"
     }, {
       "column" : "i_units",
-      "comment" : "Unit of measure, such as Each or Dozen.",
-      "label" : "Units",
+      "comment" : "Unit the item is sold in, such as Box or Dozen.",
+      "label" : "Unit of measure",
       "name" : "units"
     }, {
       "column" : "i_wholesale_cost",
-      "comment" : "Wholesale cost of one unit.",
-      "label" : "Wholesale Cost",
+      "comment" : "Price the company pays for one unit now. The cost at the time of a sale is on the sale.",
+      "label" : "Wholesale cost",
       "name" : "wholesale_cost"
     } ],
     "comment" : "A product that is sold.",
-    "description" : "The product dimension. Rows are versioned: rec_start_date and rec_end_date bound the period a version was valid, and the business key item_id repeats across versions while item_sk is unique. Brand, class, category and manufacturer are the usual levels to group by.",
-    "label" : "item",
+    "description" : "One row per version of a product: item_id stays the same over the versions, rec_start_date and rec_end_date bound each. The range is ordered by category, class and brand.",
+    "label" : "Item",
     "name" : "item",
     "table" : "item"
   }, {
     "attributes" : [ {
       "column" : "p_channel_catalog",
-      "comment" : "Y if the promotion ran in the catalog, otherwise N.",
-      "label" : "Channel Catalog",
+      "comment" : "Y if the promotion ran in the catalog, otherwise N; N for every promotion of the data set.",
+      "label" : "In the catalog",
       "name" : "channel_catalog"
     }, {
       "column" : "p_channel_demo",
-      "comment" : "Y if the promotion ran as a demonstration, otherwise N.",
-      "label" : "Channel Demo",
+      "comment" : "Y if the promotion ran as a demonstration, otherwise N; N for every promotion of the data set.",
+      "label" : "As a demonstration",
       "name" : "channel_demo"
     }, {
       "column" : "p_channel_details",
-      "comment" : "Details of how the promotion ran.",
-      "label" : "Channel Details",
+      "comment" : "Details of how the promotion ran, a free text.",
+      "label" : "Channel details",
       "name" : "channel_details"
     }, {
       "column" : "p_channel_dmail",
-      "comment" : "Y if the promotion ran as direct mail, otherwise N.",
-      "label" : "Channel Dmail",
+      "comment" : "Y if the promotion ran by direct mail, otherwise N. The only channel that is used in this data set.",
+      "label" : "By direct mail",
       "name" : "channel_dmail"
     }, {
       "column" : "p_channel_email",
-      "comment" : "Y if the promotion ran as email, otherwise N.",
-      "label" : "Channel Email",
+      "comment" : "Y if the promotion ran by email, otherwise N; N for every promotion of the data set.",
+      "label" : "By email",
       "name" : "channel_email"
     }, {
       "column" : "p_channel_event",
-      "comment" : "Y if the promotion ran at an event, otherwise N.",
-      "label" : "Channel Event",
+      "comment" : "Y if the promotion ran at an event, otherwise N; N for every promotion of the data set.",
+      "label" : "At an event",
       "name" : "channel_event"
     }, {
       "column" : "p_channel_press",
-      "comment" : "Y if the promotion ran in the press, otherwise N.",
-      "label" : "Channel Press",
+      "comment" : "Y if the promotion ran in the press, otherwise N; N for every promotion of the data set.",
+      "label" : "In the press",
       "name" : "channel_press"
     }, {
       "column" : "p_channel_radio",
-      "comment" : "Y if the promotion ran on radio, otherwise N.",
-      "label" : "Channel Radio",
+      "comment" : "Y if the promotion ran on the radio, otherwise N; N for every promotion of the data set.",
+      "label" : "On the radio",
       "name" : "channel_radio"
     }, {
       "column" : "p_channel_tv",
-      "comment" : "Y if the promotion ran on television, otherwise N.",
-      "label" : "Channel Tv",
+      "comment" : "Y if the promotion ran on television, otherwise N; N for every promotion of the data set.",
+      "label" : "On television",
       "name" : "channel_tv"
     }, {
       "column" : "p_cost",
-      "comment" : "Cost of the promotion.",
+      "comment" : "What the promotion cost; 1000.00 for every promotion of the data set.",
       "label" : "Cost",
       "name" : "cost"
     }, {
       "column" : "p_discount_active",
-      "comment" : "Y if the promotion's discount is active, otherwise N.",
-      "label" : "Discount Active",
+      "comment" : "Y if the discount of the promotion is active, otherwise N; N for every promotion of the data set.",
+      "label" : "Discount active",
       "name" : "discount_active"
     }, {
       "column" : "p_end_date_sk",
-      "comment" : "Last day the row is valid or active. Foreign key to date_dim.",
-      "label" : "End Date",
+      "comment" : "Last day of the promotion. Refers to date_dim.",
+      "label" : "End date",
       "name" : "end_date_sk"
     }, {
       "column" : "p_item_sk",
-      "comment" : "The item sold, returned or counted. Foreign key to item.",
-      "label" : "Item",
+      "comment" : "Item the promotion advertises. Refers to item.",
+      "label" : "Promoted item",
       "name" : "item_sk"
     }, {
       "column" : "p_promo_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Promo Id",
+      "comment" : "Code of 16 characters that names the row; there is one for every row.",
+      "label" : "Promotion code",
       "name" : "promo_id"
     }, {
       "column" : "p_promo_name",
-      "comment" : "Name of the promotion.",
-      "label" : "Promo Name",
+      "comment" : "Name of the promotion. Several promotions can have the same name.",
+      "label" : "Promotion name",
       "name" : "promo_name"
     }, {
       "column" : "p_promo_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Promo",
+      "comment" : "Key of the row; other tables refer to it.",
+      "label" : "Promotion key",
       "name" : "promo_sk"
     }, {
       "column" : "p_purpose",
-      "comment" : "Purpose of the promotion.",
+      "comment" : "Purpose of the promotion; Unknown for every promotion of the data set.",
       "label" : "Purpose",
       "name" : "purpose"
     }, {
       "column" : "p_response_target",
-      "comment" : "Target response of the promotion.",
-      "label" : "Response Target",
+      "comment" : "Response the promotion aims at; 1 for every promotion of the data set.",
+      "label" : "Target response",
       "name" : "response_target"
     }, {
       "column" : "p_start_date_sk",
-      "comment" : "First day the row is valid or active. Foreign key to date_dim.",
-      "label" : "Start Date",
+      "comment" : "First day of the promotion. Refers to date_dim.",
+      "label" : "Start date",
       "name" : "start_date_sk"
     } ],
-    "comment" : "A promotion or marketing campaign.",
-    "description" : "Promotion dimension: the channels a campaign ran through, its cost, its period and the item it promotes. Sales rows point to the promotion that applied.",
-    "label" : "promotion",
+    "comment" : "A promotion or advertising campaign.",
+    "description" : "One row per promotion, with the item it advertises, its period, its cost and the ways it was advertised. Sales refer to the promotion that applied.",
+    "label" : "Promotion",
     "name" : "promotion",
     "table" : "promotion"
   }, {
     "attributes" : [ {
       "column" : "r_reason_desc",
-      "comment" : "Description of the reason, such as Package was damaged or Did not fit.",
-      "label" : "Reason Desc",
+      "comment" : "The reason in words, such as Package was damaged or Did not fit. Some have only a number, such as reason 23.",
+      "label" : "Reason",
       "name" : "reason_desc"
     }, {
       "column" : "r_reason_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Reason Id",
+      "comment" : "Code of 16 characters that names the row; there is one for every row.",
+      "label" : "Reason code",
       "name" : "reason_id"
     }, {
       "column" : "r_reason_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Reason",
+      "comment" : "Key of the row; other tables refer to it.",
+      "label" : "Reason key",
       "name" : "reason_sk"
     } ],
     "comment" : "A reason for a return.",
-    "description" : "Reason dimension for returns, for example a wrong size or a damaged item.",
-    "label" : "reason",
+    "description" : "One row per reason goods are returned for, such as a wrong size or a damaged package. All three kinds of returns refer to it.",
+    "label" : "Return reason",
     "name" : "reason",
     "table" : "reason"
   }, {
     "attributes" : [ {
       "column" : "sm_carrier",
-      "comment" : "Carrier that ships the goods.",
+      "comment" : "Company that carries the goods, in capitals, such as AIRBORNE.",
       "label" : "Carrier",
       "name" : "carrier"
     }, {
       "column" : "sm_code",
-      "comment" : "Code of the shipping type, such as AIR or SURFACE.",
-      "label" : "Code",
+      "comment" : "Means of transport: AIR, SEA, SURFACE or BIKE.",
+      "label" : "Means of transport",
       "name" : "code"
     }, {
       "column" : "sm_contract",
-      "comment" : "Contract with the carrier.",
+      "comment" : "Code of the contract with the carrier.",
       "label" : "Contract",
       "name" : "contract"
     }, {
       "column" : "sm_ship_mode_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Ship Mode Id",
+      "comment" : "Code of 16 characters that names the row; there is one for every row.",
+      "label" : "Shipping mode code",
       "name" : "ship_mode_id"
     }, {
       "column" : "sm_ship_mode_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Ship Mode",
+      "comment" : "Key of the row; other tables refer to it.",
+      "label" : "Shipping mode key",
       "name" : "ship_mode_sk"
     }, {
       "column" : "sm_type",
-      "comment" : "Type of shipping, such as EXPRESS, OVERNIGHT or REGULAR.",
-      "label" : "Type",
+      "comment" : "How fast the goods are shipped: REGULAR, EXPRESS, TWO DAY, NEXT DAY, OVERNIGHT or LIBRARY.",
+      "label" : "Speed",
       "name" : "type"
     } ],
     "comment" : "A way of shipping.",
-    "description" : "Shipping dimension: type, code, carrier and contract. Used by catalog and web sales and by catalog returns.",
-    "label" : "ship_mode",
+    "description" : "One row per way of shipping: speed, means of transport, carrier and contract. Catalog sales, web sales and catalog returns refer to it.",
+    "label" : "Shipping mode",
     "name" : "ship_mode",
     "table" : "ship_mode"
   }, {
@@ -1268,384 +1268,384 @@
       "name" : "city"
     }, {
       "column" : "s_closed_date_sk",
-      "comment" : "Day the location closed. Foreign key to date_dim.",
-      "label" : "Closed Date",
+      "comment" : "Day it closed; empty while it is open. Refers to date_dim.",
+      "label" : "Closing date",
       "name" : "closed_date_sk"
     }, {
       "column" : "s_company_id",
-      "comment" : "Identifier of the company.",
-      "label" : "Company Id",
+      "comment" : "Number of the company it belongs to.",
+      "label" : "Company number",
       "name" : "company_id"
     }, {
       "column" : "s_company_name",
-      "comment" : "Name of the company.",
-      "label" : "Company Name",
+      "comment" : "Name of the company it belongs to.",
+      "label" : "Company name",
       "name" : "company_name"
     }, {
       "column" : "s_country",
-      "comment" : "Country of the address.",
+      "comment" : "Country of the address, written out: United States.",
       "label" : "Country",
       "name" : "country"
     }, {
       "column" : "s_county",
-      "comment" : "County of the address.",
+      "comment" : "County of the address, such as Williamson County.",
       "label" : "County",
       "name" : "county"
     }, {
       "column" : "s_division_id",
-      "comment" : "Identifier of the division.",
-      "label" : "Division Id",
+      "comment" : "Number of the division it belongs to.",
+      "label" : "Division number",
       "name" : "division_id"
     }, {
       "column" : "s_division_name",
-      "comment" : "Name of the division.",
-      "label" : "Division Name",
+      "comment" : "Name of the division it belongs to.",
+      "label" : "Division name",
       "name" : "division_name"
     }, {
       "column" : "s_floor_space",
-      "comment" : "Floor space in square feet.",
-      "label" : "Floor Space",
+      "comment" : "Floor space of the store in square feet.",
+      "label" : "Floor space",
       "name" : "floor_space"
     }, {
       "column" : "s_geography_class",
-      "comment" : "Geography class of the store, such as Unknown.",
-      "label" : "Geography Class",
+      "comment" : "Class of the area the store is in; Unknown for every store of the data set.",
+      "label" : "Geography class",
       "name" : "geography_class"
     }, {
       "column" : "s_gmt_offset",
-      "comment" : "Offset of the local time from GMT in hours, for example -5.00.",
-      "label" : "Gmt Offset",
+      "comment" : "Difference between local time and Greenwich Mean Time in hours, such as -5.00 for the US East Coast.",
+      "label" : "Time zone offset",
       "name" : "gmt_offset"
     }, {
       "column" : "s_hours",
-      "comment" : "Opening hours.",
-      "label" : "Hours",
+      "comment" : "Opening hours as text, such as 8AM-4PM.",
+      "label" : "Opening hours",
       "name" : "hours"
     }, {
       "column" : "s_manager",
-      "comment" : "Name of the manager.",
+      "comment" : "Name of the person who runs it.",
       "label" : "Manager",
       "name" : "manager"
     }, {
       "column" : "s_market_desc",
-      "comment" : "Description of the market.",
-      "label" : "Market Desc",
+      "comment" : "Description of the market, a free text.",
+      "label" : "Market description",
       "name" : "market_desc"
     }, {
       "column" : "s_market_id",
-      "comment" : "Identifier of the market.",
-      "label" : "Market Id",
+      "comment" : "Number of the market it belongs to.",
+      "label" : "Market number",
       "name" : "market_id"
     }, {
       "column" : "s_market_manager",
-      "comment" : "Name of the market manager.",
-      "label" : "Market Manager",
+      "comment" : "Name of the person responsible for its market.",
+      "label" : "Market manager",
       "name" : "market_manager"
     }, {
       "column" : "s_number_employees",
-      "comment" : "Number of employees.",
-      "label" : "Number Employees",
+      "comment" : "Number of people who work in the store.",
+      "label" : "Employees",
       "name" : "number_employees"
     }, {
       "column" : "s_rec_end_date",
       "comment" : "Last day this version of the row was valid; empty for the current version.",
-      "label" : "Rec End Date",
+      "label" : "Valid until",
       "name" : "rec_end_date"
     }, {
       "column" : "s_rec_start_date",
       "comment" : "First day this version of the row was valid.",
-      "label" : "Rec Start Date",
+      "label" : "Valid from",
       "name" : "rec_start_date"
     }, {
       "column" : "s_state",
-      "comment" : "Two-letter state code of the address.",
+      "comment" : "State of the address as its two-letter code, such as TN for Tennessee.",
       "label" : "State",
       "name" : "state"
     }, {
       "column" : "s_store_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Store Id",
+      "comment" : "Code that stays the same over all versions of the row. Count distinct values of it to count things rather than versions.",
+      "label" : "Store code",
       "name" : "store_id"
     }, {
       "column" : "s_store_name",
-      "comment" : "Name of the store.",
-      "label" : "Store Name",
+      "comment" : "Name of the store. Several stores can have the same name; the store code tells them apart.",
+      "label" : "Store name",
       "name" : "store_name"
     }, {
       "column" : "s_store_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Store",
+      "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
+      "label" : "Store key",
       "name" : "store_sk"
     }, {
       "column" : "s_street_name",
-      "comment" : "Street name of the address.",
-      "label" : "Street Name",
+      "comment" : "Name of the street, without its type and number.",
+      "label" : "Street name",
       "name" : "street_name"
     }, {
       "column" : "s_street_number",
-      "comment" : "Street number of the address.",
-      "label" : "Street Number",
+      "comment" : "House number in the street.",
+      "label" : "Street number",
       "name" : "street_number"
     }, {
       "column" : "s_street_type",
-      "comment" : "Street type of the address, such as Street, Avenue or Lane.",
-      "label" : "Street Type",
+      "comment" : "Type of the street, such as Avenue, Lane or Boulevard. One type can be written in several ways, such as Drive and Dr.",
+      "label" : "Street type",
       "name" : "street_type"
     }, {
       "column" : "s_suite_number",
-      "comment" : "Suite or apartment number of the address.",
-      "label" : "Suite Number",
+      "comment" : "Suite or apartment in the building, such as Suite 150.",
+      "label" : "Suite",
       "name" : "suite_number"
     }, {
       "column" : "s_tax_percentage",
-      "comment" : "Sales tax rate in percent.",
-      "label" : "Tax Percentage",
+      "comment" : "Sales tax rate as a fraction: 0.08 is 8 percent.",
+      "label" : "Sales tax rate",
       "name" : "tax_percentage"
     }, {
       "column" : "s_zip",
-      "comment" : "Postal code of the address.",
-      "label" : "Zip",
+      "comment" : "Postal code of the address, five digits as text; leading zeros count.",
+      "label" : "Postal code",
       "name" : "zip"
     } ],
     "comment" : "A physical store.",
-    "description" : "The store dimension. Rows are versioned like items: s_rec_start_date and rec_end_date bound a version, the business key store_id repeats. Carries the store's manager, size, market, division, company, address and tax rate.",
-    "label" : "store",
+    "description" : "One row per version of a store: store_id stays the same over the versions, rec_start_date and rec_end_date bound each. With its name, manager, size, market, address and tax rate.",
+    "label" : "Store",
     "name" : "store",
     "table" : "store"
   }, {
     "attributes" : [ {
       "column" : "sr_addr_sk",
-      "comment" : "Address of the customer at the time of the purchase. Foreign key to customer_address.",
-      "label" : "Addr",
+      "comment" : "Address of the customer at the time; the one they have now is with the customer. Refers to customer_address.",
+      "label" : "Address",
       "name" : "addr_sk"
     }, {
       "column" : "sr_cdemo_sk",
-      "comment" : "Demographics of the customer. Foreign key to customer_demographics.",
-      "label" : "Cdemo",
+      "comment" : "Profile of the customer at the time: gender, marital status, education and so on. Refers to customer_demographics.",
+      "label" : "Customer profile",
       "name" : "cdemo_sk"
     }, {
       "column" : "sr_customer_sk",
-      "comment" : "The customer. Foreign key to customer.",
+      "comment" : "Customer who brought the goods back; not always the one who bought them. Refers to customer.",
       "label" : "Customer",
       "name" : "customer_sk"
     }, {
       "column" : "sr_fee",
-      "comment" : "Fee charged for processing the return.",
-      "label" : "Fee",
+      "comment" : "Fee for handling the return.",
+      "label" : "Return fee",
       "name" : "fee"
     }, {
       "column" : "sr_hdemo_sk",
-      "comment" : "Household of the customer. Foreign key to household_demographics.",
-      "label" : "Hdemo",
+      "comment" : "Profile of the customer's household at the time: income, buying potential, vehicles. Refers to household_demographics.",
+      "label" : "Household profile",
       "name" : "hdemo_sk"
     }, {
       "column" : "sr_item_sk",
-      "comment" : "The item sold, returned or counted. Foreign key to item.",
+      "comment" : "Item the line is about. Refers to item.",
       "label" : "Item",
       "name" : "item_sk"
     }, {
       "column" : "sr_net_loss",
-      "comment" : "Loss on the returned line: refund plus fee plus shipping, less any money recovered.",
-      "label" : "Net Loss",
+      "comment" : "What the return cost the company: return shipping cost, tax and fee. The refund itself is not in it.",
+      "label" : "Net loss",
       "name" : "net_loss"
     }, {
       "column" : "sr_reason_sk",
-      "comment" : "The reason for the return. Foreign key to reason.",
-      "label" : "Reason",
+      "comment" : "Reason the goods were returned for. Refers to reason.",
+      "label" : "Return reason",
       "name" : "reason_sk"
     }, {
       "column" : "sr_refunded_cash",
-      "comment" : "Part of the refund paid out in cash.",
-      "label" : "Refunded Cash",
+      "comment" : "Part of the refund paid in cash.",
+      "label" : "Refunded in cash",
       "name" : "refunded_cash"
     }, {
       "column" : "sr_return_amt",
-      "comment" : "Amount refunded for the returned units, without tax.",
-      "label" : "Return Amt",
+      "comment" : "Amount refunded for the units, before tax: cash, card and credit together.",
+      "label" : "Refund",
       "name" : "return_amt"
     }, {
       "column" : "sr_return_amt_inc_tax",
-      "comment" : "Return amount plus tax.",
-      "label" : "Return Amt Inc Tax",
+      "comment" : "Refund plus its tax.",
+      "label" : "Refund with tax",
       "name" : "return_amt_inc_tax"
     }, {
       "column" : "sr_return_quantity",
-      "comment" : "Number of units returned.",
-      "label" : "Return Quantity",
+      "comment" : "Units returned on this line.",
+      "label" : "Units returned",
       "name" : "return_quantity"
     }, {
       "column" : "sr_return_ship_cost",
-      "comment" : "Cost of shipping the goods back.",
-      "label" : "Return Ship Cost",
+      "comment" : "What sending the goods back cost.",
+      "label" : "Return shipping cost",
       "name" : "return_ship_cost"
     }, {
       "column" : "sr_return_tax",
-      "comment" : "Tax refunded.",
-      "label" : "Return Tax",
+      "comment" : "Sales tax on the refund.",
+      "label" : "Tax refunded",
       "name" : "return_tax"
     }, {
       "column" : "sr_return_time_sk",
-      "comment" : "Time of day the goods were returned. Foreign key to time_dim.",
-      "label" : "Return Time",
+      "comment" : "Time of day the goods came back. Refers to time_dim.",
+      "label" : "Return time",
       "name" : "return_time_sk"
     }, {
       "column" : "sr_returned_date_sk",
-      "comment" : "Day the goods were returned. Foreign key to date_dim.",
-      "label" : "Returned Date",
+      "comment" : "Day the goods came back. Refers to date_dim.",
+      "label" : "Return date",
       "name" : "returned_date_sk"
     }, {
       "column" : "sr_reversed_charge",
       "comment" : "Part of the refund put back on the customer's card.",
-      "label" : "Reversed Charge",
+      "label" : "Refunded to the card",
       "name" : "reversed_charge"
     }, {
       "column" : "sr_store_credit",
-      "comment" : "Part of the refund given as store credit.",
-      "label" : "Store Credit",
+      "comment" : "Part of the refund given as credit for another purchase.",
+      "label" : "Refunded as credit",
       "name" : "store_credit"
     }, {
       "column" : "sr_store_sk",
-      "comment" : "The store. Foreign key to store.",
+      "comment" : "Store the line belongs to. Refers to store.",
       "label" : "Store",
       "name" : "store_sk"
     }, {
       "column" : "sr_ticket_number",
-      "comment" : "Number of the sales ticket; all line items of one purchase share it. Together with item_sk it identifies a row.",
-      "label" : "Ticket Number",
+      "comment" : "Number of the sales ticket; the lines of one purchase share it. Together with the item it identifies the line.",
+      "label" : "Ticket number",
       "name" : "ticket_number"
     } ],
-    "comment" : "One line item returned to a store.",
-    "description" : "Store channel returns fact. One row per returned item. It belongs to the sale in store_sales with the same item and ticket number; use the sale link to join them. Money columns describe the whole returned line.",
-    "label" : "store_returns",
+    "comment" : "One item returned to a store.",
+    "description" : "One row per returned item, with the refund and what the return cost, for the whole line. It belongs to the row of store_sales with the same item and ticket number.",
+    "label" : "Store returns",
     "name" : "store_returns",
     "table" : "store_returns"
   }, {
     "attributes" : [ {
       "column" : "ss_addr_sk",
-      "comment" : "Address of the customer at the time of the purchase. Foreign key to customer_address.",
-      "label" : "Addr",
+      "comment" : "Address of the customer at the time; the one they have now is with the customer. Refers to customer_address.",
+      "label" : "Address",
       "name" : "addr_sk"
     }, {
       "column" : "ss_cdemo_sk",
-      "comment" : "Demographics of the customer. Foreign key to customer_demographics.",
-      "label" : "Cdemo",
+      "comment" : "Profile of the customer at the time: gender, marital status, education and so on. Refers to customer_demographics.",
+      "label" : "Customer profile",
       "name" : "cdemo_sk"
     }, {
       "column" : "ss_coupon_amt",
-      "comment" : "Value of coupons redeemed against the line.",
-      "label" : "Coupon Amt",
+      "comment" : "Value of the coupons used on the line.",
+      "label" : "Coupons",
       "name" : "coupon_amt"
     }, {
       "column" : "ss_customer_sk",
-      "comment" : "The customer. Foreign key to customer.",
+      "comment" : "Customer who bought; empty when not known. Refers to customer.",
       "label" : "Customer",
       "name" : "customer_sk"
     }, {
       "column" : "ss_ext_discount_amt",
-      "comment" : "Discount on the whole line: list price minus sales price, times quantity.",
-      "label" : "Ext Discount Amt",
+      "comment" : "Discount on the line as the data set records it for stores: the value of the coupons, the same as coupon_amt. The difference between list price and sales price is ext_list_price less ext_sales_price.",
+      "label" : "Discount of the line",
       "name" : "ext_discount_amt"
     }, {
       "column" : "ss_ext_list_price",
-      "comment" : "List price times quantity.",
-      "label" : "Ext List Price",
+      "comment" : "List price per unit times units: the value before any discount.",
+      "label" : "List price of the line",
       "name" : "ext_list_price"
     }, {
       "column" : "ss_ext_sales_price",
-      "comment" : "Sales price times quantity.",
-      "label" : "Ext Sales Price",
+      "comment" : "Sales price per unit times units: after discount, before coupons, tax and shipping.",
+      "label" : "Sales price of the line",
       "name" : "ext_sales_price"
     }, {
       "column" : "ss_ext_tax",
-      "comment" : "Tax on the line.",
-      "label" : "Ext Tax",
+      "comment" : "Sales tax on the line.",
+      "label" : "Tax of the line",
       "name" : "ext_tax"
     }, {
       "column" : "ss_ext_wholesale_cost",
-      "comment" : "Wholesale cost times quantity.",
-      "label" : "Ext Wholesale Cost",
+      "comment" : "Wholesale cost per unit times units.",
+      "label" : "Wholesale cost of the line",
       "name" : "ext_wholesale_cost"
     }, {
       "column" : "ss_hdemo_sk",
-      "comment" : "Household of the customer. Foreign key to household_demographics.",
-      "label" : "Hdemo",
+      "comment" : "Profile of the customer's household at the time: income, buying potential, vehicles. Refers to household_demographics.",
+      "label" : "Household profile",
       "name" : "hdemo_sk"
     }, {
       "column" : "ss_item_sk",
-      "comment" : "The item sold, returned or counted. Foreign key to item.",
+      "comment" : "Item the line is about. Refers to item.",
       "label" : "Item",
       "name" : "item_sk"
     }, {
       "column" : "ss_list_price",
-      "comment" : "List price of one unit.",
-      "label" : "List Price",
+      "comment" : "Price of one unit before any discount.",
+      "label" : "List price per unit",
       "name" : "list_price"
     }, {
       "column" : "ss_net_paid",
-      "comment" : "Amount paid for the line: sales price times quantity less coupons, without tax and shipping.",
-      "label" : "Net Paid",
+      "comment" : "What the customer paid for the line: sales price times units less coupons, before tax and shipping.",
+      "label" : "Net paid",
       "name" : "net_paid"
     }, {
       "column" : "ss_net_paid_inc_tax",
       "comment" : "Net paid plus tax.",
-      "label" : "Net Paid Inc Tax",
+      "label" : "Paid with tax",
       "name" : "net_paid_inc_tax"
     }, {
       "column" : "ss_net_profit",
-      "comment" : "Profit on the line: net paid less the wholesale cost.",
-      "label" : "Net Profit",
+      "comment" : "Profit on the line: net paid less the wholesale cost of the line. Negative for a loss.",
+      "label" : "Net profit",
       "name" : "net_profit"
     }, {
       "column" : "ss_promo_sk",
-      "comment" : "The promotion that applied. Foreign key to promotion.",
-      "label" : "Promo",
+      "comment" : "Promotion that applied to the sale. Refers to promotion.",
+      "label" : "Promotion",
       "name" : "promo_sk"
     }, {
       "column" : "ss_quantity",
-      "comment" : "Number of units sold on this line.",
-      "label" : "Quantity",
+      "comment" : "Units sold on this line.",
+      "label" : "Units sold",
       "name" : "quantity"
     }, {
       "column" : "ss_sales_price",
-      "comment" : "Price of one unit actually charged, after discount.",
-      "label" : "Sales Price",
+      "comment" : "Price of one unit after discount, before coupons.",
+      "label" : "Sales price per unit",
       "name" : "sales_price"
     }, {
       "column" : "ss_sold_date_sk",
-      "comment" : "Day the sale was made. Foreign key to date_dim.",
-      "label" : "Sold Date",
+      "comment" : "Day of the sale. Refers to date_dim.",
+      "label" : "Sold date",
       "name" : "sold_date_sk"
     }, {
       "column" : "ss_sold_time_sk",
-      "comment" : "Time of day the sale was made. Foreign key to time_dim.",
-      "label" : "Sold Time",
+      "comment" : "Time of day of the sale. Refers to time_dim.",
+      "label" : "Sold time",
       "name" : "sold_time_sk"
     }, {
       "column" : "ss_store_sk",
-      "comment" : "The store. Foreign key to store.",
+      "comment" : "Store the line belongs to. Refers to store.",
       "label" : "Store",
       "name" : "store_sk"
     }, {
       "column" : "ss_ticket_number",
-      "comment" : "Number of the sales ticket; all line items of one purchase share it. Together with item_sk it identifies a row.",
-      "label" : "Ticket Number",
+      "comment" : "Number of the sales ticket; the lines of one purchase share it. Together with the item it identifies the line.",
+      "label" : "Ticket number",
       "name" : "ticket_number"
     }, {
       "column" : "ss_wholesale_cost",
-      "comment" : "Wholesale cost of one unit.",
-      "label" : "Wholesale Cost",
+      "comment" : "What one unit cost the company at the time of the sale.",
+      "label" : "Wholesale cost per unit",
       "name" : "wholesale_cost"
     } ],
-    "comment" : "One line item sold in a store.",
-    "description" : "Store channel sales fact. One row per item on a sales ticket; the ticket number groups the line items of one purchase. Join to date_dim, time_dim, item, customer, store and promotion. Money columns are per unit (list_price, sales_price) or for the whole line (ext_* and net_*).",
-    "label" : "store_sales",
+    "comment" : "One item sold in a store.",
+    "description" : "One row per item on a sales ticket; the rows of one purchase share the ticket number. list_price, sales_price and wholesale_cost are per unit; columns that begin with ext_ or net_ are for the whole line.",
+    "label" : "Store sales",
     "name" : "store_sales",
     "table" : "store_sales"
   }, {
     "attributes" : [ {
       "column" : "t_am_pm",
-      "comment" : "AM or PM.",
-      "label" : "Am Pm",
+      "comment" : "Half of the day: AM until noon, PM after it.",
+      "label" : "AM or PM",
       "name" : "am_pm"
     }, {
       "column" : "t_hour",
@@ -1654,8 +1654,8 @@
       "name" : "hour"
     }, {
       "column" : "t_meal_time",
-      "comment" : "Meal the time belongs to: breakfast, lunch or dinner; empty outside meal times.",
-      "label" : "Meal Time",
+      "comment" : "Meal the time belongs to: breakfast (6 to 9 o'clock), lunch (12 to 14) or dinner (17 to 19), each to the end of the last hour; empty at other times.",
+      "label" : "Meal",
       "name" : "meal_time"
     }, {
       "column" : "t_minute",
@@ -1669,33 +1669,33 @@
       "name" : "second"
     }, {
       "column" : "t_shift",
-      "comment" : "Work shift the time falls into: first, second or third.",
+      "comment" : "Work shift: first (7 to 14 o'clock), second (15 to 22) or third (23 to 6), each to the end of the last hour.",
       "label" : "Shift",
       "name" : "shift"
     }, {
       "column" : "t_sub_shift",
-      "comment" : "Part of the shift: morning, afternoon, evening or night.",
-      "label" : "Sub Shift",
+      "comment" : "Part of the day: morning (6 to 11 o'clock), afternoon (12 to 16), evening (17 to 23) or night (0 to 5), each to the end of the last hour.",
+      "label" : "Part of the day",
       "name" : "sub_shift"
     }, {
       "column" : "t_time",
-      "comment" : "Seconds since midnight.",
-      "label" : "Time",
+      "comment" : "Seconds since midnight, 0 to 86399.",
+      "label" : "Seconds since midnight",
       "name" : "time"
     }, {
       "column" : "t_time_id",
-      "comment" : "Business key of the time, a 16-character code.",
-      "label" : "Time Id",
+      "comment" : "Code of 16 characters that names the row; there is one for every row.",
+      "label" : "Time code",
       "name" : "time_id"
     }, {
       "column" : "t_time_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Time",
+      "comment" : "Key of the row; other tables refer to it.",
+      "label" : "Time key",
       "name" : "time_sk"
     } ],
     "comment" : "One second of the day.",
-    "description" : "The time-of-day dimension: one row per second of a 24-hour day, with hour, minute and the shift and meal time it falls into. Join it to a sales or returns row to analyse by time of day.",
-    "label" : "time_dim",
+    "description" : "One row per second of a day, with its hour, minute, shift, part of the day and meal. Sales and returns refer to it for their time of day.",
+    "label" : "Time of day",
     "name" : "time_dim",
     "table" : "time_dim"
   }, {
@@ -1706,454 +1706,454 @@
       "name" : "city"
     }, {
       "column" : "w_country",
-      "comment" : "Country of the address.",
+      "comment" : "Country of the address, written out: United States.",
       "label" : "Country",
       "name" : "country"
     }, {
       "column" : "w_county",
-      "comment" : "County of the address.",
+      "comment" : "County of the address, such as Williamson County.",
       "label" : "County",
       "name" : "county"
     }, {
       "column" : "w_gmt_offset",
-      "comment" : "Offset of the local time from GMT in hours, for example -5.00.",
-      "label" : "Gmt Offset",
+      "comment" : "Difference between local time and Greenwich Mean Time in hours, such as -5.00 for the US East Coast.",
+      "label" : "Time zone offset",
       "name" : "gmt_offset"
     }, {
       "column" : "w_state",
-      "comment" : "Two-letter state code of the address.",
+      "comment" : "State of the address as its two-letter code, such as TN for Tennessee.",
       "label" : "State",
       "name" : "state"
     }, {
       "column" : "w_street_name",
-      "comment" : "Street name of the address.",
-      "label" : "Street Name",
+      "comment" : "Name of the street, without its type and number.",
+      "label" : "Street name",
       "name" : "street_name"
     }, {
       "column" : "w_street_number",
-      "comment" : "Street number of the address.",
-      "label" : "Street Number",
+      "comment" : "House number in the street.",
+      "label" : "Street number",
       "name" : "street_number"
     }, {
       "column" : "w_street_type",
-      "comment" : "Street type of the address, such as Street, Avenue or Lane.",
-      "label" : "Street Type",
+      "comment" : "Type of the street, such as Avenue, Lane or Boulevard. One type can be written in several ways, such as Drive and Dr.",
+      "label" : "Street type",
       "name" : "street_type"
     }, {
       "column" : "w_suite_number",
-      "comment" : "Suite or apartment number of the address.",
-      "label" : "Suite Number",
+      "comment" : "Suite or apartment in the building, such as Suite 150.",
+      "label" : "Suite",
       "name" : "suite_number"
     }, {
       "column" : "w_warehouse_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Warehouse Id",
+      "comment" : "Code of 16 characters that names the row; there is one for every row.",
+      "label" : "Warehouse code",
       "name" : "warehouse_id"
     }, {
       "column" : "w_warehouse_name",
       "comment" : "Name of the warehouse.",
-      "label" : "Warehouse Name",
+      "label" : "Warehouse name",
       "name" : "warehouse_name"
     }, {
       "column" : "w_warehouse_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Warehouse",
+      "comment" : "Key of the row; other tables refer to it.",
+      "label" : "Warehouse key",
       "name" : "warehouse_sk"
     }, {
       "column" : "w_warehouse_sq_ft",
-      "comment" : "Floor space in square feet.",
-      "label" : "Warehouse Sq Ft",
+      "comment" : "Floor space of the warehouse in square feet.",
+      "label" : "Floor space",
       "name" : "warehouse_sq_ft"
     }, {
       "column" : "w_zip",
-      "comment" : "Postal code of the address.",
-      "label" : "Zip",
+      "comment" : "Postal code of the address, five digits as text; leading zeros count.",
+      "label" : "Postal code",
       "name" : "zip"
     } ],
     "comment" : "A warehouse.",
-    "description" : "Warehouse dimension. Inventory is counted per warehouse, and catalog and web orders ship from one.",
-    "label" : "warehouse",
+    "description" : "One row per warehouse, with its size and address. Stock is counted per warehouse, and catalog and web orders are shipped from one.",
+    "label" : "Warehouse",
     "name" : "warehouse",
     "table" : "warehouse"
   }, {
     "attributes" : [ {
       "column" : "wp_access_date_sk",
-      "comment" : "Day the page was last accessed. Foreign key to date_dim.",
-      "label" : "Access Date",
+      "comment" : "Day the page was last opened. Refers to date_dim.",
+      "label" : "Last access",
       "name" : "access_date_sk"
     }, {
       "column" : "wp_autogen_flag",
       "comment" : "Y if the page is generated automatically, otherwise N.",
-      "label" : "Autogen Flag",
+      "label" : "Generated page",
       "name" : "autogen_flag"
     }, {
       "column" : "wp_char_count",
       "comment" : "Number of characters on the page.",
-      "label" : "Char Count",
+      "label" : "Characters",
       "name" : "char_count"
     }, {
       "column" : "wp_creation_date_sk",
-      "comment" : "Day the page was created. Foreign key to date_dim.",
-      "label" : "Creation Date",
+      "comment" : "Day the page was created. Refers to date_dim.",
+      "label" : "Creation date",
       "name" : "creation_date_sk"
     }, {
       "column" : "wp_customer_sk",
-      "comment" : "The customer. Foreign key to customer.",
+      "comment" : "Customer the page belongs to; empty for a page that belongs to nobody in particular. Refers to customer.",
       "label" : "Customer",
       "name" : "customer_sk"
     }, {
       "column" : "wp_image_count",
       "comment" : "Number of images on the page.",
-      "label" : "Image Count",
+      "label" : "Images",
       "name" : "image_count"
     }, {
       "column" : "wp_link_count",
       "comment" : "Number of links on the page.",
-      "label" : "Link Count",
+      "label" : "Links",
       "name" : "link_count"
     }, {
       "column" : "wp_max_ad_count",
-      "comment" : "Maximum number of ads on the page.",
-      "label" : "Max Ad Count",
+      "comment" : "Largest number of advertisements the page shows.",
+      "label" : "Most ads",
       "name" : "max_ad_count"
     }, {
       "column" : "wp_rec_end_date",
       "comment" : "Last day this version of the row was valid; empty for the current version.",
-      "label" : "Rec End Date",
+      "label" : "Valid until",
       "name" : "rec_end_date"
     }, {
       "column" : "wp_rec_start_date",
       "comment" : "First day this version of the row was valid.",
-      "label" : "Rec Start Date",
+      "label" : "Valid from",
       "name" : "rec_start_date"
     }, {
       "column" : "wp_type",
-      "comment" : "Type of the page, such as welcome, order, ad or feedback.",
-      "label" : "Type",
+      "comment" : "Type of the page: welcome, general, order, feedback, ad, protected or dynamic.",
+      "label" : "Page type",
       "name" : "type"
     }, {
       "column" : "wp_url",
-      "comment" : "URL of the page.",
-      "label" : "Url",
+      "comment" : "Internet address (URL) of the page; the same for every page of the data set.",
+      "label" : "Address of the page",
       "name" : "url"
     }, {
       "column" : "wp_web_page_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Web Page Id",
+      "comment" : "Code that stays the same over all versions of the row. Count distinct values of it to count things rather than versions.",
+      "label" : "Web page code",
       "name" : "web_page_id"
     }, {
       "column" : "wp_web_page_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Web Page",
+      "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
+      "label" : "Web page key",
       "name" : "web_page_sk"
     } ],
     "comment" : "A page of a web site.",
-    "description" : "One page of a web site, with its type and size figures, valid for a date range. Web sales and returns point to the page the order came from.",
-    "label" : "web_page",
+    "description" : "One row per version of a page: web_page_id stays the same over the versions, rec_start_date and rec_end_date bound each. With its type and what is on it. Web sales and returns refer to the page.",
+    "label" : "Web page",
     "name" : "web_page",
     "table" : "web_page"
   }, {
     "attributes" : [ {
       "column" : "wr_account_credit",
-      "comment" : "Part of the refund given as credit on the customer's account.",
-      "label" : "Account Credit",
+      "comment" : "Part of the refund credited to the customer's account.",
+      "label" : "Refunded to the account",
       "name" : "account_credit"
     }, {
       "column" : "wr_fee",
-      "comment" : "Fee charged for processing the return.",
-      "label" : "Fee",
+      "comment" : "Fee for handling the return.",
+      "label" : "Return fee",
       "name" : "fee"
     }, {
       "column" : "wr_item_sk",
-      "comment" : "The item sold, returned or counted. Foreign key to item.",
+      "comment" : "Item the line is about. Refers to item.",
       "label" : "Item",
       "name" : "item_sk"
     }, {
       "column" : "wr_net_loss",
-      "comment" : "Loss on the returned line: refund plus fee plus shipping, less any money recovered.",
-      "label" : "Net Loss",
+      "comment" : "What the return cost the company: return shipping cost, tax and fee. The refund itself is not in it.",
+      "label" : "Net loss",
       "name" : "net_loss"
     }, {
       "column" : "wr_order_number",
-      "comment" : "Number of the order; all line items of one order share it. Together with item_sk it identifies a row.",
-      "label" : "Order Number",
+      "comment" : "Number of the order; the lines of one order share it. Together with the item it identifies the line.",
+      "label" : "Order number",
       "name" : "order_number"
     }, {
       "column" : "wr_reason_sk",
-      "comment" : "The reason for the return. Foreign key to reason.",
-      "label" : "Reason",
+      "comment" : "Reason the goods were returned for. Refers to reason.",
+      "label" : "Return reason",
       "name" : "reason_sk"
     }, {
       "column" : "wr_refunded_addr_sk",
-      "comment" : "Address of the customer who received the refund. Foreign key to customer_address.",
-      "label" : "Refunded Addr",
+      "comment" : "Address of the customer who got the money back. Refers to customer_address.",
+      "label" : "Refunded customer's address",
       "name" : "refunded_addr_sk"
     }, {
       "column" : "wr_refunded_cash",
-      "comment" : "Part of the refund paid out in cash.",
-      "label" : "Refunded Cash",
+      "comment" : "Part of the refund paid in cash.",
+      "label" : "Refunded in cash",
       "name" : "refunded_cash"
     }, {
       "column" : "wr_refunded_cdemo_sk",
-      "comment" : "Demographics of the customer who received the refund. Foreign key to customer_demographics.",
-      "label" : "Refunded Cdemo",
+      "comment" : "Profile of the customer who got the money back: gender, marital status, education and so on. Refers to customer_demographics.",
+      "label" : "Refunded customer's profile",
       "name" : "refunded_cdemo_sk"
     }, {
       "column" : "wr_refunded_customer_sk",
-      "comment" : "Customer who paid and received the refund. Foreign key to customer.",
-      "label" : "Refunded Customer",
+      "comment" : "Customer who got the money back. Refers to customer.",
+      "label" : "Refunded customer",
       "name" : "refunded_customer_sk"
     }, {
       "column" : "wr_refunded_hdemo_sk",
-      "comment" : "Household of the customer who received the refund. Foreign key to household_demographics.",
-      "label" : "Refunded Hdemo",
+      "comment" : "Household of the customer who got the money back: income, buying potential, vehicles. Refers to household_demographics.",
+      "label" : "Refunded customer's household",
       "name" : "refunded_hdemo_sk"
     }, {
       "column" : "wr_return_amt",
-      "comment" : "Amount refunded for the returned units, without tax.",
-      "label" : "Return Amt",
+      "comment" : "Amount refunded for the units, before tax: cash, card and credit together.",
+      "label" : "Refund",
       "name" : "return_amt"
     }, {
       "column" : "wr_return_amt_inc_tax",
-      "comment" : "Return amount plus tax.",
-      "label" : "Return Amt Inc Tax",
+      "comment" : "Refund plus its tax.",
+      "label" : "Refund with tax",
       "name" : "return_amt_inc_tax"
     }, {
       "column" : "wr_return_quantity",
-      "comment" : "Number of units returned.",
-      "label" : "Return Quantity",
+      "comment" : "Units returned on this line.",
+      "label" : "Units returned",
       "name" : "return_quantity"
     }, {
       "column" : "wr_return_ship_cost",
-      "comment" : "Cost of shipping the goods back.",
-      "label" : "Return Ship Cost",
+      "comment" : "What sending the goods back cost.",
+      "label" : "Return shipping cost",
       "name" : "return_ship_cost"
     }, {
       "column" : "wr_return_tax",
-      "comment" : "Tax refunded.",
-      "label" : "Return Tax",
+      "comment" : "Sales tax on the refund.",
+      "label" : "Tax refunded",
       "name" : "return_tax"
     }, {
       "column" : "wr_returned_date_sk",
-      "comment" : "Day the goods were returned. Foreign key to date_dim.",
-      "label" : "Returned Date",
+      "comment" : "Day the goods came back. Refers to date_dim.",
+      "label" : "Return date",
       "name" : "returned_date_sk"
     }, {
       "column" : "wr_returned_time_sk",
-      "comment" : "Time of day the goods were returned. Foreign key to time_dim.",
-      "label" : "Returned Time",
+      "comment" : "Time of day the goods came back. Refers to time_dim.",
+      "label" : "Return time",
       "name" : "returned_time_sk"
     }, {
       "column" : "wr_returning_addr_sk",
-      "comment" : "Address of the customer who sent the goods back. Foreign key to customer_address.",
-      "label" : "Returning Addr",
+      "comment" : "Address of the customer who sent the goods back. Refers to customer_address.",
+      "label" : "Returning customer's address",
       "name" : "returning_addr_sk"
     }, {
       "column" : "wr_returning_cdemo_sk",
-      "comment" : "Demographics of the customer who sent the goods back. Foreign key to customer_demographics.",
-      "label" : "Returning Cdemo",
+      "comment" : "Profile of the customer who sent the goods back: gender, marital status, education and so on. Refers to customer_demographics.",
+      "label" : "Returning customer's profile",
       "name" : "returning_cdemo_sk"
     }, {
       "column" : "wr_returning_customer_sk",
-      "comment" : "Customer who sent the goods back. Foreign key to customer.",
-      "label" : "Returning Customer",
+      "comment" : "Customer who sent the goods back; often another one than the refunded. Refers to customer.",
+      "label" : "Returning customer",
       "name" : "returning_customer_sk"
     }, {
       "column" : "wr_returning_hdemo_sk",
-      "comment" : "Household of the customer who sent the goods back. Foreign key to household_demographics.",
-      "label" : "Returning Hdemo",
+      "comment" : "Household of the customer who sent the goods back: income, buying potential, vehicles. Refers to household_demographics.",
+      "label" : "Returning customer's household",
       "name" : "returning_hdemo_sk"
     }, {
       "column" : "wr_reversed_charge",
       "comment" : "Part of the refund put back on the customer's card.",
-      "label" : "Reversed Charge",
+      "label" : "Refunded to the card",
       "name" : "reversed_charge"
     }, {
       "column" : "wr_web_page_sk",
-      "comment" : "The web page the order came from. Foreign key to web_page.",
-      "label" : "Web Page",
+      "comment" : "Web page the item was ordered on. Refers to web_page.",
+      "label" : "Web page",
       "name" : "web_page_sk"
     } ],
-    "comment" : "One line item returned from a web order.",
-    "description" : "Web channel returns fact. It belongs to the sale in web_sales with the same item and order number. Refunded and returning customer are kept apart as in catalog_returns.",
-    "label" : "web_returns",
+    "comment" : "One item returned from a web order.",
+    "description" : "One row per returned item of a web order, with the refund and what the return cost. It belongs to the row of web_sales with the same item and order number. The refunded customer got the money back, the returning customer sent the goods back; they are often two different people.",
+    "label" : "Web returns",
     "name" : "web_returns",
     "table" : "web_returns"
   }, {
     "attributes" : [ {
       "column" : "ws_bill_addr_sk",
-      "comment" : "Billing address. Foreign key to customer_address.",
-      "label" : "Bill Addr",
+      "comment" : "Address the bill goes to. Refers to customer_address.",
+      "label" : "Billing address",
       "name" : "bill_addr_sk"
     }, {
       "column" : "ws_bill_cdemo_sk",
-      "comment" : "Demographics of the customer who is billed. Foreign key to customer_demographics.",
-      "label" : "Bill Cdemo",
+      "comment" : "Profile of the customer who gets the bill: gender, marital status, education and so on. Refers to customer_demographics.",
+      "label" : "Billed customer's profile",
       "name" : "bill_cdemo_sk"
     }, {
       "column" : "ws_bill_customer_sk",
-      "comment" : "Customer who is billed for the order. Foreign key to customer.",
-      "label" : "Bill Customer",
+      "comment" : "Customer who gets the bill; the usual meaning of customer for an order. Refers to customer.",
+      "label" : "Billed customer",
       "name" : "bill_customer_sk"
     }, {
       "column" : "ws_bill_hdemo_sk",
-      "comment" : "Household of the customer who is billed. Foreign key to household_demographics.",
-      "label" : "Bill Hdemo",
+      "comment" : "Household of the customer who gets the bill: income, buying potential, vehicles. Refers to household_demographics.",
+      "label" : "Billed customer's household",
       "name" : "bill_hdemo_sk"
     }, {
       "column" : "ws_coupon_amt",
-      "comment" : "Value of coupons redeemed against the line.",
-      "label" : "Coupon Amt",
+      "comment" : "Value of the coupons used on the line.",
+      "label" : "Coupons",
       "name" : "coupon_amt"
     }, {
       "column" : "ws_ext_discount_amt",
-      "comment" : "Discount on the whole line: list price minus sales price, times quantity.",
-      "label" : "Ext Discount Amt",
+      "comment" : "Discount on the line: list price less sales price, times units.",
+      "label" : "Discount of the line",
       "name" : "ext_discount_amt"
     }, {
       "column" : "ws_ext_list_price",
-      "comment" : "List price times quantity.",
-      "label" : "Ext List Price",
+      "comment" : "List price per unit times units: the value before any discount.",
+      "label" : "List price of the line",
       "name" : "ext_list_price"
     }, {
       "column" : "ws_ext_sales_price",
-      "comment" : "Sales price times quantity.",
-      "label" : "Ext Sales Price",
+      "comment" : "Sales price per unit times units: after discount, before coupons, tax and shipping.",
+      "label" : "Sales price of the line",
       "name" : "ext_sales_price"
     }, {
       "column" : "ws_ext_ship_cost",
-      "comment" : "Shipping cost of the line.",
-      "label" : "Ext Ship Cost",
+      "comment" : "What shipping the line cost.",
+      "label" : "Shipping cost of the line",
       "name" : "ext_ship_cost"
     }, {
       "column" : "ws_ext_tax",
-      "comment" : "Tax on the line.",
-      "label" : "Ext Tax",
+      "comment" : "Sales tax on the line.",
+      "label" : "Tax of the line",
       "name" : "ext_tax"
     }, {
       "column" : "ws_ext_wholesale_cost",
-      "comment" : "Wholesale cost times quantity.",
-      "label" : "Ext Wholesale Cost",
+      "comment" : "Wholesale cost per unit times units.",
+      "label" : "Wholesale cost of the line",
       "name" : "ext_wholesale_cost"
     }, {
       "column" : "ws_item_sk",
-      "comment" : "The item sold, returned or counted. Foreign key to item.",
+      "comment" : "Item the line is about. Refers to item.",
       "label" : "Item",
       "name" : "item_sk"
     }, {
       "column" : "ws_list_price",
-      "comment" : "List price of one unit.",
-      "label" : "List Price",
+      "comment" : "Price of one unit before any discount.",
+      "label" : "List price per unit",
       "name" : "list_price"
     }, {
       "column" : "ws_net_paid",
-      "comment" : "Amount paid for the line: sales price times quantity less coupons, without tax and shipping.",
-      "label" : "Net Paid",
+      "comment" : "What the customer paid for the line: sales price times units less coupons, before tax and shipping.",
+      "label" : "Net paid",
       "name" : "net_paid"
     }, {
       "column" : "ws_net_paid_inc_ship",
-      "comment" : "Net paid plus shipping cost.",
-      "label" : "Net Paid Inc Ship",
+      "comment" : "Net paid plus shipping cost, before tax.",
+      "label" : "Paid with shipping",
       "name" : "net_paid_inc_ship"
     }, {
       "column" : "ws_net_paid_inc_ship_tax",
       "comment" : "Net paid plus shipping cost and tax.",
-      "label" : "Net Paid Inc Ship Tax",
+      "label" : "Paid with shipping and tax",
       "name" : "net_paid_inc_ship_tax"
     }, {
       "column" : "ws_net_paid_inc_tax",
       "comment" : "Net paid plus tax.",
-      "label" : "Net Paid Inc Tax",
+      "label" : "Paid with tax",
       "name" : "net_paid_inc_tax"
     }, {
       "column" : "ws_net_profit",
-      "comment" : "Profit on the line: net paid less the wholesale cost.",
-      "label" : "Net Profit",
+      "comment" : "Profit on the line: net paid less the wholesale cost of the line. Negative for a loss.",
+      "label" : "Net profit",
       "name" : "net_profit"
     }, {
       "column" : "ws_order_number",
-      "comment" : "Number of the order; all line items of one order share it. Together with item_sk it identifies a row.",
-      "label" : "Order Number",
+      "comment" : "Number of the order; the lines of one order share it. Together with the item it identifies the line.",
+      "label" : "Order number",
       "name" : "order_number"
     }, {
       "column" : "ws_promo_sk",
-      "comment" : "The promotion that applied. Foreign key to promotion.",
-      "label" : "Promo",
+      "comment" : "Promotion that applied to the sale. Refers to promotion.",
+      "label" : "Promotion",
       "name" : "promo_sk"
     }, {
       "column" : "ws_quantity",
-      "comment" : "Number of units sold on this line.",
-      "label" : "Quantity",
+      "comment" : "Units sold on this line.",
+      "label" : "Units sold",
       "name" : "quantity"
     }, {
       "column" : "ws_sales_price",
-      "comment" : "Price of one unit actually charged, after discount.",
-      "label" : "Sales Price",
+      "comment" : "Price of one unit after discount, before coupons.",
+      "label" : "Sales price per unit",
       "name" : "sales_price"
     }, {
       "column" : "ws_ship_addr_sk",
-      "comment" : "Shipping address. Foreign key to customer_address.",
-      "label" : "Ship Addr",
+      "comment" : "Address the goods are sent to. Refers to customer_address.",
+      "label" : "Shipping address",
       "name" : "ship_addr_sk"
     }, {
       "column" : "ws_ship_cdemo_sk",
-      "comment" : "Demographics of the customer the goods are shipped to. Foreign key to customer_demographics.",
-      "label" : "Ship Cdemo",
+      "comment" : "Profile of the customer the goods are sent to: gender, marital status, education and so on. Refers to customer_demographics.",
+      "label" : "Receiving customer's profile",
       "name" : "ship_cdemo_sk"
     }, {
       "column" : "ws_ship_customer_sk",
-      "comment" : "Customer the goods are shipped to. Foreign key to customer.",
-      "label" : "Ship Customer",
+      "comment" : "Customer the goods are sent to; often, but not always, the billed one. Refers to customer.",
+      "label" : "Receiving customer",
       "name" : "ship_customer_sk"
     }, {
       "column" : "ws_ship_date_sk",
-      "comment" : "Day the goods were shipped. Foreign key to date_dim.",
-      "label" : "Ship Date",
+      "comment" : "Day the goods were shipped. Refers to date_dim.",
+      "label" : "Ship date",
       "name" : "ship_date_sk"
     }, {
       "column" : "ws_ship_hdemo_sk",
-      "comment" : "Household of the customer the goods are shipped to. Foreign key to household_demographics.",
-      "label" : "Ship Hdemo",
+      "comment" : "Household of the customer the goods are sent to: income, buying potential, vehicles. Refers to household_demographics.",
+      "label" : "Receiving customer's household",
       "name" : "ship_hdemo_sk"
     }, {
       "column" : "ws_ship_mode_sk",
-      "comment" : "How the goods are shipped. Foreign key to ship_mode.",
-      "label" : "Ship Mode",
+      "comment" : "How the goods were shipped. Refers to ship_mode.",
+      "label" : "Shipping mode",
       "name" : "ship_mode_sk"
     }, {
       "column" : "ws_sold_date_sk",
-      "comment" : "Day the sale was made. Foreign key to date_dim.",
-      "label" : "Sold Date",
+      "comment" : "Day of the sale. Refers to date_dim.",
+      "label" : "Sold date",
       "name" : "sold_date_sk"
     }, {
       "column" : "ws_sold_time_sk",
-      "comment" : "Time of day the sale was made. Foreign key to time_dim.",
-      "label" : "Sold Time",
+      "comment" : "Time of day of the sale. Refers to time_dim.",
+      "label" : "Sold time",
       "name" : "sold_time_sk"
     }, {
       "column" : "ws_warehouse_sk",
-      "comment" : "The warehouse the goods ship from, or where stock is counted. Foreign key to warehouse.",
+      "comment" : "Warehouse the goods were shipped from. Refers to warehouse.",
       "label" : "Warehouse",
       "name" : "warehouse_sk"
     }, {
       "column" : "ws_web_page_sk",
-      "comment" : "The web page the order came from. Foreign key to web_page.",
-      "label" : "Web Page",
+      "comment" : "Web page the item was ordered on. Refers to web_page.",
+      "label" : "Web page",
       "name" : "web_page_sk"
     }, {
       "column" : "ws_web_site_sk",
-      "comment" : "The web site the order was placed on. Foreign key to web_site.",
-      "label" : "Web Site",
+      "comment" : "Web site the order was placed on. Refers to web_site.",
+      "label" : "Web site",
       "name" : "web_site_sk"
     }, {
       "column" : "ws_wholesale_cost",
-      "comment" : "Wholesale cost of one unit.",
-      "label" : "Wholesale Cost",
+      "comment" : "What one unit cost the company at the time of the sale.",
+      "label" : "Wholesale cost per unit",
       "name" : "wholesale_cost"
     } ],
-    "comment" : "One line item sold through the web site.",
-    "description" : "Web channel sales fact. One row per item on a web order. As in catalog_sales the billing and shipping customer, demographics and address are kept apart.",
-    "label" : "web_sales",
+    "comment" : "One item sold through a web site.",
+    "description" : "One row per item of a web order; the rows of one order share the order number. As in catalog_sales, customer, profile, household and address each come twice: as bill_ and as ship_.",
+    "label" : "Web sales",
     "name" : "web_sales",
     "table" : "web_sales"
   }, {
@@ -2164,447 +2164,447 @@
       "name" : "city"
     }, {
       "column" : "web_class",
-      "comment" : "Class of the web site.",
+      "comment" : "Class of the web site; Unknown for every site of the data set.",
       "label" : "Class",
       "name" : "class"
     }, {
       "column" : "web_close_date_sk",
-      "comment" : "Day the location closed. Foreign key to date_dim.",
-      "label" : "Close Date",
+      "comment" : "Day the web site closed; empty while it is open. Refers to date_dim.",
+      "label" : "Closing date",
       "name" : "close_date_sk"
     }, {
       "column" : "web_company_id",
-      "comment" : "Identifier of the company.",
-      "label" : "Company Id",
+      "comment" : "Number of the company it belongs to.",
+      "label" : "Company number",
       "name" : "company_id"
     }, {
       "column" : "web_company_name",
-      "comment" : "Name of the company.",
-      "label" : "Company Name",
+      "comment" : "Name of the company it belongs to.",
+      "label" : "Company name",
       "name" : "company_name"
     }, {
       "column" : "web_country",
-      "comment" : "Country of the address.",
+      "comment" : "Country of the address, written out: United States.",
       "label" : "Country",
       "name" : "country"
     }, {
       "column" : "web_county",
-      "comment" : "County of the address.",
+      "comment" : "County of the address, such as Williamson County.",
       "label" : "County",
       "name" : "county"
     }, {
       "column" : "web_gmt_offset",
-      "comment" : "Offset of the local time from GMT in hours, for example -5.00.",
-      "label" : "Gmt Offset",
+      "comment" : "Difference between local time and Greenwich Mean Time in hours, such as -5.00 for the US East Coast.",
+      "label" : "Time zone offset",
       "name" : "gmt_offset"
     }, {
       "column" : "web_manager",
-      "comment" : "Name of the manager.",
+      "comment" : "Name of the person who runs it.",
       "label" : "Manager",
       "name" : "manager"
     }, {
       "column" : "web_market_manager",
-      "comment" : "Name of the market manager.",
-      "label" : "Market Manager",
+      "comment" : "Name of the person responsible for its market.",
+      "label" : "Market manager",
       "name" : "market_manager"
     }, {
       "column" : "web_mkt_class",
-      "comment" : "Class of the market.",
-      "label" : "Mkt Class",
+      "comment" : "Class of the market, a free text without a fixed set of values.",
+      "label" : "Market class",
       "name" : "mkt_class"
     }, {
       "column" : "web_mkt_desc",
-      "comment" : "Description of the market.",
-      "label" : "Mkt Desc",
+      "comment" : "Description of the market, a free text.",
+      "label" : "Market description",
       "name" : "mkt_desc"
     }, {
       "column" : "web_mkt_id",
-      "comment" : "Identifier of the market.",
-      "label" : "Mkt Id",
+      "comment" : "Number of the market it belongs to.",
+      "label" : "Market number",
       "name" : "mkt_id"
     }, {
       "column" : "web_name",
-      "comment" : "Name.",
+      "comment" : "Name of the web site, such as site_0.",
       "label" : "Name",
       "name" : "name"
     }, {
       "column" : "web_open_date_sk",
-      "comment" : "Day the location opened. Foreign key to date_dim.",
-      "label" : "Open Date",
+      "comment" : "Day it opened. Refers to date_dim.",
+      "label" : "Opening date",
       "name" : "open_date_sk"
     }, {
       "column" : "web_rec_end_date",
       "comment" : "Last day this version of the row was valid; empty for the current version.",
-      "label" : "Rec End Date",
+      "label" : "Valid until",
       "name" : "rec_end_date"
     }, {
       "column" : "web_rec_start_date",
       "comment" : "First day this version of the row was valid.",
-      "label" : "Rec Start Date",
+      "label" : "Valid from",
       "name" : "rec_start_date"
     }, {
       "column" : "web_site_id",
-      "comment" : "Business key of the row, a 16-character code. It stays the same over versions of a changing row, while the surrogate key identifies one version.",
-      "label" : "Site Id",
+      "comment" : "Code that stays the same over all versions of the row. Count distinct values of it to count things rather than versions.",
+      "label" : "Web site code",
       "name" : "site_id"
     }, {
       "column" : "web_site_sk",
-      "comment" : "Surrogate key. One value per row (per version for versioned dimensions); facts reference the row by it.",
-      "label" : "Site",
+      "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
+      "label" : "Web site key",
       "name" : "site_sk"
     }, {
       "column" : "web_state",
-      "comment" : "Two-letter state code of the address.",
+      "comment" : "State of the address as its two-letter code, such as TN for Tennessee.",
       "label" : "State",
       "name" : "state"
     }, {
       "column" : "web_street_name",
-      "comment" : "Street name of the address.",
-      "label" : "Street Name",
+      "comment" : "Name of the street, without its type and number.",
+      "label" : "Street name",
       "name" : "street_name"
     }, {
       "column" : "web_street_number",
-      "comment" : "Street number of the address.",
-      "label" : "Street Number",
+      "comment" : "House number in the street.",
+      "label" : "Street number",
       "name" : "street_number"
     }, {
       "column" : "web_street_type",
-      "comment" : "Street type of the address, such as Street, Avenue or Lane.",
-      "label" : "Street Type",
+      "comment" : "Type of the street, such as Avenue, Lane or Boulevard. One type can be written in several ways, such as Drive and Dr.",
+      "label" : "Street type",
       "name" : "street_type"
     }, {
       "column" : "web_suite_number",
-      "comment" : "Suite or apartment number of the address.",
-      "label" : "Suite Number",
+      "comment" : "Suite or apartment in the building, such as Suite 150.",
+      "label" : "Suite",
       "name" : "suite_number"
     }, {
       "column" : "web_tax_percentage",
-      "comment" : "Sales tax rate in percent.",
-      "label" : "Tax Percentage",
+      "comment" : "Sales tax rate as a fraction: 0.08 is 8 percent.",
+      "label" : "Sales tax rate",
       "name" : "tax_percentage"
     }, {
       "column" : "web_zip",
-      "comment" : "Postal code of the address.",
-      "label" : "Zip",
+      "comment" : "Postal code of the address, five digits as text; leading zeros count.",
+      "label" : "Postal code",
       "name" : "zip"
     } ],
-    "comment" : "A web site.",
-    "description" : "Web site dimension, versioned like items. Web sales point to the site the order was placed on.",
-    "label" : "web_site",
+    "comment" : "A web site that sells.",
+    "description" : "One row per version of a web site: site_id stays the same over the versions, rec_start_date and rec_end_date bound each. Web sales refer to the site the order was placed on.",
+    "label" : "Web site",
     "name" : "web_site",
     "table" : "web_site"
   } ],
   "label" : "tpcds",
   "links" : [ {
-    "comment" : "Day the location closed.",
+    "comment" : "Day it closed; empty while it is open.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "closed_date",
+    "label" : "closing date",
     "name" : "same_closed_date",
     "relations" : [ "fk_call_center_cc_closed_date_sk", "fk_store_s_closed_date_sk" ]
   }, {
-    "comment" : "Day the location opened.",
+    "comment" : "Day it opened.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "open_date",
+    "label" : "opening date",
     "name" : "same_open_date",
     "relations" : [ "fk_call_center_cc_open_date_sk", "fk_web_site_web_open_date_sk" ]
   }, {
-    "comment" : "Last day the row is valid or active.",
+    "comment" : "Last day the catalog page or the promotion is valid.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "end_date",
+    "label" : "end date",
     "name" : "same_end_date",
     "relations" : [ "fk_catalog_page_cp_end_date_sk", "fk_promotion_p_end_date_sk" ]
   }, {
-    "comment" : "First day the row is valid or active.",
+    "comment" : "First day the catalog page or the promotion is valid.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "start_date",
+    "label" : "start date",
     "name" : "same_start_date",
     "relations" : [ "fk_catalog_page_cp_start_date_sk", "fk_promotion_p_start_date_sk" ]
   }, {
-    "comment" : "The sale this return belongs to, joined on item and ticket or order number.",
-    "description" : "Joins a return to the sale it returns, on item and on ticket or order number.",
+    "comment" : "The sale a return belongs to: same item and same ticket or order number.",
+    "description" : "Leads from a return to the sale it belongs to, by item and by ticket or order number.",
     "label" : "sale",
     "name" : "same_sale",
     "relations" : [ "fk_catalog_returns_catalog_sales", "fk_store_returns_store_sales", "fk_web_returns_web_sales" ]
   }, {
-    "comment" : "The call center that took the order.",
+    "comment" : "Call center that took the order.",
     "description" : "Joins to call_center through the foreign key of the same role.",
-    "label" : "call_center",
+    "label" : "call center",
     "name" : "same_call_center",
     "relations" : [ "fk_catalog_returns_cr_call_center_sk", "fk_catalog_sales_cs_call_center_sk" ]
   }, {
-    "comment" : "The catalog page the item was ordered from.",
+    "comment" : "Catalog page the item was ordered from.",
     "description" : "Joins to catalog_page through the foreign key of the same role.",
-    "label" : "catalog_page",
+    "label" : "catalog page",
     "name" : "same_catalog_page",
     "relations" : [ "fk_catalog_returns_cr_catalog_page_sk", "fk_catalog_sales_cs_catalog_page_sk" ]
   }, {
-    "comment" : "The item sold, returned or counted.",
+    "comment" : "The item of the sale, the return, the stock count or the promotion.",
     "description" : "Joins to item through the foreign key of the same role.",
     "label" : "item",
     "name" : "same_item",
     "relations" : [ "fk_catalog_returns_cr_item_sk", "fk_catalog_sales_cs_item_sk", "fk_inventory_inv_item_sk", "fk_promotion_p_item_sk", "fk_store_returns_sr_item_sk", "fk_store_sales_ss_item_sk", "fk_web_returns_wr_item_sk", "fk_web_sales_ws_item_sk" ]
   }, {
-    "comment" : "The reason for the return.",
+    "comment" : "Reason the goods were returned for.",
     "description" : "Joins to reason through the foreign key of the same role.",
-    "label" : "reason",
+    "label" : "return reason",
     "name" : "same_reason",
     "relations" : [ "fk_catalog_returns_cr_reason_sk", "fk_store_returns_sr_reason_sk", "fk_web_returns_wr_reason_sk" ]
   }, {
-    "comment" : "Address of the customer who received the refund.",
+    "comment" : "Address of the customer who got the money back.",
     "description" : "Joins to customer_address through the foreign key of the same role.",
-    "label" : "refunded_addr",
+    "label" : "refunded customer's address",
     "name" : "same_refunded_addr",
     "relations" : [ "fk_catalog_returns_cr_refunded_addr_sk", "fk_web_returns_wr_refunded_addr_sk" ]
   }, {
-    "comment" : "Demographics of the customer who received the refund.",
+    "comment" : "Profile of the customer who got the money back: gender, marital status, education and so on.",
     "description" : "Joins to customer_demographics through the foreign key of the same role.",
-    "label" : "refunded_cdemo",
+    "label" : "refunded customer's profile",
     "name" : "same_refunded_cdemo",
     "relations" : [ "fk_catalog_returns_cr_refunded_cdemo_sk", "fk_web_returns_wr_refunded_cdemo_sk" ]
   }, {
-    "comment" : "Customer who paid and received the refund.",
+    "comment" : "Customer who got the money back.",
     "description" : "Joins to customer through the foreign key of the same role.",
-    "label" : "refunded_customer",
+    "label" : "refunded customer",
     "name" : "same_refunded_customer",
     "relations" : [ "fk_catalog_returns_cr_refunded_customer_sk", "fk_web_returns_wr_refunded_customer_sk" ]
   }, {
-    "comment" : "Household of the customer who received the refund.",
+    "comment" : "Household of the customer who got the money back: income, buying potential, vehicles.",
     "description" : "Joins to household_demographics through the foreign key of the same role.",
-    "label" : "refunded_hdemo",
+    "label" : "refunded customer's household",
     "name" : "same_refunded_hdemo",
     "relations" : [ "fk_catalog_returns_cr_refunded_hdemo_sk", "fk_web_returns_wr_refunded_hdemo_sk" ]
   }, {
-    "comment" : "Day the goods were returned.",
+    "comment" : "Day the goods came back.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "returned_date",
+    "label" : "return date",
     "name" : "same_returned_date",
     "relations" : [ "fk_catalog_returns_cr_returned_date_sk", "fk_store_returns_sr_returned_date_sk", "fk_web_returns_wr_returned_date_sk" ]
   }, {
-    "comment" : "Time of day the goods were returned.",
+    "comment" : "Time of day the goods came back.",
     "description" : "Joins to time_dim through the foreign key of the same role.",
-    "label" : "returned_time",
+    "label" : "return time",
     "name" : "same_returned_time",
     "relations" : [ "fk_catalog_returns_cr_returned_time_sk", "fk_web_returns_wr_returned_time_sk" ]
   }, {
     "comment" : "Address of the customer who sent the goods back.",
     "description" : "Joins to customer_address through the foreign key of the same role.",
-    "label" : "returning_addr",
+    "label" : "returning customer's address",
     "name" : "same_returning_addr",
     "relations" : [ "fk_catalog_returns_cr_returning_addr_sk", "fk_web_returns_wr_returning_addr_sk" ]
   }, {
-    "comment" : "Demographics of the customer who sent the goods back.",
+    "comment" : "Profile of the customer who sent the goods back: gender, marital status, education and so on.",
     "description" : "Joins to customer_demographics through the foreign key of the same role.",
-    "label" : "returning_cdemo",
+    "label" : "returning customer's profile",
     "name" : "same_returning_cdemo",
     "relations" : [ "fk_catalog_returns_cr_returning_cdemo_sk", "fk_web_returns_wr_returning_cdemo_sk" ]
   }, {
-    "comment" : "Customer who sent the goods back.",
+    "comment" : "Customer who sent the goods back; often another one than the refunded.",
     "description" : "Joins to customer through the foreign key of the same role.",
-    "label" : "returning_customer",
+    "label" : "returning customer",
     "name" : "same_returning_customer",
     "relations" : [ "fk_catalog_returns_cr_returning_customer_sk", "fk_web_returns_wr_returning_customer_sk" ]
   }, {
-    "comment" : "Household of the customer who sent the goods back.",
+    "comment" : "Household of the customer who sent the goods back: income, buying potential, vehicles.",
     "description" : "Joins to household_demographics through the foreign key of the same role.",
-    "label" : "returning_hdemo",
+    "label" : "returning customer's household",
     "name" : "same_returning_hdemo",
     "relations" : [ "fk_catalog_returns_cr_returning_hdemo_sk", "fk_web_returns_wr_returning_hdemo_sk" ]
   }, {
-    "comment" : "How the goods are shipped.",
+    "comment" : "How the goods are shipped, to the customer or back.",
     "description" : "Joins to ship_mode through the foreign key of the same role.",
-    "label" : "ship_mode",
+    "label" : "shipping mode",
     "name" : "same_ship_mode",
     "relations" : [ "fk_catalog_returns_cr_ship_mode_sk", "fk_catalog_sales_cs_ship_mode_sk", "fk_web_sales_ws_ship_mode_sk" ]
   }, {
-    "comment" : "The warehouse the goods ship from, or where stock is counted.",
+    "comment" : "The warehouse the goods are shipped from, come back to or are counted in.",
     "description" : "Joins to warehouse through the foreign key of the same role.",
     "label" : "warehouse",
     "name" : "same_warehouse",
     "relations" : [ "fk_catalog_returns_cr_warehouse_sk", "fk_catalog_sales_cs_warehouse_sk", "fk_inventory_inv_warehouse_sk", "fk_web_sales_ws_warehouse_sk" ]
   }, {
-    "comment" : "Billing address.",
+    "comment" : "Address the bill goes to.",
     "description" : "Joins to customer_address through the foreign key of the same role.",
-    "label" : "bill_addr",
+    "label" : "billing address",
     "name" : "same_bill_addr",
     "relations" : [ "fk_catalog_sales_cs_bill_addr_sk", "fk_web_sales_ws_bill_addr_sk" ]
   }, {
-    "comment" : "Demographics of the customer who is billed.",
+    "comment" : "Profile of the customer who gets the bill: gender, marital status, education and so on.",
     "description" : "Joins to customer_demographics through the foreign key of the same role.",
-    "label" : "bill_cdemo",
+    "label" : "billed customer's profile",
     "name" : "same_bill_cdemo",
     "relations" : [ "fk_catalog_sales_cs_bill_cdemo_sk", "fk_web_sales_ws_bill_cdemo_sk" ]
   }, {
-    "comment" : "Customer who is billed for the order.",
+    "comment" : "Customer who gets the bill; the usual meaning of customer for an order.",
     "description" : "Joins to customer through the foreign key of the same role.",
-    "label" : "bill_customer",
+    "label" : "billed customer",
     "name" : "same_bill_customer",
     "relations" : [ "fk_catalog_sales_cs_bill_customer_sk", "fk_web_sales_ws_bill_customer_sk" ]
   }, {
-    "comment" : "Household of the customer who is billed.",
+    "comment" : "Household of the customer who gets the bill: income, buying potential, vehicles.",
     "description" : "Joins to household_demographics through the foreign key of the same role.",
-    "label" : "bill_hdemo",
+    "label" : "billed customer's household",
     "name" : "same_bill_hdemo",
     "relations" : [ "fk_catalog_sales_cs_bill_hdemo_sk", "fk_web_sales_ws_bill_hdemo_sk" ]
   }, {
-    "comment" : "The promotion that applied.",
+    "comment" : "Promotion that applied to the sale.",
     "description" : "Joins to promotion through the foreign key of the same role.",
-    "label" : "promo",
+    "label" : "promotion",
     "name" : "same_promo",
     "relations" : [ "fk_catalog_sales_cs_promo_sk", "fk_store_sales_ss_promo_sk", "fk_web_sales_ws_promo_sk" ]
   }, {
-    "comment" : "Shipping address.",
+    "comment" : "Address the goods are sent to.",
     "description" : "Joins to customer_address through the foreign key of the same role.",
-    "label" : "ship_addr",
+    "label" : "shipping address",
     "name" : "same_ship_addr",
     "relations" : [ "fk_catalog_sales_cs_ship_addr_sk", "fk_web_sales_ws_ship_addr_sk" ]
   }, {
-    "comment" : "Demographics of the customer the goods are shipped to.",
+    "comment" : "Profile of the customer the goods are sent to: gender, marital status, education and so on.",
     "description" : "Joins to customer_demographics through the foreign key of the same role.",
-    "label" : "ship_cdemo",
+    "label" : "receiving customer's profile",
     "name" : "same_ship_cdemo",
     "relations" : [ "fk_catalog_sales_cs_ship_cdemo_sk", "fk_web_sales_ws_ship_cdemo_sk" ]
   }, {
-    "comment" : "Customer the goods are shipped to.",
+    "comment" : "Customer the goods are sent to; often, but not always, the billed one.",
     "description" : "Joins to customer through the foreign key of the same role.",
-    "label" : "ship_customer",
+    "label" : "receiving customer",
     "name" : "same_ship_customer",
     "relations" : [ "fk_catalog_sales_cs_ship_customer_sk", "fk_web_sales_ws_ship_customer_sk" ]
   }, {
     "comment" : "Day the goods were shipped.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "ship_date",
+    "label" : "ship date",
     "name" : "same_ship_date",
     "relations" : [ "fk_catalog_sales_cs_ship_date_sk", "fk_web_sales_ws_ship_date_sk" ]
   }, {
-    "comment" : "Household of the customer the goods are shipped to.",
+    "comment" : "Household of the customer the goods are sent to: income, buying potential, vehicles.",
     "description" : "Joins to household_demographics through the foreign key of the same role.",
-    "label" : "ship_hdemo",
+    "label" : "receiving customer's household",
     "name" : "same_ship_hdemo",
     "relations" : [ "fk_catalog_sales_cs_ship_hdemo_sk", "fk_web_sales_ws_ship_hdemo_sk" ]
   }, {
-    "comment" : "Day the sale was made.",
+    "comment" : "Day of the sale.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "sold_date",
+    "label" : "sold date",
     "name" : "same_sold_date",
     "relations" : [ "fk_catalog_sales_cs_sold_date_sk", "fk_store_sales_ss_sold_date_sk", "fk_web_sales_ws_sold_date_sk" ]
   }, {
-    "comment" : "Time of day the sale was made.",
+    "comment" : "Time of day of the sale.",
     "description" : "Joins to time_dim through the foreign key of the same role.",
-    "label" : "sold_time",
+    "label" : "sold time",
     "name" : "same_sold_time",
     "relations" : [ "fk_catalog_sales_cs_sold_time_sk", "fk_store_sales_ss_sold_time_sk", "fk_web_sales_ws_sold_time_sk" ]
   }, {
-    "comment" : "Current address of the customer.",
+    "comment" : "Address the customer has now. The address at the time of a purchase is on the sale.",
     "description" : "Joins to customer_address through the foreign key of the same role.",
-    "label" : "current_addr",
+    "label" : "current address",
     "name" : "same_current_addr",
     "relations" : [ "fk_customer_c_current_addr_sk" ]
   }, {
-    "comment" : "Current demographics of the customer.",
+    "comment" : "Profile of the customer now: gender, marital status, education and so on.",
     "description" : "Joins to customer_demographics through the foreign key of the same role.",
-    "label" : "current_cdemo",
+    "label" : "current customer profile",
     "name" : "same_current_cdemo",
     "relations" : [ "fk_customer_c_current_cdemo_sk" ]
   }, {
-    "comment" : "Current household of the customer.",
+    "comment" : "Profile of the customer's household now: income, buying potential, vehicles.",
     "description" : "Joins to household_demographics through the foreign key of the same role.",
-    "label" : "current_hdemo",
+    "label" : "current household profile",
     "name" : "same_current_hdemo",
     "relations" : [ "fk_customer_c_current_hdemo_sk" ]
   }, {
-    "comment" : "Day of the customer's first purchase.",
+    "comment" : "Day of the customer's first purchase, as recorded with the customer.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "first_sales_date",
+    "label" : "first purchase",
     "name" : "same_first_sales_date",
     "relations" : [ "fk_customer_c_first_sales_date_sk" ]
   }, {
-    "comment" : "Day of the customer's first shipment.",
+    "comment" : "Day of the first delivery to the customer, as recorded with the customer.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "first_shipto_date",
+    "label" : "first delivery",
     "name" : "same_first_shipto_date",
     "relations" : [ "fk_customer_c_first_shipto_date_sk" ]
   }, {
     "comment" : "Day of the customer's last review.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "last_review_date",
+    "label" : "last review",
     "name" : "same_last_review_date",
     "relations" : [ "fk_customer_c_last_review_date_sk" ]
   }, {
-    "comment" : "Income range of the household.",
+    "comment" : "Range the household's income is in.",
     "description" : "Joins to income_band through the foreign key of the same role.",
-    "label" : "income_band",
+    "label" : "income band",
     "name" : "same_income_band",
     "relations" : [ "fk_household_demographics_hd_income_band_sk" ]
   }, {
-    "comment" : "Date of the snapshot.",
+    "comment" : "Day the stock was counted.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "date",
+    "label" : "count date",
     "name" : "same_date",
     "relations" : [ "fk_inventory_inv_date_sk" ]
   }, {
-    "comment" : "Address of the customer at the time of the purchase.",
+    "comment" : "Address of the customer at the time; the one they have now is with the customer.",
     "description" : "Joins to customer_address through the foreign key of the same role.",
-    "label" : "addr",
+    "label" : "address",
     "name" : "same_addr",
     "relations" : [ "fk_store_returns_sr_addr_sk", "fk_store_sales_ss_addr_sk" ]
   }, {
-    "comment" : "Demographics of the customer.",
+    "comment" : "Profile of the customer at the time: gender, marital status, education and so on.",
     "description" : "Joins to customer_demographics through the foreign key of the same role.",
-    "label" : "cdemo",
+    "label" : "customer profile",
     "name" : "same_cdemo",
     "relations" : [ "fk_store_returns_sr_cdemo_sk", "fk_store_sales_ss_cdemo_sk" ]
   }, {
-    "comment" : "The customer.",
+    "comment" : "The customer of a store sale, a store return or a web page.",
     "description" : "Joins to customer through the foreign key of the same role.",
     "label" : "customer",
     "name" : "same_customer",
     "relations" : [ "fk_store_returns_sr_customer_sk", "fk_store_sales_ss_customer_sk", "fk_web_page_wp_customer_sk" ]
   }, {
-    "comment" : "Household of the customer.",
+    "comment" : "Profile of the customer's household at the time: income, buying potential, vehicles.",
     "description" : "Joins to household_demographics through the foreign key of the same role.",
-    "label" : "hdemo",
+    "label" : "household profile",
     "name" : "same_hdemo",
     "relations" : [ "fk_store_returns_sr_hdemo_sk", "fk_store_sales_ss_hdemo_sk" ]
   }, {
-    "comment" : "Time of day the goods were returned.",
+    "comment" : "Time of day the goods came back.",
     "description" : "Joins to time_dim through the foreign key of the same role.",
-    "label" : "return_time",
+    "label" : "return time",
     "name" : "same_return_time",
     "relations" : [ "fk_store_returns_sr_return_time_sk" ]
   }, {
-    "comment" : "The store.",
+    "comment" : "Store the line belongs to.",
     "description" : "Joins to store through the foreign key of the same role.",
     "label" : "store",
     "name" : "same_store",
     "relations" : [ "fk_store_returns_sr_store_sk", "fk_store_sales_ss_store_sk" ]
   }, {
-    "comment" : "Day the page was last accessed.",
+    "comment" : "Day the page was last opened.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "access_date",
+    "label" : "last access",
     "name" : "same_access_date",
     "relations" : [ "fk_web_page_wp_access_date_sk" ]
   }, {
     "comment" : "Day the page was created.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "creation_date",
+    "label" : "creation date",
     "name" : "same_creation_date",
     "relations" : [ "fk_web_page_wp_creation_date_sk" ]
   }, {
-    "comment" : "The web page the order came from.",
+    "comment" : "Web page the item was ordered on.",
     "description" : "Joins to web_page through the foreign key of the same role.",
-    "label" : "web_page",
+    "label" : "web page",
     "name" : "same_web_page",
     "relations" : [ "fk_web_returns_wr_web_page_sk", "fk_web_sales_ws_web_page_sk" ]
   }, {
-    "comment" : "The web site the order was placed on.",
+    "comment" : "Web site the order was placed on.",
     "description" : "Joins to web_site through the foreign key of the same role.",
-    "label" : "web_site",
+    "label" : "web site",
     "name" : "same_web_site",
     "relations" : [ "fk_web_sales_ws_web_site_sk" ]
   }, {
-    "comment" : "Day the location closed.",
+    "comment" : "Day the web site closed; empty while it is open.",
     "description" : "Joins to date_dim through the foreign key of the same role.",
-    "label" : "close_date",
+    "label" : "closing date",
     "name" : "same_close_date",
     "relations" : [ "fk_web_site_web_close_date_sk" ]
   } ],
