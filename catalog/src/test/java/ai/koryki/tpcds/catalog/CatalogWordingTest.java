@@ -52,7 +52,8 @@ class CatalogWordingTest {
         wording(en)
                 .forEach(
                         (where, comment) ->
-                                assertNotEquals(comment, german.get(where), where + " is not translated"));
+                                assertNotEquals(
+                                        comment, german.get(where), where + " is not translated"));
     }
 
     @Test
@@ -64,7 +65,11 @@ class CatalogWordingTest {
                     String label = text(a, "label");
                     assertTrue(
                             labels.add(label.toLowerCase(Locale.ROOT)),
-                            language + ": two columns of " + text(entity, "name") + " are " + label);
+                            language
+                                    + ": two columns of "
+                                    + text(entity, "name")
+                                    + " are "
+                                    + label);
                 }
             }
         }
@@ -143,7 +148,8 @@ class CatalogWordingTest {
     /** The text of a field, which must be there. */
     private static String text(JsonNode node, String field) {
         JsonNode value = node.get(field);
-        assertTrue(value != null && !value.asString().isBlank(), () -> "no " + field + " in " + node);
+        assertTrue(
+                value != null && !value.asString().isBlank(), () -> "no " + field + " in " + node);
         return value.asString();
     }
 }
