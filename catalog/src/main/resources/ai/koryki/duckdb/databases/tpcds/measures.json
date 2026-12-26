@@ -304,10 +304,10 @@
       {
         "name": "units_on_hand",
         "label": "Units on hand",
-        "description": "Units counted on hand, summed over every inventory count in the query: filter to one date for a stock level",
-        "expression": "sum(inv_quantity_on_hand)",
+        "description": "Units on hand at an inventory count, over all items and warehouses. Over several counts it is the average per count, never their sum",
+        "expression": "to_double(sum(inv_quantity_on_hand)) / count_distinct(inv_date_sk)",
         "concept": {
-          "typeFamily": "INTEGER"
+          "typeFamily": "DECIMAL"
         }
       }
     ],

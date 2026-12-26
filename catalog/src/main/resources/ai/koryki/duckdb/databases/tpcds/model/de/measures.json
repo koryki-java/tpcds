@@ -176,7 +176,7 @@
       {
         "name": "units_on_hand",
         "label": "Bestand",
-        "description": "Gezählte Stückzahl, summiert über alle Zählungen der Abfrage: für einen Bestand auf einen Tag einschränken"
+        "description": "Stück auf Lager bei einer Zählung, über alle Artikel und Lager. Bei mehreren Zählungen der Durchschnitt je Zählung, nie deren Summe"
       }
     ],
     "store": [
