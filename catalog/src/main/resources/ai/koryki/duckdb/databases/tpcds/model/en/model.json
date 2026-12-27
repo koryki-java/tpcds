@@ -887,7 +887,7 @@
       "name" : "week_seq"
     }, {
       "column" : "d_weekend",
-      "comment" : "Y on Friday and Saturday, otherwise N: this data set does not count Sunday. For Saturday and Sunday use day_name.",
+      "comment" : "Y on Friday and Saturday, otherwise N. In TPC-DS these two days are the weekend, not Saturday and Sunday as usual: its data generator dsdgen sets them so. For Saturday and Sunday use day_name.",
       "label" : "Weekend",
       "name" : "weekend"
     }, {
@@ -897,7 +897,7 @@
       "name" : "year"
     } ],
     "comment" : "One calendar day.",
-    "description" : "One row per day from 1900 to 2100, with its year, quarter, month, week and weekday. Sales and returns refer to it, some of them in several roles such as sold, shipped and returned. The sales of the data set are from 1998 to the first days of 2003.",
+    "description" : "One row per day from 1900 to 2100, with its year, quarter, month, week and weekday. The weekend is Friday and Saturday here. Sales and returns refer to it, some of them in several roles such as sold, shipped and returned. The sales of the data set are from 1998 to the first days of 2003.",
     "label" : "Calendar",
     "name" : "date_dim",
     "table" : "date_dim"

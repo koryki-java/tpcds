@@ -24,6 +24,9 @@ are translated.
   joins store, catalog and web sales to `date_dim`; `bill_customer` and `ship_customer` are the two
   customers of an order; `sale` joins a return to its sale on item and ticket/order number.
   Several roles can lead to the same dimension, so a query names the role it means.
+- **The weekend is Friday and Saturday.** `weekend` (`d_weekend`) is `Y` on these two days, because the
+  data generator dsdgen marks the days 5 and 6 while it counts from 0 for Sunday. The data stays as TPC-DS
+  generates it; the column comments say so. TPC-DS's own query 46 takes Saturday and Sunday, by `d_dow`.
 
 ## Paths over several tables
 
