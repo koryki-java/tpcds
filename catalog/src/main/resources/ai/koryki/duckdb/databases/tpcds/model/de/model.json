@@ -887,7 +887,7 @@
       "name" : "week_seq"
     }, {
       "column" : "d_weekend",
-      "comment" : "Y am Freitag und Samstag, sonst N: der Sonntag zählt in diesen Daten nicht dazu. Für Samstag und Sonntag day_name verwenden.",
+      "comment" : "Y am Freitag und Samstag, sonst N. In TPC-DS sind diese beiden Tage das Wochenende, nicht wie üblich Samstag und Sonntag: So legt es der Datengenerator dsdgen fest. Für Samstag und Sonntag day_name verwenden.",
       "label" : "Wochenende",
       "name" : "weekend"
     }, {
@@ -897,7 +897,7 @@
       "name" : "year"
     } ],
     "comment" : "Ein Kalendertag.",
-    "description" : "Eine Zeile je Tag von 1900 bis 2100, mit Jahr, Quartal, Monat, Woche und Wochentag. Verkäufe und Retouren verweisen darauf, manche in mehreren Rollen wie Verkauf, Versand und Rückgabe. Die Verkäufe der Daten liegen zwischen 1998 und den ersten Tagen von 2003.",
+    "description" : "Eine Zeile je Tag von 1900 bis 2100, mit Jahr, Quartal, Monat, Woche und Wochentag. Als Wochenende gelten hier Freitag und Samstag. Verkäufe und Retouren verweisen darauf, manche in mehreren Rollen wie Verkauf, Versand und Rückgabe. Die Verkäufe der Daten liegen zwischen 1998 und den ersten Tagen von 2003.",
     "label" : "Kalender",
     "name" : "date_dim",
     "table" : "date_dim"
