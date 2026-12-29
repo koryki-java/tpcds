@@ -1098,7 +1098,8 @@
     "comment" : "A call center that takes catalog orders.",
     "description" : "One row per version of a call center: call_center_id stays the same over the versions, rec_start_date and rec_end_date bound each. Catalog sales and returns refer to the call center that took the order.",
     "label" : "Call center",
-    "name" : "call_center"
+    "name" : "call_center",
+    "primaryKey" : [ "cc_call_center_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1203,7 +1204,8 @@
     "comment" : "A page of a printed catalog.",
     "description" : "One page of one catalog, valid from start_date to end_date. Catalog sales and returns refer to the page the item was ordered from.",
     "label" : "Catalog page",
-    "name" : "catalog_page"
+    "name" : "catalog_page",
+    "primaryKey" : [ "cp_catalog_page_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1506,7 +1508,8 @@
     "comment" : "One item returned from a catalog order.",
     "description" : "One row per returned item of a catalog order, with the refund and what the return cost. It belongs to the row of catalog_sales with the same item and order number. The refunded customer got the money back, the returning customer sent the goods back; they are often two different people.",
     "label" : "Catalog returns",
-    "name" : "catalog_returns"
+    "name" : "catalog_returns",
+    "primaryKey" : [ "cr_item_sk", "cr_order_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1886,7 +1889,8 @@
     "comment" : "One item sold through the catalog.",
     "description" : "One row per item of a catalog order; the rows of one order share the order number. The customer who gets the bill can differ from the one who gets the goods, so customer, profile, household and address each come twice: as bill_ and as ship_.",
     "label" : "Catalog sales",
-    "name" : "catalog_sales"
+    "name" : "catalog_sales",
+    "primaryKey" : [ "cs_item_sk", "cs_order_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2090,7 +2094,8 @@
     "comment" : "A person who buys.",
     "description" : "One row per person, with name, birth date and contact data. Address, customer profile and household profile here are the ones of today; those at the time of a purchase are on the sale.",
     "label" : "Customer",
-    "name" : "customer"
+    "name" : "customer",
+    "primaryKey" : [ "c_customer_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2239,7 +2244,8 @@
     "comment" : "A postal address.",
     "description" : "One row per address, not per person. Customers refer to it, and so do sales and returns for billing, shipping and refund.",
     "label" : "Address",
-    "name" : "customer_address"
+    "name" : "customer_address",
+    "primaryKey" : [ "ca_address_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2344,7 +2350,8 @@
     "comment" : "One combination of gender, marital status, education and other traits of a customer.",
     "description" : "One row per combination of gender, marital status, education, estimated purchases, credit rating and dependents. Many customers share a row: it is a profile, not a person, so do not count rows to count customers.",
     "label" : "Customer profile",
-    "name" : "customer_demographics"
+    "name" : "customer_demographics",
+    "primaryKey" : [ "cd_demo_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2664,7 +2671,8 @@
     "comment" : "One calendar day.",
     "description" : "One row per day from 1900 to 2100, with its year, quarter, month, week and weekday. The weekend is Friday and Saturday here. Sales and returns refer to it, some of them in several roles such as sold, shipped and returned. The sales of the data set are from 1998 to the first days of 2003.",
     "label" : "Calendar",
-    "name" : "date_dim"
+    "name" : "date_dim",
+    "primaryKey" : [ "d_date_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2725,7 +2733,8 @@
     "comment" : "One combination of income band, buying potential and other traits of a household.",
     "description" : "One row per combination of income band, buying potential, number of dependents and number of vehicles. Many households share a row: it is a profile, not a household.",
     "label" : "Household profile",
-    "name" : "household_demographics"
+    "name" : "household_demographics",
+    "primaryKey" : [ "hd_demo_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2764,7 +2773,8 @@
     "comment" : "A range of income.",
     "description" : "Twenty ranges of 10,000 each, from 0 to 200,000. The household profile refers to one of them.",
     "label" : "Income band",
-    "name" : "income_band"
+    "name" : "income_band",
+    "primaryKey" : [ "ib_income_band_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2814,7 +2824,8 @@
     "comment" : "Stock of one item in one warehouse on one day.",
     "description" : "One row per item, warehouse and day of a count. The stock is counted every few weeks, not every day, so look for the days there are. It is a level: compare days or average over them, but do not add them up.",
     "label" : "Inventory",
-    "name" : "inventory"
+    "name" : "inventory",
+    "primaryKey" : [ "inv_date_sk", "inv_item_sk", "inv_warehouse_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3062,7 +3073,8 @@
     "comment" : "A product that is sold.",
     "description" : "One row per version of a product: item_id stays the same over the versions, rec_start_date and rec_end_date bound each. The range is ordered by category, class and brand.",
     "label" : "Item",
-    "name" : "item"
+    "name" : "item",
+    "primaryKey" : [ "i_item_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3277,7 +3289,8 @@
     "comment" : "A promotion or advertising campaign.",
     "description" : "One row per promotion, with the item it advertises, its period, its cost and the ways it was advertised. Sales refer to the promotion that applied.",
     "label" : "Promotion",
-    "name" : "promotion"
+    "name" : "promotion",
+    "primaryKey" : [ "p_promo_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3316,7 +3329,8 @@
     "comment" : "A reason for a return.",
     "description" : "One row per reason goods are returned for, such as a wrong size or a damaged package. All three kinds of returns refer to it.",
     "label" : "Return reason",
-    "name" : "reason"
+    "name" : "reason",
+    "primaryKey" : [ "r_reason_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3388,7 +3402,8 @@
     "comment" : "A way of shipping.",
     "description" : "One row per way of shipping: speed, means of transport, carrier and contract. Catalog sales, web sales and catalog returns refer to it.",
     "label" : "Shipping mode",
-    "name" : "ship_mode"
+    "name" : "ship_mode",
+    "primaryKey" : [ "sm_ship_mode_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3713,7 +3728,8 @@
     "comment" : "A physical store.",
     "description" : "One row per version of a store: store_id stays the same over the versions, rec_start_date and rec_end_date bound each. With its name, manager, size, market, address and tax rate.",
     "label" : "Store",
-    "name" : "store"
+    "name" : "store",
+    "primaryKey" : [ "s_store_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3939,7 +3955,8 @@
     "comment" : "One item returned to a store.",
     "description" : "One row per returned item, with the refund and what the return cost, for the whole line. It belongs to the row of store_sales with the same item and ticket number.",
     "label" : "Store returns",
-    "name" : "store_returns"
+    "name" : "store_returns",
+    "primaryKey" : [ "sr_item_sk", "sr_ticket_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -4198,7 +4215,8 @@
     "comment" : "One item sold in a store.",
     "description" : "One row per item on a sales ticket; the rows of one purchase share the ticket number. list_price, sales_price and wholesale_cost are per unit; columns that begin with ext_ or net_ are for the whole line.",
     "label" : "Store sales",
-    "name" : "store_sales"
+    "name" : "store_sales",
+    "primaryKey" : [ "ss_item_sk", "ss_ticket_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -4315,7 +4333,8 @@
     "comment" : "One second of the day.",
     "description" : "One row per second of a day, with its hour, minute, shift, part of the day and meal. Sales and returns refer to it for their time of day.",
     "label" : "Time of day",
-    "name" : "time_dim"
+    "name" : "time_dim",
+    "primaryKey" : [ "t_time_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -4475,7 +4494,8 @@
     "comment" : "A warehouse.",
     "description" : "One row per warehouse, with its size and address. Stock is counted per warehouse, and catalog and web orders are shipped from one.",
     "label" : "Warehouse",
-    "name" : "warehouse"
+    "name" : "warehouse",
+    "primaryKey" : [ "w_warehouse_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -4635,7 +4655,8 @@
     "comment" : "A page of a web site.",
     "description" : "One row per version of a page: web_page_id stays the same over the versions, rec_start_date and rec_end_date bound each. With its type and what is on it. Web sales and returns refer to the page.",
     "label" : "Web page",
-    "name" : "web_page"
+    "name" : "web_page",
+    "primaryKey" : [ "wp_web_page_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -4905,7 +4926,8 @@
     "comment" : "One item returned from a web order.",
     "description" : "One row per returned item of a web order, with the refund and what the return cost. It belongs to the row of web_sales with the same item and order number. The refunded customer got the money back, the returning customer sent the goods back; they are often two different people.",
     "label" : "Web returns",
-    "name" : "web_returns"
+    "name" : "web_returns",
+    "primaryKey" : [ "wr_item_sk", "wr_order_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -5285,7 +5307,8 @@
     "comment" : "One item sold through a web site.",
     "description" : "One row per item of a web order; the rows of one order share the order number. As in catalog_sales, customer, profile, household and address each come twice: as bill_ and as ship_.",
     "label" : "Web sales",
-    "name" : "web_sales"
+    "name" : "web_sales",
+    "primaryKey" : [ "ws_item_sk", "ws_order_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -5577,6 +5600,7 @@
     "comment" : "A web site that sells.",
     "description" : "One row per version of a web site: site_id stays the same over the versions, rec_start_date and rec_end_date bound each. Web sales refer to the site the order was placed on.",
     "label" : "Web site",
-    "name" : "web_site"
+    "name" : "web_site",
+    "primaryKey" : [ "web_site_sk" ]
   } ]
 }
