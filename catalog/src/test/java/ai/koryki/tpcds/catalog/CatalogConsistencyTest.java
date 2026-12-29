@@ -29,7 +29,6 @@ import org.junit.jupiter.api.Test;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
-/** db.json and model.json must agree: what the model names has to exist in the schema. */
 class CatalogConsistencyTest {
 
     private static final Path DIR = Path.of("src/main/resources/ai/koryki/duckdb/databases/tpcds");

@@ -37,7 +37,6 @@ public final class BuildDatabase {
 
     private BuildDatabase() {}
 
-    /** {@code <scale factor> <database file>} */
     public static void main(String[] args) throws IOException, SQLException {
         if (args.length != 2) {
             throw new IllegalArgumentException(
