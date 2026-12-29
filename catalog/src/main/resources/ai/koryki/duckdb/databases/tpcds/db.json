@@ -762,8 +762,7 @@
       },
       "name" : "cc_call_center_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
@@ -773,8 +772,7 @@
       },
       "name" : "cc_call_center_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "City of the address.",
@@ -784,8 +782,7 @@
       },
       "name" : "cc_city",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Size class of the call center: small, medium or large.",
@@ -795,8 +792,7 @@
       },
       "name" : "cc_class",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day it closed; empty while it is open. Refers to date_dim.",
@@ -806,8 +802,7 @@
       },
       "name" : "cc_closed_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the company it belongs to.",
@@ -817,8 +812,7 @@
       },
       "name" : "cc_company",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the company it belongs to.",
@@ -828,8 +822,7 @@
       },
       "name" : "cc_company_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Country of the address, written out: United States.",
@@ -839,8 +832,7 @@
       },
       "name" : "cc_country",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "County of the address, such as Williamson County.",
@@ -850,8 +842,7 @@
       },
       "name" : "cc_county",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the division it belongs to.",
@@ -861,8 +852,7 @@
       },
       "name" : "cc_division",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the division it belongs to.",
@@ -872,8 +862,7 @@
       },
       "name" : "cc_division_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of people who work in the call center.",
@@ -883,8 +872,7 @@
       },
       "name" : "cc_employees",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Difference between local time and Greenwich Mean Time in hours, such as -5.00 for the US East Coast.",
@@ -894,8 +882,7 @@
       },
       "name" : "cc_gmt_offset",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Opening hours as text, such as 8AM-4PM.",
@@ -905,8 +892,7 @@
       },
       "name" : "cc_hours",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the person who runs it.",
@@ -916,8 +902,7 @@
       },
       "name" : "cc_manager",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the person responsible for its market.",
@@ -927,8 +912,7 @@
       },
       "name" : "cc_market_manager",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Class of the market, a free text without a fixed set of values.",
@@ -938,8 +922,7 @@
       },
       "name" : "cc_mkt_class",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Description of the market, a free text.",
@@ -949,8 +932,7 @@
       },
       "name" : "cc_mkt_desc",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the market it belongs to.",
@@ -960,8 +942,7 @@
       },
       "name" : "cc_mkt_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the call center, a region such as NY Metro.",
@@ -971,8 +952,7 @@
       },
       "name" : "cc_name",
       "namePos" : 1,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day it opened. Refers to date_dim.",
@@ -982,8 +962,7 @@
       },
       "name" : "cc_open_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Last day this version of the row was valid; empty for the current version.",
@@ -993,8 +972,7 @@
       },
       "name" : "cc_rec_end_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "First day this version of the row was valid.",
@@ -1004,8 +982,7 @@
       },
       "name" : "cc_rec_start_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Floor space of the call center in square feet.",
@@ -1015,8 +992,7 @@
       },
       "name" : "cc_sq_ft",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "State of the address as its two-letter code, such as TN for Tennessee.",
@@ -1026,8 +1002,7 @@
       },
       "name" : "cc_state",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the street, without its type and number.",
@@ -1037,8 +1012,7 @@
       },
       "name" : "cc_street_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "House number in the street.",
@@ -1048,8 +1022,7 @@
       },
       "name" : "cc_street_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Type of the street, such as Avenue, Lane or Boulevard. One type can be written in several ways, such as Drive and Dr.",
@@ -1059,8 +1032,7 @@
       },
       "name" : "cc_street_type",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Suite or apartment in the building, such as Suite 150.",
@@ -1070,8 +1042,7 @@
       },
       "name" : "cc_suite_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales tax rate as a fraction: 0.08 is 8 percent.",
@@ -1081,8 +1052,7 @@
       },
       "name" : "cc_tax_percentage",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Postal code of the address, five digits as text; leading zeros count.",
@@ -1092,13 +1062,13 @@
       },
       "name" : "cc_zip",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A call center that takes catalog orders.",
     "description" : "One row per version of a call center: call_center_id stays the same over the versions, rec_start_date and rec_end_date bound each. Catalog sales and returns refer to the call center that took the order.",
     "label" : "Call center",
-    "name" : "call_center"
+    "name" : "call_center",
+    "primaryKey" : [ "cc_call_center_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1109,8 +1079,7 @@
       },
       "name" : "cp_catalog_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code of 16 characters that names the row; there is one for every row.",
@@ -1120,8 +1089,7 @@
       },
       "name" : "cp_catalog_page_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the page inside its catalog.",
@@ -1131,8 +1099,7 @@
       },
       "name" : "cp_catalog_page_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -1142,8 +1109,7 @@
       },
       "name" : "cp_catalog_page_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Department the page belongs to; the same for every page of the data set.",
@@ -1153,8 +1119,7 @@
       },
       "name" : "cp_department",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Description of the page, a free text.",
@@ -1164,8 +1129,7 @@
       },
       "name" : "cp_description",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Last day the catalog page is valid. Refers to date_dim.",
@@ -1175,8 +1139,7 @@
       },
       "name" : "cp_end_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "First day the catalog page is valid. Refers to date_dim.",
@@ -1186,8 +1149,7 @@
       },
       "name" : "cp_start_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "How often the catalog is published: monthly, quarterly or bi-annual.",
@@ -1197,13 +1159,13 @@
       },
       "name" : "cp_type",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A page of a printed catalog.",
     "description" : "One page of one catalog, valid from start_date to end_date. Catalog sales and returns refer to the page the item was ordered from.",
     "label" : "Catalog page",
-    "name" : "catalog_page"
+    "name" : "catalog_page",
+    "primaryKey" : [ "cp_catalog_page_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1214,8 +1176,7 @@
       },
       "name" : "cr_call_center_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Catalog page the item was ordered from. Refers to catalog_page.",
@@ -1225,8 +1186,7 @@
       },
       "name" : "cr_catalog_page_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Fee for handling the return.",
@@ -1236,8 +1196,7 @@
       },
       "name" : "cr_fee",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Item the line is about. Refers to item.",
@@ -1247,8 +1206,7 @@
       },
       "name" : "cr_item_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "What the return cost the company: return shipping cost, tax and fee. The refund itself is not in it.",
@@ -1258,8 +1216,7 @@
       },
       "name" : "cr_net_loss",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the order; the lines of one order share it. Together with the item it identifies the line.",
@@ -1269,8 +1226,7 @@
       },
       "name" : "cr_order_number",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 2
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Reason the goods were returned for. Refers to reason.",
@@ -1280,8 +1236,7 @@
       },
       "name" : "cr_reason_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Address of the customer who got the money back. Refers to customer_address.",
@@ -1291,8 +1246,7 @@
       },
       "name" : "cr_refunded_addr_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Part of the refund paid in cash.",
@@ -1302,8 +1256,7 @@
       },
       "name" : "cr_refunded_cash",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer who got the money back: gender, marital status, education and so on. Refers to customer_demographics.",
@@ -1313,8 +1266,7 @@
       },
       "name" : "cr_refunded_cdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Customer who got the money back. Refers to customer.",
@@ -1324,8 +1276,7 @@
       },
       "name" : "cr_refunded_customer_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Household of the customer who got the money back: income, buying potential, vehicles. Refers to household_demographics.",
@@ -1335,8 +1286,7 @@
       },
       "name" : "cr_refunded_hdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Amount refunded for the units, before tax: cash, card and credit together.",
@@ -1346,8 +1296,7 @@
       },
       "name" : "cr_return_amount",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Refund plus its tax.",
@@ -1357,8 +1306,7 @@
       },
       "name" : "cr_return_amt_inc_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Units returned on this line.",
@@ -1368,8 +1316,7 @@
       },
       "name" : "cr_return_quantity",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "What sending the goods back cost.",
@@ -1379,8 +1326,7 @@
       },
       "name" : "cr_return_ship_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales tax on the refund.",
@@ -1390,8 +1336,7 @@
       },
       "name" : "cr_return_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day the goods came back. Refers to date_dim.",
@@ -1401,8 +1346,7 @@
       },
       "name" : "cr_returned_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Time of day the goods came back. Refers to time_dim.",
@@ -1412,8 +1356,7 @@
       },
       "name" : "cr_returned_time_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Address of the customer who sent the goods back. Refers to customer_address.",
@@ -1423,8 +1366,7 @@
       },
       "name" : "cr_returning_addr_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer who sent the goods back: gender, marital status, education and so on. Refers to customer_demographics.",
@@ -1434,8 +1376,7 @@
       },
       "name" : "cr_returning_cdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Customer who sent the goods back; often another one than the refunded. Refers to customer.",
@@ -1445,8 +1386,7 @@
       },
       "name" : "cr_returning_customer_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Household of the customer who sent the goods back: income, buying potential, vehicles. Refers to household_demographics.",
@@ -1456,8 +1396,7 @@
       },
       "name" : "cr_returning_hdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Part of the refund put back on the customer's card.",
@@ -1467,8 +1406,7 @@
       },
       "name" : "cr_reversed_charge",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "How the goods were shipped back. Refers to ship_mode.",
@@ -1478,8 +1416,7 @@
       },
       "name" : "cr_ship_mode_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Part of the refund given as credit for another purchase.",
@@ -1489,8 +1426,7 @@
       },
       "name" : "cr_store_credit",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Warehouse the goods came back to. Refers to warehouse.",
@@ -1500,13 +1436,13 @@
       },
       "name" : "cr_warehouse_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "One item returned from a catalog order.",
     "description" : "One row per returned item of a catalog order, with the refund and what the return cost. It belongs to the row of catalog_sales with the same item and order number. The refunded customer got the money back, the returning customer sent the goods back; they are often two different people.",
     "label" : "Catalog returns",
-    "name" : "catalog_returns"
+    "name" : "catalog_returns",
+    "primaryKey" : [ "cr_item_sk", "cr_order_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1517,8 +1453,7 @@
       },
       "name" : "cs_bill_addr_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer who gets the bill: gender, marital status, education and so on. Refers to customer_demographics.",
@@ -1528,8 +1463,7 @@
       },
       "name" : "cs_bill_cdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Customer who gets the bill; the usual meaning of customer for an order. Refers to customer.",
@@ -1539,8 +1473,7 @@
       },
       "name" : "cs_bill_customer_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Household of the customer who gets the bill: income, buying potential, vehicles. Refers to household_demographics.",
@@ -1550,8 +1483,7 @@
       },
       "name" : "cs_bill_hdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Call center that took the order. Refers to call_center.",
@@ -1561,8 +1493,7 @@
       },
       "name" : "cs_call_center_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Catalog page the item was ordered from. Refers to catalog_page.",
@@ -1572,8 +1503,7 @@
       },
       "name" : "cs_catalog_page_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Value of the coupons used on the line.",
@@ -1583,8 +1513,7 @@
       },
       "name" : "cs_coupon_amt",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Discount on the line: list price less sales price, times units.",
@@ -1594,8 +1523,7 @@
       },
       "name" : "cs_ext_discount_amt",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "List price per unit times units: the value before any discount.",
@@ -1605,8 +1533,7 @@
       },
       "name" : "cs_ext_list_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales price per unit times units: after discount, before coupons, tax and shipping.",
@@ -1616,8 +1543,7 @@
       },
       "name" : "cs_ext_sales_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "What shipping the line cost.",
@@ -1627,8 +1553,7 @@
       },
       "name" : "cs_ext_ship_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales tax on the line.",
@@ -1638,8 +1563,7 @@
       },
       "name" : "cs_ext_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Wholesale cost per unit times units.",
@@ -1649,8 +1573,7 @@
       },
       "name" : "cs_ext_wholesale_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Item the line is about. Refers to item.",
@@ -1660,8 +1583,7 @@
       },
       "name" : "cs_item_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Price of one unit before any discount.",
@@ -1671,8 +1593,7 @@
       },
       "name" : "cs_list_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "What the customer paid for the line: sales price times units less coupons, before tax and shipping.",
@@ -1682,8 +1603,7 @@
       },
       "name" : "cs_net_paid",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Net paid plus shipping cost, before tax.",
@@ -1693,8 +1613,7 @@
       },
       "name" : "cs_net_paid_inc_ship",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Net paid plus shipping cost and tax.",
@@ -1704,8 +1623,7 @@
       },
       "name" : "cs_net_paid_inc_ship_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Net paid plus tax.",
@@ -1715,8 +1633,7 @@
       },
       "name" : "cs_net_paid_inc_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profit on the line: net paid less the wholesale cost of the line. Negative for a loss.",
@@ -1726,8 +1643,7 @@
       },
       "name" : "cs_net_profit",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the order; the lines of one order share it. Together with the item it identifies the line.",
@@ -1737,8 +1653,7 @@
       },
       "name" : "cs_order_number",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 2
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Promotion that applied to the sale. Refers to promotion.",
@@ -1748,8 +1663,7 @@
       },
       "name" : "cs_promo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Units sold on this line.",
@@ -1759,8 +1673,7 @@
       },
       "name" : "cs_quantity",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Price of one unit after discount, before coupons.",
@@ -1770,8 +1683,7 @@
       },
       "name" : "cs_sales_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Address the goods are sent to. Refers to customer_address.",
@@ -1781,8 +1693,7 @@
       },
       "name" : "cs_ship_addr_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer the goods are sent to: gender, marital status, education and so on. Refers to customer_demographics.",
@@ -1792,8 +1703,7 @@
       },
       "name" : "cs_ship_cdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Customer the goods are sent to; often, but not always, the billed one. Refers to customer.",
@@ -1803,8 +1713,7 @@
       },
       "name" : "cs_ship_customer_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day the goods were shipped. Refers to date_dim.",
@@ -1814,8 +1723,7 @@
       },
       "name" : "cs_ship_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Household of the customer the goods are sent to: income, buying potential, vehicles. Refers to household_demographics.",
@@ -1825,8 +1733,7 @@
       },
       "name" : "cs_ship_hdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "How the goods were shipped. Refers to ship_mode.",
@@ -1836,8 +1743,7 @@
       },
       "name" : "cs_ship_mode_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day of the sale. Refers to date_dim.",
@@ -1847,8 +1753,7 @@
       },
       "name" : "cs_sold_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Time of day of the sale. Refers to time_dim.",
@@ -1858,8 +1763,7 @@
       },
       "name" : "cs_sold_time_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Warehouse the goods were shipped from. Refers to warehouse.",
@@ -1869,8 +1773,7 @@
       },
       "name" : "cs_warehouse_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "What one unit cost the company at the time of the sale.",
@@ -1880,13 +1783,13 @@
       },
       "name" : "cs_wholesale_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "One item sold through the catalog.",
     "description" : "One row per item of a catalog order; the rows of one order share the order number. The customer who gets the bill can differ from the one who gets the goods, so customer, profile, household and address each come twice: as bill_ and as ship_.",
     "label" : "Catalog sales",
-    "name" : "catalog_sales"
+    "name" : "catalog_sales",
+    "primaryKey" : [ "cs_item_sk", "cs_order_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1897,8 +1800,7 @@
       },
       "name" : "c_birth_country",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day of the month the customer was born on, 1 to 31.",
@@ -1908,8 +1810,7 @@
       },
       "name" : "c_birth_day",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Month the customer was born in, 1 to 12.",
@@ -1919,8 +1820,7 @@
       },
       "name" : "c_birth_month",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Year the customer was born in.",
@@ -1930,8 +1830,7 @@
       },
       "name" : "c_birth_year",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Address the customer has now. The address at the time of a purchase is on the sale. Refers to customer_address.",
@@ -1941,8 +1840,7 @@
       },
       "name" : "c_current_addr_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer now: gender, marital status, education and so on. Refers to customer_demographics.",
@@ -1952,8 +1850,7 @@
       },
       "name" : "c_current_cdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer's household now: income, buying potential, vehicles. Refers to household_demographics.",
@@ -1963,8 +1860,7 @@
       },
       "name" : "c_current_hdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code of 16 characters that names the row; there is one for every row.",
@@ -1974,8 +1870,7 @@
       },
       "name" : "c_customer_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -1985,8 +1880,7 @@
       },
       "name" : "c_customer_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Email address of the customer.",
@@ -1996,8 +1890,7 @@
       },
       "name" : "c_email_address",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "First name of the customer.",
@@ -2007,8 +1900,7 @@
       },
       "name" : "c_first_name",
       "namePos" : 2,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day of the customer's first purchase, as recorded with the customer. Refers to date_dim.",
@@ -2018,8 +1910,7 @@
       },
       "name" : "c_first_sales_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day of the first delivery to the customer, as recorded with the customer. Refers to date_dim.",
@@ -2029,8 +1920,7 @@
       },
       "name" : "c_first_shipto_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Last name of the customer.",
@@ -2040,8 +1930,7 @@
       },
       "name" : "c_last_name",
       "namePos" : 1,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day of the customer's last review. Refers to date_dim.",
@@ -2051,8 +1940,7 @@
       },
       "name" : "c_last_review_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Login name of the customer; empty for every customer of the data set.",
@@ -2062,8 +1950,7 @@
       },
       "name" : "c_login",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the customer is a preferred customer, otherwise N.",
@@ -2073,8 +1960,7 @@
       },
       "name" : "c_preferred_cust_flag",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Form of address: Mr., Mrs., Ms., Miss, Dr. or Sir.",
@@ -2084,13 +1970,13 @@
       },
       "name" : "c_salutation",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A person who buys.",
     "description" : "One row per person, with name, birth date and contact data. Address, customer profile and household profile here are the ones of today; those at the time of a purchase are on the sale.",
     "label" : "Customer",
-    "name" : "customer"
+    "name" : "customer",
+    "primaryKey" : [ "c_customer_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2101,8 +1987,7 @@
       },
       "name" : "ca_address_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -2112,8 +1997,7 @@
       },
       "name" : "ca_address_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "City of the address.",
@@ -2123,8 +2007,7 @@
       },
       "name" : "ca_city",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Country of the address, written out: United States.",
@@ -2134,8 +2017,7 @@
       },
       "name" : "ca_country",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "County of the address, such as Williamson County.",
@@ -2145,8 +2027,7 @@
       },
       "name" : "ca_county",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Difference between local time and Greenwich Mean Time in hours, such as -5.00 for the US East Coast.",
@@ -2156,8 +2037,7 @@
       },
       "name" : "ca_gmt_offset",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Kind of dwelling at the address: apartment, condo or single family.",
@@ -2167,8 +2047,7 @@
       },
       "name" : "ca_location_type",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "State of the address as its two-letter code, such as TN for Tennessee.",
@@ -2178,8 +2057,7 @@
       },
       "name" : "ca_state",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the street, without its type and number.",
@@ -2189,8 +2067,7 @@
       },
       "name" : "ca_street_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "House number in the street.",
@@ -2200,8 +2077,7 @@
       },
       "name" : "ca_street_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Type of the street, such as Avenue, Lane or Boulevard. One type can be written in several ways, such as Drive and Dr.",
@@ -2211,8 +2087,7 @@
       },
       "name" : "ca_street_type",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Suite or apartment in the building, such as Suite 150.",
@@ -2222,8 +2097,7 @@
       },
       "name" : "ca_suite_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Postal code of the address, five digits as text; leading zeros count.",
@@ -2233,13 +2107,13 @@
       },
       "name" : "ca_zip",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A postal address.",
     "description" : "One row per address, not per person. Customers refer to it, and so do sales and returns for billing, shipping and refund.",
     "label" : "Address",
-    "name" : "customer_address"
+    "name" : "customer_address",
+    "primaryKey" : [ "ca_address_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2250,8 +2124,7 @@
       },
       "name" : "cd_credit_rating",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -2261,8 +2134,7 @@
       },
       "name" : "cd_demo_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Number of dependents who go to college, 0 to 6.",
@@ -2272,8 +2144,7 @@
       },
       "name" : "cd_dep_college_count",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of people who depend on the customer, 0 to 6.",
@@ -2283,8 +2154,7 @@
       },
       "name" : "cd_dep_count",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of dependents who have a job, 0 to 6.",
@@ -2294,8 +2164,7 @@
       },
       "name" : "cd_dep_employed_count",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Highest education: Primary, Secondary, College, 2 yr Degree, 4 yr Degree, Advanced Degree or Unknown.",
@@ -2305,8 +2174,7 @@
       },
       "name" : "cd_education_status",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Gender: M for male, F for female.",
@@ -2316,8 +2184,7 @@
       },
       "name" : "cd_gender",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Marital status: M married, S single, D divorced, W widowed, U unknown.",
@@ -2327,8 +2194,7 @@
       },
       "name" : "cd_marital_status",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Estimated yearly purchases of such a customer, 500 to 10000 in steps of 500.",
@@ -2338,13 +2204,13 @@
       },
       "name" : "cd_purchase_estimate",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "One combination of gender, marital status, education and other traits of a customer.",
     "description" : "One row per combination of gender, marital status, education, estimated purchases, credit rating and dependents. Many customers share a row: it is a profile, not a person, so do not count rows to count customers.",
     "label" : "Customer profile",
-    "name" : "customer_demographics"
+    "name" : "customer_demographics",
+    "primaryKey" : [ "cd_demo_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2355,8 +2221,7 @@
       },
       "name" : "d_current_day",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y for the days of the month the data set takes as the current one, January 2003; not the month of today.",
@@ -2366,8 +2231,7 @@
       },
       "name" : "d_current_month",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y for the days of the quarter the data set takes as the current one, the first of 2003; not the quarter of today.",
@@ -2377,8 +2241,7 @@
       },
       "name" : "d_current_quarter",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y for the days of the week the data set takes as the current one; none is marked in this data set.",
@@ -2388,8 +2251,7 @@
       },
       "name" : "d_current_week",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y for the days of the year the data set takes as the current one, 2003; not the year of today.",
@@ -2399,8 +2261,7 @@
       },
       "name" : "d_current_year",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The calendar day.",
@@ -2410,8 +2271,7 @@
       },
       "name" : "d_date",
       "namePos" : 1,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code of 16 characters that names the row; there is one for every row.",
@@ -2421,8 +2281,7 @@
       },
       "name" : "d_date_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of the day; other tables refer to it. The keys are consecutive numbers, so their difference is a number of days.",
@@ -2432,8 +2291,7 @@
       },
       "name" : "d_date_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Name of the weekday in English, such as Monday.",
@@ -2443,8 +2301,7 @@
       },
       "name" : "d_day_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day of the month, 1 to 31.",
@@ -2455,8 +2312,7 @@
       },
       "name" : "d_dom",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day of the week as a number, 0 for Sunday to 6 for Saturday. Good for sorting; day_name is the word.",
@@ -2467,8 +2323,7 @@
       },
       "name" : "d_dow",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Date key of the first day of this month.",
@@ -2478,8 +2333,7 @@
       },
       "name" : "d_first_dom",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the day before was a holiday, otherwise N.",
@@ -2489,8 +2343,7 @@
       },
       "name" : "d_following_holiday",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Fiscal quarters counted through all years; the same as quarter_seq in this data set.",
@@ -2500,8 +2353,7 @@
       },
       "name" : "d_fy_quarter_seq",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Fiscal weeks counted through all years; the same as week_seq in this data set.",
@@ -2511,8 +2363,7 @@
       },
       "name" : "d_fy_week_seq",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Fiscal year; the same as the calendar year in this data set.",
@@ -2523,8 +2374,7 @@
       },
       "name" : "d_fy_year",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the day is a holiday, otherwise N.",
@@ -2534,8 +2384,7 @@
       },
       "name" : "d_holiday",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Meant as the date key of the last day of this month, but the generator of the data set fills in another day. Take the end of the month from the date instead.",
@@ -2545,8 +2394,7 @@
       },
       "name" : "d_last_dom",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Months counted through all years from January 1900, which is 0; a different number for every month, so it orders months across years.",
@@ -2556,8 +2404,7 @@
       },
       "name" : "d_month_seq",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Month of the year, 1 to 12. The same number stands for that month in every year: use it with the year, or month_seq, to tell the years apart.",
@@ -2568,8 +2415,7 @@
       },
       "name" : "d_moy",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Quarter of the year, 1 to 4. The same number stands for that quarter in every year; quarter_name has the year in it.",
@@ -2580,8 +2426,7 @@
       },
       "name" : "d_qoy",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Quarter with its year, such as 2001Q1.",
@@ -2591,8 +2436,7 @@
       },
       "name" : "d_quarter_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Quarters counted through all years from the first quarter of 1900, which is 1; a different number for every quarter.",
@@ -2602,8 +2446,7 @@
       },
       "name" : "d_quarter_seq",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Date key of the same day one quarter earlier.",
@@ -2613,8 +2456,7 @@
       },
       "name" : "d_same_day_lq",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Date key of the same day one year earlier.",
@@ -2624,8 +2466,7 @@
       },
       "name" : "d_same_day_ly",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Weeks counted through all years; a different number for every week. A week runs from Tuesday to Monday here.",
@@ -2635,8 +2476,7 @@
       },
       "name" : "d_week_seq",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y on Friday and Saturday, otherwise N. In TPC-DS these two days are the weekend, not Saturday and Sunday as usual: its data generator dsdgen sets them so. For Saturday and Sunday use day_name.",
@@ -2646,8 +2486,7 @@
       },
       "name" : "d_weekend",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Calendar year, such as 2001.",
@@ -2658,13 +2497,13 @@
       },
       "name" : "d_year",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "One calendar day.",
     "description" : "One row per day from 1900 to 2100, with its year, quarter, month, week and weekday. The weekend is Friday and Saturday here. Sales and returns refer to it, some of them in several roles such as sold, shipped and returned. The sales of the data set are from 1998 to the first days of 2003.",
     "label" : "Calendar",
-    "name" : "date_dim"
+    "name" : "date_dim",
+    "primaryKey" : [ "d_date_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2675,8 +2514,7 @@
       },
       "name" : "hd_buy_potential",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -2686,8 +2524,7 @@
       },
       "name" : "hd_demo_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Number of dependents in the household, 0 to 9.",
@@ -2697,8 +2534,7 @@
       },
       "name" : "hd_dep_count",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Range the household's income is in. Refers to income_band.",
@@ -2708,8 +2544,7 @@
       },
       "name" : "hd_income_band_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of vehicles of the household, 0 to 4; -1 means unknown.",
@@ -2719,13 +2554,13 @@
       },
       "name" : "hd_vehicle_count",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "One combination of income band, buying potential and other traits of a household.",
     "description" : "One row per combination of income band, buying potential, number of dependents and number of vehicles. Many households share a row: it is a profile, not a household.",
     "label" : "Household profile",
-    "name" : "household_demographics"
+    "name" : "household_demographics",
+    "primaryKey" : [ "hd_demo_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2736,8 +2571,7 @@
       },
       "name" : "ib_income_band_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Smallest income of the range, inclusive.",
@@ -2747,8 +2581,7 @@
       },
       "name" : "ib_lower_bound",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Largest income of the range, inclusive.",
@@ -2758,13 +2591,13 @@
       },
       "name" : "ib_upper_bound",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A range of income.",
     "description" : "Twenty ranges of 10,000 each, from 0 to 200,000. The household profile refers to one of them.",
     "label" : "Income band",
-    "name" : "income_band"
+    "name" : "income_band",
+    "primaryKey" : [ "ib_income_band_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2775,8 +2608,7 @@
       },
       "name" : "inv_date_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Item that was counted. Refers to item.",
@@ -2786,8 +2618,7 @@
       },
       "name" : "inv_item_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 2
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Units of the item in the warehouse on that day. A stock level: do not add it up over several days.",
@@ -2797,8 +2628,7 @@
       },
       "name" : "inv_quantity_on_hand",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Warehouse the stock was counted in. Refers to warehouse.",
@@ -2808,13 +2638,13 @@
       },
       "name" : "inv_warehouse_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 3
+      "nullable" : false
     } ],
     "comment" : "Stock of one item in one warehouse on one day.",
     "description" : "One row per item, warehouse and day of a count. The stock is counted every few weeks, not every day, so look for the days there are. It is a level: compare days or average over them, but do not add them up.",
     "label" : "Inventory",
-    "name" : "inventory"
+    "name" : "inventory",
+    "primaryKey" : [ "inv_date_sk", "inv_item_sk", "inv_warehouse_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -2825,8 +2655,7 @@
       },
       "name" : "i_brand",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the brand.",
@@ -2836,8 +2665,7 @@
       },
       "name" : "i_brand_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Category of the item, the top level of the range: Books, Children, Electronics, Home, Jewelry, Men, Music, Shoes, Sports or Women.",
@@ -2847,8 +2675,7 @@
       },
       "name" : "i_category",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the category, 1 to 10.",
@@ -2858,8 +2685,7 @@
       },
       "name" : "i_category_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Class of the item inside its category, such as pop or country in Music.",
@@ -2869,8 +2695,7 @@
       },
       "name" : "i_class",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the class inside its category; the same number means another class in another category.",
@@ -2880,8 +2705,7 @@
       },
       "name" : "i_class_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Color of the item, in lower case, such as almond or yellow.",
@@ -2891,8 +2715,7 @@
       },
       "name" : "i_color",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Container the item is packed in; Unknown for every item of the data set.",
@@ -2902,8 +2725,7 @@
       },
       "name" : "i_container",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "List price of one unit now. The price at the time of a sale is on the sale.",
@@ -2913,8 +2735,7 @@
       },
       "name" : "i_current_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Formulation of the item, a made-up code.",
@@ -2924,8 +2745,7 @@
       },
       "name" : "i_formulation",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Description of the item, a free text.",
@@ -2935,8 +2755,7 @@
       },
       "name" : "i_item_desc",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code that stays the same over all versions of the row. Count distinct values of it to count things rather than versions.",
@@ -2946,8 +2765,7 @@
       },
       "name" : "i_item_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
@@ -2957,8 +2775,7 @@
       },
       "name" : "i_item_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Number of the person responsible for the item.",
@@ -2968,8 +2785,7 @@
       },
       "name" : "i_manager_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the manufacturer.",
@@ -2979,8 +2795,7 @@
       },
       "name" : "i_manufact",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the manufacturer.",
@@ -2990,8 +2805,7 @@
       },
       "name" : "i_manufact_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the product.",
@@ -3001,8 +2815,7 @@
       },
       "name" : "i_product_name",
       "namePos" : 1,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Last day this version of the row was valid; empty for the current version.",
@@ -3012,8 +2825,7 @@
       },
       "name" : "i_rec_end_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "First day this version of the row was valid.",
@@ -3023,8 +2835,7 @@
       },
       "name" : "i_rec_start_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Size of the item: petite, small, medium, large, extra large, economy or N/A.",
@@ -3034,8 +2845,7 @@
       },
       "name" : "i_size",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Unit the item is sold in, such as Box or Dozen.",
@@ -3045,8 +2855,7 @@
       },
       "name" : "i_units",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Price the company pays for one unit now. The cost at the time of a sale is on the sale.",
@@ -3056,13 +2865,13 @@
       },
       "name" : "i_wholesale_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A product that is sold.",
     "description" : "One row per version of a product: item_id stays the same over the versions, rec_start_date and rec_end_date bound each. The range is ordered by category, class and brand.",
     "label" : "Item",
-    "name" : "item"
+    "name" : "item",
+    "primaryKey" : [ "i_item_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3073,8 +2882,7 @@
       },
       "name" : "p_channel_catalog",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the promotion ran as a demonstration, otherwise N; N for every promotion of the data set.",
@@ -3084,8 +2892,7 @@
       },
       "name" : "p_channel_demo",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Details of how the promotion ran, a free text.",
@@ -3095,8 +2902,7 @@
       },
       "name" : "p_channel_details",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the promotion ran by direct mail, otherwise N. The only channel that is used in this data set.",
@@ -3106,8 +2912,7 @@
       },
       "name" : "p_channel_dmail",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the promotion ran by email, otherwise N; N for every promotion of the data set.",
@@ -3117,8 +2922,7 @@
       },
       "name" : "p_channel_email",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the promotion ran at an event, otherwise N; N for every promotion of the data set.",
@@ -3128,8 +2932,7 @@
       },
       "name" : "p_channel_event",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the promotion ran in the press, otherwise N; N for every promotion of the data set.",
@@ -3139,8 +2942,7 @@
       },
       "name" : "p_channel_press",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the promotion ran on the radio, otherwise N; N for every promotion of the data set.",
@@ -3150,8 +2952,7 @@
       },
       "name" : "p_channel_radio",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the promotion ran on television, otherwise N; N for every promotion of the data set.",
@@ -3161,8 +2962,7 @@
       },
       "name" : "p_channel_tv",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "What the promotion cost; 1000.00 for every promotion of the data set.",
@@ -3172,8 +2972,7 @@
       },
       "name" : "p_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the discount of the promotion is active, otherwise N; N for every promotion of the data set.",
@@ -3183,8 +2982,7 @@
       },
       "name" : "p_discount_active",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Last day of the promotion. Refers to date_dim.",
@@ -3194,8 +2992,7 @@
       },
       "name" : "p_end_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Item the promotion advertises. Refers to item.",
@@ -3205,8 +3002,7 @@
       },
       "name" : "p_item_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code of 16 characters that names the row; there is one for every row.",
@@ -3216,8 +3012,7 @@
       },
       "name" : "p_promo_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the promotion. Several promotions can have the same name.",
@@ -3227,8 +3022,7 @@
       },
       "name" : "p_promo_name",
       "namePos" : 1,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -3238,8 +3032,7 @@
       },
       "name" : "p_promo_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Purpose of the promotion; Unknown for every promotion of the data set.",
@@ -3249,8 +3042,7 @@
       },
       "name" : "p_purpose",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Response the promotion aims at; 1 for every promotion of the data set.",
@@ -3260,8 +3052,7 @@
       },
       "name" : "p_response_target",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "First day of the promotion. Refers to date_dim.",
@@ -3271,13 +3062,13 @@
       },
       "name" : "p_start_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A promotion or advertising campaign.",
     "description" : "One row per promotion, with the item it advertises, its period, its cost and the ways it was advertised. Sales refer to the promotion that applied.",
     "label" : "Promotion",
-    "name" : "promotion"
+    "name" : "promotion",
+    "primaryKey" : [ "p_promo_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3288,8 +3079,7 @@
       },
       "name" : "r_reason_desc",
       "namePos" : 1,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code of 16 characters that names the row; there is one for every row.",
@@ -3299,8 +3089,7 @@
       },
       "name" : "r_reason_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -3310,13 +3099,13 @@
       },
       "name" : "r_reason_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     } ],
     "comment" : "A reason for a return.",
     "description" : "One row per reason goods are returned for, such as a wrong size or a damaged package. All three kinds of returns refer to it.",
     "label" : "Return reason",
-    "name" : "reason"
+    "name" : "reason",
+    "primaryKey" : [ "r_reason_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3327,8 +3116,7 @@
       },
       "name" : "sm_carrier",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Means of transport: AIR, SEA, SURFACE or BIKE.",
@@ -3338,8 +3126,7 @@
       },
       "name" : "sm_code",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code of the contract with the carrier.",
@@ -3349,8 +3136,7 @@
       },
       "name" : "sm_contract",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code of 16 characters that names the row; there is one for every row.",
@@ -3360,8 +3146,7 @@
       },
       "name" : "sm_ship_mode_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -3371,8 +3156,7 @@
       },
       "name" : "sm_ship_mode_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "How fast the goods are shipped: REGULAR, EXPRESS, TWO DAY, NEXT DAY, OVERNIGHT or LIBRARY.",
@@ -3382,13 +3166,13 @@
       },
       "name" : "sm_type",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A way of shipping.",
     "description" : "One row per way of shipping: speed, means of transport, carrier and contract. Catalog sales, web sales and catalog returns refer to it.",
     "label" : "Shipping mode",
-    "name" : "ship_mode"
+    "name" : "ship_mode",
+    "primaryKey" : [ "sm_ship_mode_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3399,8 +3183,7 @@
       },
       "name" : "s_city",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day it closed; empty while it is open. Refers to date_dim.",
@@ -3410,8 +3193,7 @@
       },
       "name" : "s_closed_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the company it belongs to.",
@@ -3421,8 +3203,7 @@
       },
       "name" : "s_company_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the company it belongs to.",
@@ -3432,8 +3213,7 @@
       },
       "name" : "s_company_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Country of the address, written out: United States.",
@@ -3443,8 +3223,7 @@
       },
       "name" : "s_country",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "County of the address, such as Williamson County.",
@@ -3454,8 +3233,7 @@
       },
       "name" : "s_county",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the division it belongs to.",
@@ -3465,8 +3243,7 @@
       },
       "name" : "s_division_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the division it belongs to.",
@@ -3476,8 +3253,7 @@
       },
       "name" : "s_division_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Floor space of the store in square feet.",
@@ -3487,8 +3263,7 @@
       },
       "name" : "s_floor_space",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Class of the area the store is in; Unknown for every store of the data set.",
@@ -3498,8 +3273,7 @@
       },
       "name" : "s_geography_class",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Difference between local time and Greenwich Mean Time in hours, such as -5.00 for the US East Coast.",
@@ -3509,8 +3283,7 @@
       },
       "name" : "s_gmt_offset",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Opening hours as text, such as 8AM-4PM.",
@@ -3520,8 +3293,7 @@
       },
       "name" : "s_hours",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the person who runs it.",
@@ -3531,8 +3303,7 @@
       },
       "name" : "s_manager",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Description of the market, a free text.",
@@ -3542,8 +3313,7 @@
       },
       "name" : "s_market_desc",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the market it belongs to.",
@@ -3553,8 +3323,7 @@
       },
       "name" : "s_market_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the person responsible for its market.",
@@ -3564,8 +3333,7 @@
       },
       "name" : "s_market_manager",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of people who work in the store.",
@@ -3575,8 +3343,7 @@
       },
       "name" : "s_number_employees",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Last day this version of the row was valid; empty for the current version.",
@@ -3586,8 +3353,7 @@
       },
       "name" : "s_rec_end_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "First day this version of the row was valid.",
@@ -3597,8 +3363,7 @@
       },
       "name" : "s_rec_start_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "State of the address as its two-letter code, such as TN for Tennessee.",
@@ -3608,8 +3373,7 @@
       },
       "name" : "s_state",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code that stays the same over all versions of the row. Count distinct values of it to count things rather than versions.",
@@ -3619,8 +3383,7 @@
       },
       "name" : "s_store_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the store. Several stores can have the same name; the store code tells them apart.",
@@ -3630,8 +3393,7 @@
       },
       "name" : "s_store_name",
       "namePos" : 1,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
@@ -3641,8 +3403,7 @@
       },
       "name" : "s_store_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Name of the street, without its type and number.",
@@ -3652,8 +3413,7 @@
       },
       "name" : "s_street_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "House number in the street.",
@@ -3663,8 +3423,7 @@
       },
       "name" : "s_street_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Type of the street, such as Avenue, Lane or Boulevard. One type can be written in several ways, such as Drive and Dr.",
@@ -3674,8 +3433,7 @@
       },
       "name" : "s_street_type",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Suite or apartment in the building, such as Suite 150.",
@@ -3685,8 +3443,7 @@
       },
       "name" : "s_suite_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales tax rate as a fraction: 0.08 is 8 percent.",
@@ -3696,8 +3453,7 @@
       },
       "name" : "s_tax_percentage",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Postal code of the address, five digits as text; leading zeros count.",
@@ -3707,13 +3463,13 @@
       },
       "name" : "s_zip",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A physical store.",
     "description" : "One row per version of a store: store_id stays the same over the versions, rec_start_date and rec_end_date bound each. With its name, manager, size, market, address and tax rate.",
     "label" : "Store",
-    "name" : "store"
+    "name" : "store",
+    "primaryKey" : [ "s_store_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3724,8 +3480,7 @@
       },
       "name" : "sr_addr_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer at the time: gender, marital status, education and so on. Refers to customer_demographics.",
@@ -3735,8 +3490,7 @@
       },
       "name" : "sr_cdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Customer who brought the goods back; not always the one who bought them. Refers to customer.",
@@ -3746,8 +3500,7 @@
       },
       "name" : "sr_customer_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Fee for handling the return.",
@@ -3757,8 +3510,7 @@
       },
       "name" : "sr_fee",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer's household at the time: income, buying potential, vehicles. Refers to household_demographics.",
@@ -3768,8 +3520,7 @@
       },
       "name" : "sr_hdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Item the line is about. Refers to item.",
@@ -3779,8 +3530,7 @@
       },
       "name" : "sr_item_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "What the return cost the company: return shipping cost, tax and fee. The refund itself is not in it.",
@@ -3790,8 +3540,7 @@
       },
       "name" : "sr_net_loss",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Reason the goods were returned for. Refers to reason.",
@@ -3801,8 +3550,7 @@
       },
       "name" : "sr_reason_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Part of the refund paid in cash.",
@@ -3812,8 +3560,7 @@
       },
       "name" : "sr_refunded_cash",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Amount refunded for the units, before tax: cash, card and credit together.",
@@ -3823,8 +3570,7 @@
       },
       "name" : "sr_return_amt",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Refund plus its tax.",
@@ -3834,8 +3580,7 @@
       },
       "name" : "sr_return_amt_inc_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Units returned on this line.",
@@ -3845,8 +3590,7 @@
       },
       "name" : "sr_return_quantity",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "What sending the goods back cost.",
@@ -3856,8 +3600,7 @@
       },
       "name" : "sr_return_ship_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales tax on the refund.",
@@ -3867,8 +3610,7 @@
       },
       "name" : "sr_return_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Time of day the goods came back. Refers to time_dim.",
@@ -3878,8 +3620,7 @@
       },
       "name" : "sr_return_time_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day the goods came back. Refers to date_dim.",
@@ -3889,8 +3630,7 @@
       },
       "name" : "sr_returned_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Part of the refund put back on the customer's card.",
@@ -3900,8 +3640,7 @@
       },
       "name" : "sr_reversed_charge",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Part of the refund given as credit for another purchase.",
@@ -3911,8 +3650,7 @@
       },
       "name" : "sr_store_credit",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Store the line belongs to. Refers to store.",
@@ -3922,8 +3660,7 @@
       },
       "name" : "sr_store_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the sales ticket; the lines of one purchase share it. Together with the item it identifies the line.",
@@ -3933,13 +3670,13 @@
       },
       "name" : "sr_ticket_number",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 2
+      "nullable" : false
     } ],
     "comment" : "One item returned to a store.",
     "description" : "One row per returned item, with the refund and what the return cost, for the whole line. It belongs to the row of store_sales with the same item and ticket number.",
     "label" : "Store returns",
-    "name" : "store_returns"
+    "name" : "store_returns",
+    "primaryKey" : [ "sr_item_sk", "sr_ticket_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -3950,8 +3687,7 @@
       },
       "name" : "ss_addr_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer at the time: gender, marital status, education and so on. Refers to customer_demographics.",
@@ -3961,8 +3697,7 @@
       },
       "name" : "ss_cdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Value of the coupons used on the line.",
@@ -3972,8 +3707,7 @@
       },
       "name" : "ss_coupon_amt",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Customer who bought; empty when not known. Refers to customer.",
@@ -3983,8 +3717,7 @@
       },
       "name" : "ss_customer_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Discount on the line as the data set records it for stores: the value of the coupons, the same as coupon_amt. The difference between list price and sales price is ext_list_price less ext_sales_price.",
@@ -3994,8 +3727,7 @@
       },
       "name" : "ss_ext_discount_amt",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "List price per unit times units: the value before any discount.",
@@ -4005,8 +3737,7 @@
       },
       "name" : "ss_ext_list_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales price per unit times units: after discount, before coupons, tax and shipping.",
@@ -4016,8 +3747,7 @@
       },
       "name" : "ss_ext_sales_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales tax on the line.",
@@ -4027,8 +3757,7 @@
       },
       "name" : "ss_ext_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Wholesale cost per unit times units.",
@@ -4038,8 +3767,7 @@
       },
       "name" : "ss_ext_wholesale_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer's household at the time: income, buying potential, vehicles. Refers to household_demographics.",
@@ -4049,8 +3777,7 @@
       },
       "name" : "ss_hdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Item the line is about. Refers to item.",
@@ -4060,8 +3787,7 @@
       },
       "name" : "ss_item_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Price of one unit before any discount.",
@@ -4071,8 +3797,7 @@
       },
       "name" : "ss_list_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "What the customer paid for the line: sales price times units less coupons, before tax and shipping.",
@@ -4082,8 +3807,7 @@
       },
       "name" : "ss_net_paid",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Net paid plus tax.",
@@ -4093,8 +3817,7 @@
       },
       "name" : "ss_net_paid_inc_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profit on the line: net paid less the wholesale cost of the line. Negative for a loss.",
@@ -4104,8 +3827,7 @@
       },
       "name" : "ss_net_profit",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Promotion that applied to the sale. Refers to promotion.",
@@ -4115,8 +3837,7 @@
       },
       "name" : "ss_promo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Units sold on this line.",
@@ -4126,8 +3847,7 @@
       },
       "name" : "ss_quantity",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Price of one unit after discount, before coupons.",
@@ -4137,8 +3857,7 @@
       },
       "name" : "ss_sales_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day of the sale. Refers to date_dim.",
@@ -4148,8 +3867,7 @@
       },
       "name" : "ss_sold_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Time of day of the sale. Refers to time_dim.",
@@ -4159,8 +3877,7 @@
       },
       "name" : "ss_sold_time_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Store the line belongs to. Refers to store.",
@@ -4170,8 +3887,7 @@
       },
       "name" : "ss_store_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the sales ticket; the lines of one purchase share it. Together with the item it identifies the line.",
@@ -4181,8 +3897,7 @@
       },
       "name" : "ss_ticket_number",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 2
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "What one unit cost the company at the time of the sale.",
@@ -4192,13 +3907,13 @@
       },
       "name" : "ss_wholesale_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "One item sold in a store.",
     "description" : "One row per item on a sales ticket; the rows of one purchase share the ticket number. list_price, sales_price and wholesale_cost are per unit; columns that begin with ext_ or net_ are for the whole line.",
     "label" : "Store sales",
-    "name" : "store_sales"
+    "name" : "store_sales",
+    "primaryKey" : [ "ss_item_sk", "ss_ticket_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -4209,8 +3924,7 @@
       },
       "name" : "t_am_pm",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Hour of the day, 0 to 23.",
@@ -4221,8 +3935,7 @@
       },
       "name" : "t_hour",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Meal the time belongs to: breakfast (6 to 9 o'clock), lunch (12 to 14) or dinner (17 to 19), each to the end of the last hour; empty at other times.",
@@ -4232,8 +3945,7 @@
       },
       "name" : "t_meal_time",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Minute of the hour, 0 to 59.",
@@ -4243,8 +3955,7 @@
       },
       "name" : "t_minute",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Second of the minute, 0 to 59.",
@@ -4254,8 +3965,7 @@
       },
       "name" : "t_second",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Work shift: first (7 to 14 o'clock), second (15 to 22) or third (23 to 6), each to the end of the last hour.",
@@ -4265,8 +3975,7 @@
       },
       "name" : "t_shift",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Part of the day: morning (6 to 11 o'clock), afternoon (12 to 16), evening (17 to 23) or night (0 to 5), each to the end of the last hour.",
@@ -4276,8 +3985,7 @@
       },
       "name" : "t_sub_shift",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Seconds since midnight, 0 to 86399.",
@@ -4287,8 +3995,7 @@
       },
       "name" : "t_time",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code of 16 characters that names the row; there is one for every row.",
@@ -4298,8 +4005,7 @@
       },
       "name" : "t_time_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -4309,13 +4015,13 @@
       },
       "name" : "t_time_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     } ],
     "comment" : "One second of the day.",
     "description" : "One row per second of a day, with its hour, minute, shift, part of the day and meal. Sales and returns refer to it for their time of day.",
     "label" : "Time of day",
-    "name" : "time_dim"
+    "name" : "time_dim",
+    "primaryKey" : [ "t_time_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -4326,8 +4032,7 @@
       },
       "name" : "w_city",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Country of the address, written out: United States.",
@@ -4337,8 +4042,7 @@
       },
       "name" : "w_country",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "County of the address, such as Williamson County.",
@@ -4348,8 +4052,7 @@
       },
       "name" : "w_county",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Difference between local time and Greenwich Mean Time in hours, such as -5.00 for the US East Coast.",
@@ -4359,8 +4062,7 @@
       },
       "name" : "w_gmt_offset",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "State of the address as its two-letter code, such as TN for Tennessee.",
@@ -4370,8 +4072,7 @@
       },
       "name" : "w_state",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the street, without its type and number.",
@@ -4381,8 +4082,7 @@
       },
       "name" : "w_street_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "House number in the street.",
@@ -4392,8 +4092,7 @@
       },
       "name" : "w_street_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Type of the street, such as Avenue, Lane or Boulevard. One type can be written in several ways, such as Drive and Dr.",
@@ -4403,8 +4102,7 @@
       },
       "name" : "w_street_type",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Suite or apartment in the building, such as Suite 150.",
@@ -4414,8 +4112,7 @@
       },
       "name" : "w_suite_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code of 16 characters that names the row; there is one for every row.",
@@ -4425,8 +4122,7 @@
       },
       "name" : "w_warehouse_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the warehouse.",
@@ -4436,8 +4132,7 @@
       },
       "name" : "w_warehouse_name",
       "namePos" : 1,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -4447,8 +4142,7 @@
       },
       "name" : "w_warehouse_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Floor space of the warehouse in square feet.",
@@ -4458,8 +4152,7 @@
       },
       "name" : "w_warehouse_sq_ft",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Postal code of the address, five digits as text; leading zeros count.",
@@ -4469,13 +4162,13 @@
       },
       "name" : "w_zip",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A warehouse.",
     "description" : "One row per warehouse, with its size and address. Stock is counted per warehouse, and catalog and web orders are shipped from one.",
     "label" : "Warehouse",
-    "name" : "warehouse"
+    "name" : "warehouse",
+    "primaryKey" : [ "w_warehouse_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -4486,8 +4179,7 @@
       },
       "name" : "wp_access_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Y if the page is generated automatically, otherwise N.",
@@ -4497,8 +4189,7 @@
       },
       "name" : "wp_autogen_flag",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of characters on the page.",
@@ -4508,8 +4199,7 @@
       },
       "name" : "wp_char_count",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day the page was created. Refers to date_dim.",
@@ -4519,8 +4209,7 @@
       },
       "name" : "wp_creation_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Customer the page belongs to; empty for a page that belongs to nobody in particular. Refers to customer.",
@@ -4530,8 +4219,7 @@
       },
       "name" : "wp_customer_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of images on the page.",
@@ -4541,8 +4229,7 @@
       },
       "name" : "wp_image_count",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of links on the page.",
@@ -4552,8 +4239,7 @@
       },
       "name" : "wp_link_count",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Largest number of advertisements the page shows.",
@@ -4563,8 +4249,7 @@
       },
       "name" : "wp_max_ad_count",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Last day this version of the row was valid; empty for the current version.",
@@ -4574,8 +4259,7 @@
       },
       "name" : "wp_rec_end_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "First day this version of the row was valid.",
@@ -4585,8 +4269,7 @@
       },
       "name" : "wp_rec_start_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Type of the page: welcome, general, order, feedback, ad, protected or dynamic.",
@@ -4596,8 +4279,7 @@
       },
       "name" : "wp_type",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Internet address (URL) of the page; the same for every page of the data set.",
@@ -4607,8 +4289,7 @@
       },
       "name" : "wp_url",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code that stays the same over all versions of the row. Count distinct values of it to count things rather than versions.",
@@ -4618,8 +4299,7 @@
       },
       "name" : "wp_web_page_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
@@ -4629,13 +4309,13 @@
       },
       "name" : "wp_web_page_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     } ],
     "comment" : "A page of a web site.",
     "description" : "One row per version of a page: web_page_id stays the same over the versions, rec_start_date and rec_end_date bound each. With its type and what is on it. Web sales and returns refer to the page.",
     "label" : "Web page",
-    "name" : "web_page"
+    "name" : "web_page",
+    "primaryKey" : [ "wp_web_page_sk" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -4646,8 +4326,7 @@
       },
       "name" : "wr_account_credit",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Fee for handling the return.",
@@ -4657,8 +4336,7 @@
       },
       "name" : "wr_fee",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Item the line is about. Refers to item.",
@@ -4668,8 +4346,7 @@
       },
       "name" : "wr_item_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "What the return cost the company: return shipping cost, tax and fee. The refund itself is not in it.",
@@ -4679,8 +4356,7 @@
       },
       "name" : "wr_net_loss",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the order; the lines of one order share it. Together with the item it identifies the line.",
@@ -4690,8 +4366,7 @@
       },
       "name" : "wr_order_number",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 2
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Reason the goods were returned for. Refers to reason.",
@@ -4701,8 +4376,7 @@
       },
       "name" : "wr_reason_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Address of the customer who got the money back. Refers to customer_address.",
@@ -4712,8 +4386,7 @@
       },
       "name" : "wr_refunded_addr_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Part of the refund paid in cash.",
@@ -4723,8 +4396,7 @@
       },
       "name" : "wr_refunded_cash",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer who got the money back: gender, marital status, education and so on. Refers to customer_demographics.",
@@ -4734,8 +4406,7 @@
       },
       "name" : "wr_refunded_cdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Customer who got the money back. Refers to customer.",
@@ -4745,8 +4416,7 @@
       },
       "name" : "wr_refunded_customer_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Household of the customer who got the money back: income, buying potential, vehicles. Refers to household_demographics.",
@@ -4756,8 +4426,7 @@
       },
       "name" : "wr_refunded_hdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Amount refunded for the units, before tax: cash, card and credit together.",
@@ -4767,8 +4436,7 @@
       },
       "name" : "wr_return_amt",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Refund plus its tax.",
@@ -4778,8 +4446,7 @@
       },
       "name" : "wr_return_amt_inc_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Units returned on this line.",
@@ -4789,8 +4456,7 @@
       },
       "name" : "wr_return_quantity",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "What sending the goods back cost.",
@@ -4800,8 +4466,7 @@
       },
       "name" : "wr_return_ship_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales tax on the refund.",
@@ -4811,8 +4476,7 @@
       },
       "name" : "wr_return_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day the goods came back. Refers to date_dim.",
@@ -4822,8 +4486,7 @@
       },
       "name" : "wr_returned_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Time of day the goods came back. Refers to time_dim.",
@@ -4833,8 +4496,7 @@
       },
       "name" : "wr_returned_time_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Address of the customer who sent the goods back. Refers to customer_address.",
@@ -4844,8 +4506,7 @@
       },
       "name" : "wr_returning_addr_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer who sent the goods back: gender, marital status, education and so on. Refers to customer_demographics.",
@@ -4855,8 +4516,7 @@
       },
       "name" : "wr_returning_cdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Customer who sent the goods back; often another one than the refunded. Refers to customer.",
@@ -4866,8 +4526,7 @@
       },
       "name" : "wr_returning_customer_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Household of the customer who sent the goods back: income, buying potential, vehicles. Refers to household_demographics.",
@@ -4877,8 +4536,7 @@
       },
       "name" : "wr_returning_hdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Part of the refund put back on the customer's card.",
@@ -4888,8 +4546,7 @@
       },
       "name" : "wr_reversed_charge",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Web page the item was ordered on. Refers to web_page.",
@@ -4899,13 +4556,13 @@
       },
       "name" : "wr_web_page_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "One item returned from a web order.",
     "description" : "One row per returned item of a web order, with the refund and what the return cost. It belongs to the row of web_sales with the same item and order number. The refunded customer got the money back, the returning customer sent the goods back; they are often two different people.",
     "label" : "Web returns",
-    "name" : "web_returns"
+    "name" : "web_returns",
+    "primaryKey" : [ "wr_item_sk", "wr_order_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -4916,8 +4573,7 @@
       },
       "name" : "ws_bill_addr_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer who gets the bill: gender, marital status, education and so on. Refers to customer_demographics.",
@@ -4927,8 +4583,7 @@
       },
       "name" : "ws_bill_cdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Customer who gets the bill; the usual meaning of customer for an order. Refers to customer.",
@@ -4938,8 +4593,7 @@
       },
       "name" : "ws_bill_customer_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Household of the customer who gets the bill: income, buying potential, vehicles. Refers to household_demographics.",
@@ -4949,8 +4603,7 @@
       },
       "name" : "ws_bill_hdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Value of the coupons used on the line.",
@@ -4960,8 +4613,7 @@
       },
       "name" : "ws_coupon_amt",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Discount on the line: list price less sales price, times units.",
@@ -4971,8 +4623,7 @@
       },
       "name" : "ws_ext_discount_amt",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "List price per unit times units: the value before any discount.",
@@ -4982,8 +4633,7 @@
       },
       "name" : "ws_ext_list_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales price per unit times units: after discount, before coupons, tax and shipping.",
@@ -4993,8 +4643,7 @@
       },
       "name" : "ws_ext_sales_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "What shipping the line cost.",
@@ -5004,8 +4653,7 @@
       },
       "name" : "ws_ext_ship_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales tax on the line.",
@@ -5015,8 +4663,7 @@
       },
       "name" : "ws_ext_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Wholesale cost per unit times units.",
@@ -5026,8 +4673,7 @@
       },
       "name" : "ws_ext_wholesale_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Item the line is about. Refers to item.",
@@ -5037,8 +4683,7 @@
       },
       "name" : "ws_item_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Price of one unit before any discount.",
@@ -5048,8 +4693,7 @@
       },
       "name" : "ws_list_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "What the customer paid for the line: sales price times units less coupons, before tax and shipping.",
@@ -5059,8 +4703,7 @@
       },
       "name" : "ws_net_paid",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Net paid plus shipping cost, before tax.",
@@ -5070,8 +4713,7 @@
       },
       "name" : "ws_net_paid_inc_ship",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Net paid plus shipping cost and tax.",
@@ -5081,8 +4723,7 @@
       },
       "name" : "ws_net_paid_inc_ship_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Net paid plus tax.",
@@ -5092,8 +4733,7 @@
       },
       "name" : "ws_net_paid_inc_tax",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profit on the line: net paid less the wholesale cost of the line. Negative for a loss.",
@@ -5103,8 +4743,7 @@
       },
       "name" : "ws_net_profit",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the order; the lines of one order share it. Together with the item it identifies the line.",
@@ -5114,8 +4753,7 @@
       },
       "name" : "ws_order_number",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 2
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Promotion that applied to the sale. Refers to promotion.",
@@ -5125,8 +4763,7 @@
       },
       "name" : "ws_promo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Units sold on this line.",
@@ -5136,8 +4773,7 @@
       },
       "name" : "ws_quantity",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Price of one unit after discount, before coupons.",
@@ -5147,8 +4783,7 @@
       },
       "name" : "ws_sales_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Address the goods are sent to. Refers to customer_address.",
@@ -5158,8 +4793,7 @@
       },
       "name" : "ws_ship_addr_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Profile of the customer the goods are sent to: gender, marital status, education and so on. Refers to customer_demographics.",
@@ -5169,8 +4803,7 @@
       },
       "name" : "ws_ship_cdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Customer the goods are sent to; often, but not always, the billed one. Refers to customer.",
@@ -5180,8 +4813,7 @@
       },
       "name" : "ws_ship_customer_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day the goods were shipped. Refers to date_dim.",
@@ -5191,8 +4823,7 @@
       },
       "name" : "ws_ship_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Household of the customer the goods are sent to: income, buying potential, vehicles. Refers to household_demographics.",
@@ -5202,8 +4833,7 @@
       },
       "name" : "ws_ship_hdemo_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "How the goods were shipped. Refers to ship_mode.",
@@ -5213,8 +4843,7 @@
       },
       "name" : "ws_ship_mode_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day of the sale. Refers to date_dim.",
@@ -5224,8 +4853,7 @@
       },
       "name" : "ws_sold_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Time of day of the sale. Refers to time_dim.",
@@ -5235,8 +4863,7 @@
       },
       "name" : "ws_sold_time_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Warehouse the goods were shipped from. Refers to warehouse.",
@@ -5246,8 +4873,7 @@
       },
       "name" : "ws_warehouse_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Web page the item was ordered on. Refers to web_page.",
@@ -5257,8 +4883,7 @@
       },
       "name" : "ws_web_page_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Web site the order was placed on. Refers to web_site.",
@@ -5268,8 +4893,7 @@
       },
       "name" : "ws_web_site_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "What one unit cost the company at the time of the sale.",
@@ -5279,13 +4903,13 @@
       },
       "name" : "ws_wholesale_cost",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "One item sold through a web site.",
     "description" : "One row per item of a web order; the rows of one order share the order number. As in catalog_sales, customer, profile, household and address each come twice: as bill_ and as ship_.",
     "label" : "Web sales",
-    "name" : "web_sales"
+    "name" : "web_sales",
+    "primaryKey" : [ "ws_item_sk", "ws_order_number" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -5296,8 +4920,7 @@
       },
       "name" : "web_city",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Class of the web site; Unknown for every site of the data set.",
@@ -5307,8 +4930,7 @@
       },
       "name" : "web_class",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day the web site closed; empty while it is open. Refers to date_dim.",
@@ -5318,8 +4940,7 @@
       },
       "name" : "web_close_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the company it belongs to.",
@@ -5329,8 +4950,7 @@
       },
       "name" : "web_company_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the company it belongs to.",
@@ -5340,8 +4960,7 @@
       },
       "name" : "web_company_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Country of the address, written out: United States.",
@@ -5351,8 +4970,7 @@
       },
       "name" : "web_country",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "County of the address, such as Williamson County.",
@@ -5362,8 +4980,7 @@
       },
       "name" : "web_county",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Difference between local time and Greenwich Mean Time in hours, such as -5.00 for the US East Coast.",
@@ -5373,8 +4990,7 @@
       },
       "name" : "web_gmt_offset",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the person who runs it.",
@@ -5384,8 +5000,7 @@
       },
       "name" : "web_manager",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the person responsible for its market.",
@@ -5395,8 +5010,7 @@
       },
       "name" : "web_market_manager",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Class of the market, a free text without a fixed set of values.",
@@ -5406,8 +5020,7 @@
       },
       "name" : "web_mkt_class",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Description of the market, a free text.",
@@ -5417,8 +5030,7 @@
       },
       "name" : "web_mkt_desc",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Number of the market it belongs to.",
@@ -5428,8 +5040,7 @@
       },
       "name" : "web_mkt_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the web site, such as site_0.",
@@ -5439,8 +5050,7 @@
       },
       "name" : "web_name",
       "namePos" : 1,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Day it opened. Refers to date_dim.",
@@ -5450,8 +5060,7 @@
       },
       "name" : "web_open_date_sk",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Last day this version of the row was valid; empty for the current version.",
@@ -5461,8 +5070,7 @@
       },
       "name" : "web_rec_end_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "First day this version of the row was valid.",
@@ -5472,8 +5080,7 @@
       },
       "name" : "web_rec_start_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Code that stays the same over all versions of the row. Count distinct values of it to count things rather than versions.",
@@ -5483,8 +5090,7 @@
       },
       "name" : "web_site_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
@@ -5494,8 +5100,7 @@
       },
       "name" : "web_site_sk",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "State of the address as its two-letter code, such as TN for Tennessee.",
@@ -5505,8 +5110,7 @@
       },
       "name" : "web_state",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Name of the street, without its type and number.",
@@ -5516,8 +5120,7 @@
       },
       "name" : "web_street_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "House number in the street.",
@@ -5527,8 +5130,7 @@
       },
       "name" : "web_street_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Type of the street, such as Avenue, Lane or Boulevard. One type can be written in several ways, such as Drive and Dr.",
@@ -5538,8 +5140,7 @@
       },
       "name" : "web_street_type",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Suite or apartment in the building, such as Suite 150.",
@@ -5549,8 +5150,7 @@
       },
       "name" : "web_suite_number",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Sales tax rate as a fraction: 0.08 is 8 percent.",
@@ -5560,8 +5160,7 @@
       },
       "name" : "web_tax_percentage",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Postal code of the address, five digits as text; leading zeros count.",
@@ -5571,12 +5170,12 @@
       },
       "name" : "web_zip",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A web site that sells.",
     "description" : "One row per version of a web site: site_id stays the same over the versions, rec_start_date and rec_end_date bound each. Web sales refer to the site the order was placed on.",
     "label" : "Web site",
-    "name" : "web_site"
+    "name" : "web_site",
+    "primaryKey" : [ "web_site_sk" ]
   } ]
 }

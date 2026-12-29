@@ -110,7 +110,6 @@ class CatalogWordingTest {
         return names;
     }
 
-    /** What each name stands for: the table or column, the relations of a link. */
     private static Map<String, String> names(JsonNode model) {
         Map<String, String> names = new TreeMap<>();
         for (JsonNode entity : model.get("entities")) {
@@ -145,7 +144,6 @@ class CatalogWordingTest {
         return JSON.readTree(DIR.resolve(file).toFile());
     }
 
-    /** The text of a field, which must be there. */
     private static String text(JsonNode node, String field) {
         JsonNode value = node.get(field);
         assertTrue(

@@ -30,36 +30,9 @@ import java.util.List;
  * customers with all they bought, every other dimension whole. Run through the {@code
  * buildDatabase} and {@code updateDatabase} tasks; the source is {@code data/sf1/tpcds.duckdb} from
  * {@code scripts/restore-data.sh}.
- *
- * <p>Why not a smaller scale factor: below 1, dsdgen shrinks the dimensions too, and in steps. At
- * 0.1 there is one store, one warehouse and one call center, so every question per store, per
- * warehouse or per call center has a single row. Here stores, warehouses, call centers, items and
- * dates stay those of scale factor 1.
- *
- * <p>Why customers and not tickets: a sample of tickets keeps every customer but cuts what each one
- * bought to a fraction, so questions about repeat customers or customers in several channels lose
- * their answers. A sample of customers keeps each kept customer's history whole.
- *
- * <ul>
- *   <li>a ticket or an order is kept whole, with all its lines, when its customer is in the sample
- *       ({@code customer_sk % every = 0}); one without a customer is kept by its number ({@code
- *       number % every = 0}), so anonymous sales keep their share;
- *   <li>returns are kept with their sale, by ticket or order number;
- *   <li>customer keeps the sampled customers. dsdgen draws ship-to, returning and refunded
- *       customers at random from all customers; a reference to one outside the sample is moved to
- *       the nearest sampled customer ({@code sk - sk % every}), so it stays another customer and no
- *       relation of the catalog is left without its target;
- *   <li>inventory keeps one weekly count in {@code inventoryDays / 7}, every item in every
- *       warehouse on those dates;
- *   <li>customer_demographics, 1.9 million rows of every combination, keeps the rows some table
- *       refers to.
- * </ul>
- *
- * <p>Deterministic: the same source and the same parameters give the same rows.
  */
 public final class SampleDatabase {
 
-    /** Tables copied whole. */
     private static final List<String> DIMENSIONS =
             List.of(
                     "call_center",
@@ -78,7 +51,6 @@ public final class SampleDatabase {
                     "web_page",
                     "web_site");
 
-    /** Every column that refers to customer. */
     private static final List<String> CUSTOMER_REFERENCES =
             List.of(
                     "store_sales.ss_customer_sk",
@@ -93,7 +65,6 @@ public final class SampleDatabase {
                     "web_returns.wr_returning_customer_sk",
                     "web_page.wp_customer_sk");
 
-    /** Every column of a table that refers to customer_demographics. */
     private static final List<String> DEMOGRAPHICS_REFERENCES =
             List.of(
                     "customer.c_current_cdemo_sk",
@@ -110,7 +81,6 @@ public final class SampleDatabase {
 
     private SampleDatabase() {}
 
-    /** {@code <source database> <target database> <every> <inventory days>} */
     public static void main(String[] args) throws IOException, SQLException {
         if (args.length != 4) {
             throw new IllegalArgumentException(
@@ -134,7 +104,6 @@ public final class SampleDatabase {
             throw new IllegalArgumentException(
                     "every must be at least 1, inventory days a multiple of 7 (the counts are weekly)");
         }
-        // DuckDB would open an existing file and fail on the first CREATE TABLE.
         Files.deleteIfExists(target);
         Files.deleteIfExists(Path.of(target + ".wal"));
         Files.createDirectories(target.toAbsolutePath().getParent());
@@ -208,7 +177,6 @@ public final class SampleDatabase {
         }
     }
 
-    /** Whole tickets or orders: those of a sampled customer, or without one, by number. */
     private static void facts(Statement s, String table, String number, String customer, int every)
             throws SQLException {
         s.execute(
@@ -235,7 +203,6 @@ public final class SampleDatabase {
                         + ") = 0)");
     }
 
-    /** The returns of the kept sales. */
     private static void returns(
             Statement s, String table, String number, String sales, String salesNumber)
             throws SQLException {

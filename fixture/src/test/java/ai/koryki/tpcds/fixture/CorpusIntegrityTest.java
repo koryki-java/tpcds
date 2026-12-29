@@ -46,7 +46,6 @@ class CorpusIntegrityTest {
 
     private static final Pattern IGNORE_MARKER = Pattern.compile("// ignore=(\\S*)");
 
-    /** Where the queries of one golden tree live, and which suffix each kind of golden carries. */
     private record Goldens(Path queries, String extension, Map<String, List<String>> suffixes) {}
 
     private static final Goldens KQL_GOLDENS =
@@ -153,7 +152,6 @@ class CorpusIntegrityTest {
         assertNone("ignore= markers naming no dialect of this corpus " + dialects, problems);
     }
 
-    /** The query a golden belongs to, or null when the path is no golden kind SPEC.md defines. */
     private static Path queryOf(Path golden) {
         Path rel = EXPECTED.relativize(golden);
         if (rel.getNameCount() < 4) {
@@ -178,7 +176,6 @@ class CorpusIntegrityTest {
         return null;
     }
 
-    /** Every directory below expected/ except the two dialect-independent trees. */
     private static Set<String> dialects() throws IOException {
         Set<String> names = new TreeSet<>();
         for (Path dir : subdirectories(EXPECTED)) {
@@ -188,7 +185,6 @@ class CorpusIntegrityTest {
         return names;
     }
 
-    /** Regular files below root, without dot files such as .DS_Store, which git ignores anyway. */
     private static List<Path> files(Path root) throws IOException {
         if (!Files.isDirectory(root)) {
             return List.of();
