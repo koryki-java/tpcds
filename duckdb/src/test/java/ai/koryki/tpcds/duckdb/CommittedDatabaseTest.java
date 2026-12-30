@@ -153,16 +153,43 @@ class CommittedDatabaseTest {
                     wrong.add(name + ": " + key.getLast() + " may be empty");
                 }
             }
-            String columns = String.join(", ", key);
-            String twice =
-                    "SELECT count(*) FROM (SELECT 1 FROM %s WHERE %s IS NOT NULL GROUP BY %s HAVING count(*) > 1)"
-                            .formatted(name, String.join(" IS NOT NULL AND ", key), columns);
-            if (count(twice) > 0) {
-                wrong.add(name + ": (" + columns + ") is not unique");
+            if (repeats(name, key)) {
+                wrong.add(name + ": " + key + " is not unique");
             }
         }
         assertEquals(14, stated);
         assertTrue(wrong.isEmpty(), () -> "business keys that do not hold: " + wrong);
+    }
+
+    /**
+     * What the catalog calls unique is trusted: a day is shown without its number because of it.
+     */
+    @Test
+    void everyUniqueKeyHolds() throws SQLException {
+        List<String> wrong = new ArrayList<>();
+        int stated = 0;
+        for (JsonNode table : catalog.get("tables")) {
+            for (JsonNode unique : table.path("uniqueKeys")) {
+                stated++;
+                List<String> key = new ArrayList<>();
+                unique.forEach(c -> key.add(c.asString()));
+                if (repeats(table.get("name").asString(), key)) {
+                    wrong.add(table.get("name").asString() + ": " + key);
+                }
+            }
+        }
+        assertTrue(stated > 0);
+        assertTrue(wrong.isEmpty(), () -> "unique keys that repeat: " + wrong);
+    }
+
+    private static boolean repeats(String table, List<String> key) throws SQLException {
+        return count(
+                        "SELECT count(*) FROM (SELECT 1 FROM %s WHERE %s IS NOT NULL GROUP BY %s HAVING count(*) > 1)"
+                                .formatted(
+                                        table,
+                                        String.join(" IS NOT NULL AND ", key),
+                                        String.join(", ", key)))
+                > 0;
     }
 
     private static List<String> strings(String sql) throws SQLException {

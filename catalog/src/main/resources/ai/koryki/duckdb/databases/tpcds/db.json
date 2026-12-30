@@ -2355,7 +2355,8 @@
     "businessKey" : [ {
       "column" : "d_date_id"
     } ],
-    "primaryKey" : [ "d_date_sk" ]
+    "primaryKey" : [ "d_date_sk" ],
+    "uniqueKeys" : [ [ "d_date" ] ]
   }, {
     "columns" : [ {
       "concept" : {
