@@ -762,7 +762,7 @@
       },
       "name" : "cc_call_center_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
@@ -1089,7 +1089,7 @@
       },
       "name" : "cp_catalog_page_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Number of the page inside its catalog.",
@@ -1870,7 +1870,7 @@
       },
       "name" : "c_customer_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -1987,7 +1987,7 @@
       },
       "name" : "ca_address_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -2271,7 +2271,7 @@
       },
       "name" : "d_date",
       "namePos" : 1,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Code of 16 characters that names the row; there is one for every row.",
@@ -2281,7 +2281,7 @@
       },
       "name" : "d_date_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Key of the day; other tables refer to it. The keys are consecutive numbers, so their difference is a number of days.",
@@ -2765,7 +2765,7 @@
       },
       "name" : "i_item_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
@@ -3012,7 +3012,7 @@
       },
       "name" : "p_promo_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Name of the promotion. Several promotions can have the same name.",
@@ -3089,7 +3089,7 @@
       },
       "name" : "r_reason_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -3146,7 +3146,7 @@
       },
       "name" : "sm_ship_mode_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -3383,7 +3383,7 @@
       },
       "name" : "s_store_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Name of the store. Several stores can have the same name; the store code tells them apart.",
@@ -3995,7 +3995,7 @@
       },
       "name" : "t_time",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Code of 16 characters that names the row; there is one for every row.",
@@ -4005,7 +4005,7 @@
       },
       "name" : "t_time_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Key of the row; other tables refer to it.",
@@ -4122,7 +4122,7 @@
       },
       "name" : "w_warehouse_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Name of the warehouse.",
@@ -4299,7 +4299,7 @@
       },
       "name" : "wp_web_page_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
@@ -5090,7 +5090,7 @@
       },
       "name" : "web_site_id",
       "namePos" : 0,
-      "nullable" : true
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Key of this version of the row; other tables refer to the row by it. A new version gets a new key.",
