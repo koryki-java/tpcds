@@ -130,6 +130,41 @@ class CommittedDatabaseTest {
         assertTrue(orphans.isEmpty(), () -> "relations with orphans: " + orphans);
     }
 
+    /**
+     * A business key says which thing a row is about: the whole key tells the rows apart, and what
+     * orders the versions of a thing has a value, or says what a missing one means.
+     */
+    @Test
+    void everyBusinessKeyHolds() throws SQLException {
+        List<String> wrong = new ArrayList<>();
+        int stated = 0;
+        for (JsonNode table : catalog.get("tables")) {
+            if (!table.has("businessKey")) {
+                continue;
+            }
+            stated++;
+            String name = table.get("name").asString();
+            List<String> key = new ArrayList<>();
+            for (JsonNode k : table.get("businessKey")) {
+                key.add(k.get("column").asString());
+                String empty =
+                        "SELECT count(*) FROM " + name + " WHERE " + key.getLast() + " IS NULL";
+                if (k.has("ordered") && !k.has("nulls") && count(empty) > 0) {
+                    wrong.add(name + ": " + key.getLast() + " may be empty");
+                }
+            }
+            String columns = String.join(", ", key);
+            String twice =
+                    "SELECT count(*) FROM (SELECT 1 FROM %s WHERE %s IS NOT NULL GROUP BY %s HAVING count(*) > 1)"
+                            .formatted(name, String.join(" IS NOT NULL AND ", key), columns);
+            if (count(twice) > 0) {
+                wrong.add(name + ": (" + columns + ") is not unique");
+            }
+        }
+        assertEquals(14, stated);
+        assertTrue(wrong.isEmpty(), () -> "business keys that do not hold: " + wrong);
+    }
+
     private static List<String> strings(String sql) throws SQLException {
         List<String> values = new ArrayList<>();
         try (Statement s = connection.createStatement();

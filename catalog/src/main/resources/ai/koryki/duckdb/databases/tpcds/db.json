@@ -761,7 +761,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_call_center_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -771,7 +770,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cc_call_center_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -781,7 +779,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_city",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -791,7 +788,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_class",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -801,7 +797,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cc_closed_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -811,7 +806,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cc_company",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -821,7 +815,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_company_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -831,7 +824,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_country",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -841,7 +833,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_county",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -851,7 +842,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cc_division",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -861,7 +851,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_division_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -871,7 +860,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cc_employees",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -881,7 +869,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cc_gmt_offset",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -891,7 +878,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_hours",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -901,7 +887,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_manager",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -911,7 +896,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_market_manager",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -921,7 +905,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_mkt_class",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -931,7 +914,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_mkt_desc",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -941,7 +923,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cc_mkt_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -951,7 +932,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_name",
-      "namePos" : 1,
       "nullable" : true
     }, {
       "concept" : {
@@ -961,7 +941,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cc_open_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -971,7 +950,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "cc_rec_end_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -981,7 +959,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "cc_rec_start_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -991,7 +968,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cc_sq_ft",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1001,7 +977,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_state",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1011,7 +986,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_street_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1021,7 +995,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_street_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1031,7 +1004,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_street_type",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1041,7 +1013,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_suite_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1051,7 +1022,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cc_tax_percentage",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1061,13 +1031,19 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cc_zip",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "A call center that takes catalog orders.",
     "description" : "One row per version of a call center: call_center_id stays the same over the versions, rec_start_date and rec_end_date bound each. Catalog sales and returns refer to the call center that took the order.",
     "label" : "Call center",
     "name" : "call_center",
+    "nameColumns" : [ "cc_name" ],
+    "businessKey" : [ {
+      "column" : "cc_call_center_id"
+    }, {
+      "column" : "cc_call_center_sk",
+      "ordered" : true
+    } ],
     "primaryKey" : [ "cc_call_center_sk" ]
   }, {
     "columns" : [ {
@@ -1078,7 +1054,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cp_catalog_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1088,7 +1063,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cp_catalog_page_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1098,7 +1072,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cp_catalog_page_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1108,7 +1081,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cp_catalog_page_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1118,7 +1090,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cp_department",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1128,7 +1099,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cp_description",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1138,7 +1108,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cp_end_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1148,7 +1117,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cp_start_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1158,13 +1126,15 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cp_type",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "A page of a printed catalog.",
     "description" : "One page of one catalog, valid from start_date to end_date. Catalog sales and returns refer to the page the item was ordered from.",
     "label" : "Catalog page",
     "name" : "catalog_page",
+    "businessKey" : [ {
+      "column" : "cp_catalog_page_id"
+    } ],
     "primaryKey" : [ "cp_catalog_page_sk" ]
   }, {
     "columns" : [ {
@@ -1175,7 +1145,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_call_center_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1185,7 +1154,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_catalog_page_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1195,7 +1163,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cr_fee",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1205,7 +1172,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_item_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1215,7 +1181,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cr_net_loss",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1225,7 +1190,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_order_number",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1235,7 +1199,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_reason_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1245,7 +1208,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_refunded_addr_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1255,7 +1217,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cr_refunded_cash",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1265,7 +1226,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_refunded_cdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1275,7 +1235,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_refunded_customer_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1285,7 +1244,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_refunded_hdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1295,7 +1253,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cr_return_amount",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1305,7 +1262,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cr_return_amt_inc_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1315,7 +1271,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_return_quantity",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1325,7 +1280,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cr_return_ship_cost",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1335,7 +1289,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cr_return_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1345,7 +1298,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_returned_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1355,7 +1307,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_returned_time_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1365,7 +1316,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_returning_addr_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1375,7 +1325,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_returning_cdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1385,7 +1334,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_returning_customer_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1395,7 +1343,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_returning_hdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1405,7 +1352,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cr_reversed_charge",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1415,7 +1361,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_ship_mode_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1425,7 +1370,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cr_store_credit",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1435,7 +1379,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cr_warehouse_sk",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "One item returned from a catalog order.",
@@ -1452,7 +1395,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_bill_addr_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1462,7 +1404,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_bill_cdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1472,7 +1413,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_bill_customer_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1482,7 +1422,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_bill_hdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1492,7 +1431,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_call_center_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1502,7 +1440,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_catalog_page_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1512,7 +1449,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_coupon_amt",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1522,7 +1458,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_ext_discount_amt",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1532,7 +1467,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_ext_list_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1542,7 +1476,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_ext_sales_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1552,7 +1485,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_ext_ship_cost",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1562,7 +1494,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_ext_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1572,7 +1503,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_ext_wholesale_cost",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1582,7 +1512,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_item_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1592,7 +1521,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_list_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1602,7 +1530,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_net_paid",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1612,7 +1539,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_net_paid_inc_ship",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1622,7 +1548,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_net_paid_inc_ship_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1632,7 +1557,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_net_paid_inc_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1642,7 +1566,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_net_profit",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1652,7 +1575,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_order_number",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1662,7 +1584,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_promo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1672,7 +1593,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_quantity",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1682,7 +1602,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_sales_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1692,7 +1611,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_ship_addr_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1702,7 +1620,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_ship_cdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1712,7 +1629,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_ship_customer_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1722,7 +1638,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_ship_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1732,7 +1647,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_ship_hdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1742,7 +1656,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_ship_mode_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1752,7 +1665,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_sold_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1762,7 +1674,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_sold_time_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1772,7 +1683,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cs_warehouse_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1782,7 +1692,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "cs_wholesale_cost",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "One item sold through the catalog.",
@@ -1799,7 +1708,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "c_birth_country",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1809,7 +1717,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "c_birth_day",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1819,7 +1726,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "c_birth_month",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1829,7 +1735,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "c_birth_year",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1839,7 +1744,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "c_current_addr_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1849,7 +1753,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "c_current_cdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1859,7 +1762,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "c_current_hdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1869,7 +1771,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "c_customer_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1879,7 +1780,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "c_customer_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1889,7 +1789,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "c_email_address",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1899,7 +1798,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "c_first_name",
-      "namePos" : 2,
       "nullable" : true
     }, {
       "concept" : {
@@ -1909,7 +1807,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "c_first_sales_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1919,7 +1816,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "c_first_shipto_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1929,7 +1825,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "c_last_name",
-      "namePos" : 1,
       "nullable" : true
     }, {
       "concept" : {
@@ -1939,7 +1834,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "c_last_review_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1949,7 +1843,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "c_login",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1959,7 +1852,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "c_preferred_cust_flag",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1969,13 +1861,16 @@
         "typeFamily" : "TEXT"
       },
       "name" : "c_salutation",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "A person who buys.",
     "description" : "One row per person, with name, birth date and contact data. Address, customer profile and household profile here are the ones of today; those at the time of a purchase are on the sale.",
     "label" : "Customer",
     "name" : "customer",
+    "nameColumns" : [ "c_last_name", "c_first_name" ],
+    "businessKey" : [ {
+      "column" : "c_customer_id"
+    } ],
     "primaryKey" : [ "c_customer_sk" ]
   }, {
     "columns" : [ {
@@ -1986,7 +1881,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ca_address_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1996,7 +1890,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ca_address_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -2006,7 +1899,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ca_city",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2016,7 +1908,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ca_country",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2026,7 +1917,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ca_county",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2036,7 +1926,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ca_gmt_offset",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2046,7 +1935,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ca_location_type",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2056,7 +1944,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ca_state",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2066,7 +1953,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ca_street_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2076,7 +1962,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ca_street_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2086,7 +1971,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ca_street_type",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2096,7 +1980,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ca_suite_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2106,13 +1989,15 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ca_zip",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "A postal address.",
     "description" : "One row per address, not per person. Customers refer to it, and so do sales and returns for billing, shipping and refund.",
     "label" : "Address",
     "name" : "customer_address",
+    "businessKey" : [ {
+      "column" : "ca_address_id"
+    } ],
     "primaryKey" : [ "ca_address_sk" ]
   }, {
     "columns" : [ {
@@ -2123,7 +2008,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cd_credit_rating",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2133,7 +2017,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cd_demo_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -2143,7 +2026,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cd_dep_college_count",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2153,7 +2035,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cd_dep_count",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2163,7 +2044,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cd_dep_employed_count",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2173,7 +2053,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cd_education_status",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2183,7 +2062,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cd_gender",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2193,7 +2071,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "cd_marital_status",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2203,7 +2080,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "cd_purchase_estimate",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "One combination of gender, marital status, education and other traits of a customer.",
@@ -2220,7 +2096,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "d_current_day",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2230,7 +2105,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "d_current_month",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2240,7 +2114,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "d_current_quarter",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2250,7 +2123,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "d_current_week",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2260,7 +2132,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "d_current_year",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2270,7 +2141,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "d_date",
-      "namePos" : 1,
       "nullable" : false
     }, {
       "concept" : {
@@ -2280,7 +2150,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "d_date_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -2290,7 +2159,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_date_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -2300,7 +2168,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "d_day_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2311,7 +2178,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_dom",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2322,7 +2188,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_dow",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2332,7 +2197,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_first_dom",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2342,7 +2206,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "d_following_holiday",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2352,7 +2215,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_fy_quarter_seq",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2362,7 +2224,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_fy_week_seq",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2373,7 +2234,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_fy_year",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2383,7 +2243,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "d_holiday",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2393,7 +2252,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_last_dom",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2403,7 +2261,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_month_seq",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2414,7 +2271,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_moy",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2425,7 +2281,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_qoy",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2435,7 +2290,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "d_quarter_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2445,7 +2299,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_quarter_seq",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2455,7 +2308,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_same_day_lq",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2465,7 +2317,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_same_day_ly",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2475,7 +2326,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_week_seq",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2485,7 +2335,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "d_weekend",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2496,13 +2345,16 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "d_year",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "One calendar day.",
     "description" : "One row per day from 1900 to 2100, with its year, quarter, month, week and weekday. The weekend is Friday and Saturday here. Sales and returns refer to it, some of them in several roles such as sold, shipped and returned. The sales of the data set are from 1998 to the first days of 2003.",
     "label" : "Calendar",
     "name" : "date_dim",
+    "nameColumns" : [ "d_date" ],
+    "businessKey" : [ {
+      "column" : "d_date_id"
+    } ],
     "primaryKey" : [ "d_date_sk" ]
   }, {
     "columns" : [ {
@@ -2513,7 +2365,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "hd_buy_potential",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2523,7 +2374,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "hd_demo_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -2533,7 +2383,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "hd_dep_count",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2543,7 +2392,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "hd_income_band_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2553,7 +2401,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "hd_vehicle_count",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "One combination of income band, buying potential and other traits of a household.",
@@ -2570,7 +2417,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ib_income_band_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -2580,7 +2426,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ib_lower_bound",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2590,7 +2435,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ib_upper_bound",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "A range of income.",
@@ -2607,7 +2451,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "inv_date_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -2617,7 +2460,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "inv_item_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -2627,7 +2469,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "inv_quantity_on_hand",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2637,7 +2478,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "inv_warehouse_sk",
-      "namePos" : 0,
       "nullable" : false
     } ],
     "comment" : "Stock of one item in one warehouse on one day.",
@@ -2654,7 +2494,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_brand",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2664,7 +2503,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "i_brand_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2674,7 +2512,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_category",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2684,7 +2521,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "i_category_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2694,7 +2530,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_class",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2704,7 +2539,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "i_class_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2714,7 +2548,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_color",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2724,7 +2557,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_container",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2734,7 +2566,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "i_current_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2744,7 +2575,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_formulation",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2754,7 +2584,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_item_desc",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2764,7 +2593,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_item_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -2774,7 +2602,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "i_item_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -2784,7 +2611,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "i_manager_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2794,7 +2620,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_manufact",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2804,7 +2629,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "i_manufact_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2814,7 +2638,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_product_name",
-      "namePos" : 1,
       "nullable" : true
     }, {
       "concept" : {
@@ -2824,7 +2647,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "i_rec_end_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2834,7 +2656,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "i_rec_start_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2844,7 +2665,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_size",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2854,7 +2674,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "i_units",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2864,13 +2683,19 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "i_wholesale_cost",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "A product that is sold.",
     "description" : "One row per version of a product: item_id stays the same over the versions, rec_start_date and rec_end_date bound each. The range is ordered by category, class and brand.",
     "label" : "Item",
     "name" : "item",
+    "nameColumns" : [ "i_product_name" ],
+    "businessKey" : [ {
+      "column" : "i_item_id"
+    }, {
+      "column" : "i_item_sk",
+      "ordered" : true
+    } ],
     "primaryKey" : [ "i_item_sk" ]
   }, {
     "columns" : [ {
@@ -2881,7 +2706,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_channel_catalog",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2891,7 +2715,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_channel_demo",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2901,7 +2724,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_channel_details",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2911,7 +2733,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_channel_dmail",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2921,7 +2742,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_channel_email",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2931,7 +2751,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_channel_event",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2941,7 +2760,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_channel_press",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2951,7 +2769,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_channel_radio",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2961,7 +2778,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_channel_tv",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2971,7 +2787,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "p_cost",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2981,7 +2796,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_discount_active",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -2991,7 +2805,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "p_end_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3001,7 +2814,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "p_item_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3011,7 +2823,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_promo_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -3021,7 +2832,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_promo_name",
-      "namePos" : 1,
       "nullable" : true
     }, {
       "concept" : {
@@ -3031,7 +2841,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "p_promo_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -3041,7 +2850,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "p_purpose",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3051,7 +2859,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "p_response_target",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3061,13 +2868,16 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "p_start_date_sk",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "A promotion or advertising campaign.",
     "description" : "One row per promotion, with the item it advertises, its period, its cost and the ways it was advertised. Sales refer to the promotion that applied.",
     "label" : "Promotion",
     "name" : "promotion",
+    "nameColumns" : [ "p_promo_name" ],
+    "businessKey" : [ {
+      "column" : "p_promo_id"
+    } ],
     "primaryKey" : [ "p_promo_sk" ]
   }, {
     "columns" : [ {
@@ -3078,7 +2888,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "r_reason_desc",
-      "namePos" : 1,
       "nullable" : true
     }, {
       "concept" : {
@@ -3088,7 +2897,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "r_reason_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -3098,13 +2906,16 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "r_reason_sk",
-      "namePos" : 0,
       "nullable" : false
     } ],
     "comment" : "A reason for a return.",
     "description" : "One row per reason goods are returned for, such as a wrong size or a damaged package. All three kinds of returns refer to it.",
     "label" : "Return reason",
     "name" : "reason",
+    "nameColumns" : [ "r_reason_desc" ],
+    "businessKey" : [ {
+      "column" : "r_reason_id"
+    } ],
     "primaryKey" : [ "r_reason_sk" ]
   }, {
     "columns" : [ {
@@ -3115,7 +2926,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "sm_carrier",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3125,7 +2935,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "sm_code",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3135,7 +2944,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "sm_contract",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3145,7 +2953,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "sm_ship_mode_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -3155,7 +2962,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sm_ship_mode_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -3165,13 +2971,15 @@
         "typeFamily" : "TEXT"
       },
       "name" : "sm_type",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "A way of shipping.",
     "description" : "One row per way of shipping: speed, means of transport, carrier and contract. Catalog sales, web sales and catalog returns refer to it.",
     "label" : "Shipping mode",
     "name" : "ship_mode",
+    "businessKey" : [ {
+      "column" : "sm_ship_mode_id"
+    } ],
     "primaryKey" : [ "sm_ship_mode_sk" ]
   }, {
     "columns" : [ {
@@ -3182,7 +2990,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_city",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3192,7 +2999,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "s_closed_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3202,7 +3008,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "s_company_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3212,7 +3017,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_company_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3222,7 +3026,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_country",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3232,7 +3035,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_county",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3242,7 +3044,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "s_division_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3252,7 +3053,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_division_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3262,7 +3062,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "s_floor_space",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3272,7 +3071,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_geography_class",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3282,7 +3080,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "s_gmt_offset",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3292,7 +3089,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_hours",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3302,7 +3098,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_manager",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3312,7 +3107,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_market_desc",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3322,7 +3116,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "s_market_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3332,7 +3125,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_market_manager",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3342,7 +3134,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "s_number_employees",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3352,7 +3143,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "s_rec_end_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3362,7 +3152,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "s_rec_start_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3372,7 +3161,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_state",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3382,7 +3170,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_store_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -3392,7 +3179,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_store_name",
-      "namePos" : 1,
       "nullable" : true
     }, {
       "concept" : {
@@ -3402,7 +3188,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "s_store_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -3412,7 +3197,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_street_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3422,7 +3206,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_street_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3432,7 +3215,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_street_type",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3442,7 +3224,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_suite_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3452,7 +3233,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "s_tax_percentage",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3462,13 +3242,19 @@
         "typeFamily" : "TEXT"
       },
       "name" : "s_zip",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "A physical store.",
     "description" : "One row per version of a store: store_id stays the same over the versions, rec_start_date and rec_end_date bound each. With its name, manager, size, market, address and tax rate.",
     "label" : "Store",
     "name" : "store",
+    "nameColumns" : [ "s_store_name" ],
+    "businessKey" : [ {
+      "column" : "s_store_id"
+    }, {
+      "column" : "s_store_sk",
+      "ordered" : true
+    } ],
     "primaryKey" : [ "s_store_sk" ]
   }, {
     "columns" : [ {
@@ -3479,7 +3265,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sr_addr_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3489,7 +3274,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sr_cdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3499,7 +3283,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sr_customer_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3509,7 +3292,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "sr_fee",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3519,7 +3301,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sr_hdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3529,7 +3310,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sr_item_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -3539,7 +3319,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "sr_net_loss",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3549,7 +3328,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sr_reason_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3559,7 +3337,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "sr_refunded_cash",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3569,7 +3346,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "sr_return_amt",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3579,7 +3355,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "sr_return_amt_inc_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3589,7 +3364,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sr_return_quantity",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3599,7 +3373,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "sr_return_ship_cost",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3609,7 +3382,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "sr_return_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3619,7 +3391,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sr_return_time_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3629,7 +3400,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sr_returned_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3639,7 +3409,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "sr_reversed_charge",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3649,7 +3418,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "sr_store_credit",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3659,7 +3427,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sr_store_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3669,7 +3436,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "sr_ticket_number",
-      "namePos" : 0,
       "nullable" : false
     } ],
     "comment" : "One item returned to a store.",
@@ -3686,7 +3452,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ss_addr_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3696,7 +3461,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ss_cdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3706,7 +3470,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_coupon_amt",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3716,7 +3479,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ss_customer_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3726,7 +3488,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_ext_discount_amt",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3736,7 +3497,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_ext_list_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3746,7 +3506,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_ext_sales_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3756,7 +3515,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_ext_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3766,7 +3524,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_ext_wholesale_cost",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3776,7 +3533,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ss_hdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3786,7 +3542,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ss_item_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -3796,7 +3551,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_list_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3806,7 +3560,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_net_paid",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3816,7 +3569,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_net_paid_inc_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3826,7 +3578,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_net_profit",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3836,7 +3587,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ss_promo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3846,7 +3596,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ss_quantity",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3856,7 +3605,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_sales_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3866,7 +3614,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ss_sold_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3876,7 +3623,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ss_sold_time_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3886,7 +3632,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ss_store_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3896,7 +3641,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ss_ticket_number",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -3906,7 +3650,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ss_wholesale_cost",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "One item sold in a store.",
@@ -3923,7 +3666,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "t_am_pm",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3934,7 +3676,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "t_hour",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3944,7 +3685,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "t_meal_time",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3954,7 +3694,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "t_minute",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3964,7 +3703,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "t_second",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3974,7 +3712,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "t_shift",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3984,7 +3721,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "t_sub_shift",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -3994,7 +3730,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "t_time",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -4004,7 +3739,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "t_time_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -4014,13 +3748,15 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "t_time_sk",
-      "namePos" : 0,
       "nullable" : false
     } ],
     "comment" : "One second of the day.",
     "description" : "One row per second of a day, with its hour, minute, shift, part of the day and meal. Sales and returns refer to it for their time of day.",
     "label" : "Time of day",
     "name" : "time_dim",
+    "businessKey" : [ {
+      "column" : "t_time_id"
+    } ],
     "primaryKey" : [ "t_time_sk" ]
   }, {
     "columns" : [ {
@@ -4031,7 +3767,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "w_city",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4041,7 +3776,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "w_country",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4051,7 +3785,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "w_county",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4061,7 +3794,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "w_gmt_offset",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4071,7 +3803,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "w_state",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4081,7 +3812,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "w_street_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4091,7 +3821,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "w_street_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4101,7 +3830,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "w_street_type",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4111,7 +3839,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "w_suite_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4121,7 +3848,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "w_warehouse_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -4131,7 +3857,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "w_warehouse_name",
-      "namePos" : 1,
       "nullable" : true
     }, {
       "concept" : {
@@ -4141,7 +3866,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "w_warehouse_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -4151,7 +3875,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "w_warehouse_sq_ft",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4161,13 +3884,16 @@
         "typeFamily" : "TEXT"
       },
       "name" : "w_zip",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "A warehouse.",
     "description" : "One row per warehouse, with its size and address. Stock is counted per warehouse, and catalog and web orders are shipped from one.",
     "label" : "Warehouse",
     "name" : "warehouse",
+    "nameColumns" : [ "w_warehouse_name" ],
+    "businessKey" : [ {
+      "column" : "w_warehouse_id"
+    } ],
     "primaryKey" : [ "w_warehouse_sk" ]
   }, {
     "columns" : [ {
@@ -4178,7 +3904,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wp_access_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4188,7 +3913,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "wp_autogen_flag",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4198,7 +3922,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wp_char_count",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4208,7 +3931,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wp_creation_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4218,7 +3940,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wp_customer_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4228,7 +3949,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wp_image_count",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4238,7 +3958,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wp_link_count",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4248,7 +3967,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wp_max_ad_count",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4258,7 +3976,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "wp_rec_end_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4268,7 +3985,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "wp_rec_start_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4278,7 +3994,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "wp_type",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4288,7 +4003,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "wp_url",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4298,7 +4012,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "wp_web_page_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -4308,13 +4021,18 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wp_web_page_sk",
-      "namePos" : 0,
       "nullable" : false
     } ],
     "comment" : "A page of a web site.",
     "description" : "One row per version of a page: web_page_id stays the same over the versions, rec_start_date and rec_end_date bound each. With its type and what is on it. Web sales and returns refer to the page.",
     "label" : "Web page",
     "name" : "web_page",
+    "businessKey" : [ {
+      "column" : "wp_web_page_id"
+    }, {
+      "column" : "wp_web_page_sk",
+      "ordered" : true
+    } ],
     "primaryKey" : [ "wp_web_page_sk" ]
   }, {
     "columns" : [ {
@@ -4325,7 +4043,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "wr_account_credit",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4335,7 +4052,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "wr_fee",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4345,7 +4061,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_item_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -4355,7 +4070,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "wr_net_loss",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4365,7 +4079,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_order_number",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -4375,7 +4088,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_reason_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4385,7 +4097,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_refunded_addr_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4395,7 +4106,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "wr_refunded_cash",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4405,7 +4115,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_refunded_cdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4415,7 +4124,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_refunded_customer_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4425,7 +4133,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_refunded_hdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4435,7 +4142,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "wr_return_amt",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4445,7 +4151,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "wr_return_amt_inc_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4455,7 +4160,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_return_quantity",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4465,7 +4169,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "wr_return_ship_cost",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4475,7 +4178,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "wr_return_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4485,7 +4187,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_returned_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4495,7 +4196,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_returned_time_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4505,7 +4205,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_returning_addr_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4515,7 +4214,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_returning_cdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4525,7 +4223,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_returning_customer_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4535,7 +4232,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_returning_hdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4545,7 +4241,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "wr_reversed_charge",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4555,7 +4250,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "wr_web_page_sk",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "One item returned from a web order.",
@@ -4572,7 +4266,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_bill_addr_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4582,7 +4275,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_bill_cdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4592,7 +4284,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_bill_customer_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4602,7 +4293,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_bill_hdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4612,7 +4302,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_coupon_amt",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4622,7 +4311,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_ext_discount_amt",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4632,7 +4320,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_ext_list_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4642,7 +4329,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_ext_sales_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4652,7 +4338,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_ext_ship_cost",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4662,7 +4347,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_ext_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4672,7 +4356,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_ext_wholesale_cost",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4682,7 +4365,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_item_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -4692,7 +4374,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_list_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4702,7 +4383,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_net_paid",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4712,7 +4392,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_net_paid_inc_ship",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4722,7 +4401,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_net_paid_inc_ship_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4732,7 +4410,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_net_paid_inc_tax",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4742,7 +4419,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_net_profit",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4752,7 +4428,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_order_number",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -4762,7 +4437,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_promo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4772,7 +4446,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_quantity",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4782,7 +4455,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_sales_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4792,7 +4464,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_ship_addr_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4802,7 +4473,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_ship_cdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4812,7 +4482,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_ship_customer_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4822,7 +4491,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_ship_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4832,7 +4500,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_ship_hdemo_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4842,7 +4509,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_ship_mode_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4852,7 +4518,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_sold_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4862,7 +4527,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_sold_time_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4872,7 +4536,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_warehouse_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4882,7 +4545,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_web_page_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4892,7 +4554,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ws_web_site_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4902,7 +4563,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "ws_wholesale_cost",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "One item sold through a web site.",
@@ -4919,7 +4579,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_city",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4929,7 +4588,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_class",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4939,7 +4597,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "web_close_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4949,7 +4606,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "web_company_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4959,7 +4615,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_company_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4969,7 +4624,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_country",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4979,7 +4633,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_county",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4989,7 +4642,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "web_gmt_offset",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -4999,7 +4651,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_manager",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5009,7 +4660,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_market_manager",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5019,7 +4669,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_mkt_class",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5029,7 +4678,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_mkt_desc",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5039,7 +4687,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "web_mkt_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5049,7 +4696,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_name",
-      "namePos" : 1,
       "nullable" : true
     }, {
       "concept" : {
@@ -5059,7 +4705,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "web_open_date_sk",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5069,7 +4714,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "web_rec_end_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5079,7 +4723,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "web_rec_start_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5089,7 +4732,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_site_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -5099,7 +4741,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "web_site_sk",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -5109,7 +4750,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_state",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5119,7 +4759,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_street_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5129,7 +4768,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_street_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5139,7 +4777,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_street_type",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5149,7 +4786,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_suite_number",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5159,7 +4795,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "web_tax_percentage",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -5169,13 +4804,19 @@
         "typeFamily" : "TEXT"
       },
       "name" : "web_zip",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "A web site that sells.",
     "description" : "One row per version of a web site: site_id stays the same over the versions, rec_start_date and rec_end_date bound each. Web sales refer to the site the order was placed on.",
     "label" : "Web site",
     "name" : "web_site",
+    "nameColumns" : [ "web_name" ],
+    "businessKey" : [ {
+      "column" : "web_site_id"
+    }, {
+      "column" : "web_site_sk",
+      "ordered" : true
+    } ],
     "primaryKey" : [ "web_site_sk" ]
   } ]
 }
