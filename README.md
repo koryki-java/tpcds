@@ -6,7 +6,7 @@ engines against a wide, snowflake-shaped schema.
 
 | Module | Holds | Consumed as |
 |---|---|---|
-| [`catalog`](catalog/README.md) | `db.json` and `model.json` (English and German) of the TPC-DS database for DuckDB | Maven artifact `ai.koryki.tpcds:koryki-tpcds-catalog` |
+| [`catalog`](catalog/README.md) | `db.json` and `model.json` (English, German, French, Spanish, Italian, Portuguese) of the TPC-DS database for DuckDB | Maven artifact `ai.koryki.tpcds:koryki-tpcds-catalog` |
 | `duckdb` | the prebuilt `tpcds.duckdb`: scale factor 1 with every dimension whole and a sample of the facts (about 35 MB) | Maven artifact `ai.koryki.tpcds:koryki-tpcds-duckdb` |
 
 ## The Database
@@ -82,7 +82,7 @@ by `incubator/tpcds`, which adds what DuckDB does not declare:
 - keys, derived from the column naming and **checked against the data** (no foreign key value
   misses its target);
 - the wording, since then edited in the files themselves: `db.json` and `model/en/model.json` say the
-  same in English, `model/de/model.json` and `model/de/measures.json` say it in German.
+  same in English, `model.json` and `measures.json` under `model/<language>/` say it in the other languages.
   `CatalogWordingTest` holds them together.
 
 See [NOTICE](NOTICE) for the TPC-DS attribution.
