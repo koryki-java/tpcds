@@ -1,0 +1,216 @@
+{
+  "tables": {
+    "store_sales": [
+      {
+        "name": "revenue",
+        "label": "Chiffre d'affaires",
+        "description": "Ce que les clients ont payé pour les lignes de vente en magasin, après remises et bons de réduction, avant taxe"
+      },
+      {
+        "name": "total_sales",
+        "label": "Valeur des ventes",
+        "description": "Prix de vente multiplié par la quantité des lignes de vente en magasin, avant bons de réduction"
+      },
+      {
+        "name": "total_profit",
+        "label": "Bénéfice total",
+        "description": "Bénéfice net des lignes de vente en magasin"
+      },
+      {
+        "name": "total_quantity",
+        "label": "Unités vendues",
+        "description": "Unités vendues sur l'ensemble des lignes de vente en magasin"
+      },
+      {
+        "name": "tickets",
+        "label": "Tickets de caisse",
+        "description": "Nombre de tickets de caisse distincts (visites en magasin avec achat)"
+      },
+      {
+        "name": "avg_ticket_value",
+        "label": "Valeur moyenne du ticket",
+        "description": "Chiffre d'affaires par ticket : chiffre d'affaires divisé par le nombre de tickets"
+      }
+    ],
+    "catalog_sales": [
+      {
+        "name": "revenue",
+        "label": "Chiffre d'affaires",
+        "description": "Ce que les clients ont payé pour les lignes de vente du catalogue, après remises et bons de réduction, avant taxe et expédition"
+      },
+      {
+        "name": "total_sales",
+        "label": "Valeur des ventes",
+        "description": "Prix de vente multiplié par la quantité des lignes de vente du catalogue, avant bons de réduction"
+      },
+      {
+        "name": "total_profit",
+        "label": "Bénéfice total",
+        "description": "Bénéfice net des lignes de vente du catalogue"
+      },
+      {
+        "name": "total_quantity",
+        "label": "Unités vendues",
+        "description": "Unités vendues sur l'ensemble des lignes de vente du catalogue"
+      },
+      {
+        "name": "orders",
+        "label": "Commandes",
+        "description": "Nombre de commandes sur catalogue distinctes"
+      },
+      {
+        "name": "shipping_cost",
+        "label": "Frais d'expédition",
+        "description": "Ce que l'expédition des lignes de vente du catalogue a coûté"
+      },
+      {
+        "name": "avg_order_value",
+        "label": "Valeur moyenne de la commande",
+        "description": "Chiffre d'affaires par commande : chiffre d'affaires divisé par le nombre de commandes"
+      }
+    ],
+    "web_sales": [
+      {
+        "name": "revenue",
+        "label": "Chiffre d'affaires",
+        "description": "Ce que les clients ont payé pour les lignes de vente web, après remises et bons de réduction, avant taxe et expédition"
+      },
+      {
+        "name": "total_sales",
+        "label": "Valeur des ventes",
+        "description": "Prix de vente multiplié par la quantité des lignes de vente web, avant bons de réduction"
+      },
+      {
+        "name": "total_profit",
+        "label": "Bénéfice total",
+        "description": "Bénéfice net des lignes de vente web"
+      },
+      {
+        "name": "total_quantity",
+        "label": "Unités vendues",
+        "description": "Unités vendues sur l'ensemble des lignes de vente web"
+      },
+      {
+        "name": "orders",
+        "label": "Commandes",
+        "description": "Nombre de commandes web distinctes"
+      },
+      {
+        "name": "shipping_cost",
+        "label": "Frais d'expédition",
+        "description": "Ce que l'expédition des lignes de vente web a coûté"
+      },
+      {
+        "name": "avg_order_value",
+        "label": "Valeur moyenne de la commande",
+        "description": "Chiffre d'affaires par commande : chiffre d'affaires divisé par le nombre de commandes"
+      }
+    ],
+    "store_returns": [
+      {
+        "name": "refunded",
+        "label": "Remboursements",
+        "description": "Montant remboursé pour les retours en magasin"
+      },
+      {
+        "name": "returned_quantity",
+        "label": "Unités retournées",
+        "description": "Unités retournées sur l'ensemble des lignes de retour en magasin"
+      },
+      {
+        "name": "returns",
+        "label": "Retours",
+        "description": "Nombre de lignes de magasin retournées"
+      },
+      {
+        "name": "net_loss",
+        "label": "Perte nette",
+        "description": "Ce que les retours en magasin ont coûté à l'entreprise : frais de réexpédition, taxe et frais de traitement, sans le remboursement lui-même"
+      }
+    ],
+    "catalog_returns": [
+      {
+        "name": "refunded",
+        "label": "Remboursements",
+        "description": "Montant remboursé pour les retours du catalogue"
+      },
+      {
+        "name": "returned_quantity",
+        "label": "Unités retournées",
+        "description": "Unités retournées sur l'ensemble des lignes de retour du catalogue"
+      },
+      {
+        "name": "returns",
+        "label": "Retours",
+        "description": "Nombre de lignes du catalogue retournées"
+      },
+      {
+        "name": "net_loss",
+        "label": "Perte nette",
+        "description": "Ce que les retours du catalogue ont coûté à l'entreprise : frais de réexpédition, taxe et frais de traitement, sans le remboursement lui-même"
+      }
+    ],
+    "web_returns": [
+      {
+        "name": "refunded",
+        "label": "Remboursements",
+        "description": "Montant remboursé pour les retours web"
+      },
+      {
+        "name": "returned_quantity",
+        "label": "Unités retournées",
+        "description": "Unités retournées sur l'ensemble des lignes de retour web"
+      },
+      {
+        "name": "returns",
+        "label": "Retours",
+        "description": "Nombre de lignes web retournées"
+      },
+      {
+        "name": "net_loss",
+        "label": "Perte nette",
+        "description": "Ce que les retours web ont coûté à l'entreprise : frais de réexpédition, taxe et frais de traitement, sans le remboursement lui-même"
+      }
+    ],
+    "inventory": [
+      {
+        "name": "units_on_hand",
+        "label": "Unités en stock",
+        "description": "Unités en stock lors d'un inventaire, tous articles et entrepôts confondus. Sur plusieurs inventaires, c'est la moyenne par inventaire, jamais leur somme"
+      }
+    ],
+    "store": [
+      {
+        "name": "total_employees",
+        "label": "Employés",
+        "description": "Employés des magasins, chaque ligne de la table des magasins comptée une seule fois quel que soit son nombre de ventes ; un magasin à plusieurs versions compte une fois par version"
+      },
+      {
+        "name": "floor_space",
+        "label": "Surface",
+        "description": "Surface des magasins en pieds carrés, chaque ligne de la table des magasins comptée une seule fois ; un magasin à plusieurs versions compte une fois par version"
+      }
+    ],
+    "customer": [
+      {
+        "name": "customers",
+        "label": "Clients",
+        "description": "Nombre de clients, chacun compté une seule fois"
+      }
+    ],
+    "item": [
+      {
+        "name": "products",
+        "label": "Produits",
+        "description": "Nombre de produits distincts : un article conservé en plusieurs versions compte une seule fois"
+      }
+    ],
+    "promotion": [
+      {
+        "name": "promotion_cost",
+        "label": "Coût des promotions",
+        "description": "Coût des promotions, chacune comptée une seule fois"
+      }
+    ]
+  }
+}

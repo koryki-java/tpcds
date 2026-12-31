@@ -22,8 +22,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -33,32 +35,39 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * The wording of the catalog. Both languages have one model with the same names, so that a query
- * means the same in both; they differ in labels, comments and descriptions, and neither may leave
- * one out.
+ * The wording of the catalog. Every language has one model with the same names, so that a query
+ * means the same in all; they differ in labels, comments and descriptions, and none may leave one
+ * out.
  */
 class CatalogWordingTest {
 
     private static final Path DIR = Path.of("src/main/resources/ai/koryki/duckdb/databases/tpcds");
+    private static final List<String> TRANSLATIONS = List.of("de", "es", "fr", "it", "pt");
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
     @Test
-    void germanHasTheNamesOfEnglish() throws IOException {
+    void everyTranslationHasTheNamesOfEnglish() throws IOException {
         JsonNode en = read("model/en/model.json");
-        JsonNode de = read("model/de/model.json");
-        assertEquals(names(en), names(de));
-        assertNotEquals(text(en, "description"), text(de, "description"));
-        Map<String, String> german = wording(de);
-        wording(en)
-                .forEach(
-                        (where, comment) ->
-                                assertNotEquals(
-                                        comment, german.get(where), where + " is not translated"));
+        for (String language : TRANSLATIONS) {
+            JsonNode model = read("model/" + language + "/model.json");
+            assertEquals(names(en), names(model), language);
+            assertNotEquals(text(en, "description"), text(model, "description"), language);
+            Map<String, String> translated = wording(model);
+            wording(en)
+                    .forEach(
+                            (where, comment) ->
+                                    assertNotEquals(
+                                            comment,
+                                            translated.get(where),
+                                            language + ": " + where + " is not translated"));
+        }
     }
 
     @Test
     void everyLabelIsThereAndTellsItsColumn() throws IOException {
-        for (String language : new String[] {"en", "de"}) {
+        List<String> languages = new ArrayList<>(TRANSLATIONS);
+        languages.add("en");
+        for (String language : languages) {
             for (JsonNode entity : read("model/" + language + "/model.json").get("entities")) {
                 Set<String> labels = new HashSet<>();
                 for (JsonNode a : entity.get("attributes")) {
@@ -94,8 +103,13 @@ class CatalogWordingTest {
     }
 
     @Test
-    void everyMeasureHasGermanWords() throws IOException {
-        assertEquals(measures("measures.json"), measures("model/de/measures.json"));
+    void everyMeasureHasWordsInEveryLanguage() throws IOException {
+        for (String language : TRANSLATIONS) {
+            assertEquals(
+                    measures("measures.json"),
+                    measures("model/" + language + "/measures.json"),
+                    language);
+        }
     }
 
     private static Set<String> measures(String file) throws IOException {

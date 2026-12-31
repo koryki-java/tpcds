@@ -5,16 +5,19 @@ src/main/resources/ai/koryki/duckdb/databases/tpcds/
     db.json                 physical schema: tables, columns, DuckDB types, keys, relations
     measures.json           the measures of the tables
     model/en/model.json     semantic layer: entities, attributes, links
-    model/de/model.json     the same names, with labels, comments and descriptions in German
-    model/de/measures.json  labels and descriptions of the measures in German
+    model/<language>/model.json     the same names, with labels, comments and descriptions in that language
+    model/<language>/measures.json  labels and descriptions of the measures in that language
 ```
+
+`<language>` is `de` (German), `es` (Spanish), `fr` (French), `it` (Italian) or `pt` (Portuguese as written in
+Brazil).
 
 The path is the classpath path `CatalogLoader` looks under. It is per dialect (`duckdb`) because
 `db.json` carries DuckDB's type names.
 
 ## Names in the model
 
-The names are the same in both languages, so one query works in both; only the words around them
+The names are the same in every language, so one query works in all; only the words around them
 are translated.
 
 - **Entities** are the tables: `store_sales`, `date_dim`, `customer`, ...
