@@ -25,6 +25,8 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    // read as a file and not from the classpath, so gradle has to be told
+    inputs.dir('../catalog/src/main/resources').withPropertyName('catalog')
 }
 
 // The committed file: scale factor 1 with every dimension whole and a sample of the facts (see

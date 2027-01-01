@@ -1,0 +1,216 @@
+{
+  "tables": {
+    "store_sales": [
+      {
+        "name": "revenue",
+        "label": "Fatturato",
+        "description": "Quanto hanno pagato i clienti per le righe di vendita in negozio, dopo sconti e buoni sconto, prima delle imposte"
+      },
+      {
+        "name": "total_sales",
+        "label": "Valore delle vendite",
+        "description": "Prezzo di vendita per quantità delle righe di vendita in negozio, prima dei buoni sconto"
+      },
+      {
+        "name": "total_profit",
+        "label": "Utile totale",
+        "description": "Utile netto delle righe di vendita in negozio"
+      },
+      {
+        "name": "total_quantity",
+        "label": "Unità vendute",
+        "description": "Unità vendute nell'insieme delle righe di vendita in negozio"
+      },
+      {
+        "name": "tickets",
+        "label": "Scontrini",
+        "description": "Numero di scontrini distinti (visite in negozio con acquisto)"
+      },
+      {
+        "name": "avg_ticket_value",
+        "label": "Valore medio dello scontrino",
+        "description": "Fatturato per scontrino: fatturato diviso per il numero di scontrini"
+      }
+    ],
+    "catalog_sales": [
+      {
+        "name": "revenue",
+        "label": "Fatturato",
+        "description": "Quanto hanno pagato i clienti per le righe di vendita del catalogo, dopo sconti e buoni sconto, prima di imposte e spedizione"
+      },
+      {
+        "name": "total_sales",
+        "label": "Valore delle vendite",
+        "description": "Prezzo di vendita per quantità delle righe di vendita del catalogo, prima dei buoni sconto"
+      },
+      {
+        "name": "total_profit",
+        "label": "Utile totale",
+        "description": "Utile netto delle righe di vendita del catalogo"
+      },
+      {
+        "name": "total_quantity",
+        "label": "Unità vendute",
+        "description": "Unità vendute nell'insieme delle righe di vendita del catalogo"
+      },
+      {
+        "name": "orders",
+        "label": "Ordini",
+        "description": "Numero di ordini da catalogo distinti"
+      },
+      {
+        "name": "shipping_cost",
+        "label": "Costo di spedizione",
+        "description": "Quanto è costata la spedizione delle righe di vendita del catalogo"
+      },
+      {
+        "name": "avg_order_value",
+        "label": "Valore medio dell'ordine",
+        "description": "Fatturato per ordine: fatturato diviso per il numero di ordini"
+      }
+    ],
+    "web_sales": [
+      {
+        "name": "revenue",
+        "label": "Fatturato",
+        "description": "Quanto hanno pagato i clienti per le righe di vendita web, dopo sconti e buoni sconto, prima di imposte e spedizione"
+      },
+      {
+        "name": "total_sales",
+        "label": "Valore delle vendite",
+        "description": "Prezzo di vendita per quantità delle righe di vendita web, prima dei buoni sconto"
+      },
+      {
+        "name": "total_profit",
+        "label": "Utile totale",
+        "description": "Utile netto delle righe di vendita web"
+      },
+      {
+        "name": "total_quantity",
+        "label": "Unità vendute",
+        "description": "Unità vendute nell'insieme delle righe di vendita web"
+      },
+      {
+        "name": "orders",
+        "label": "Ordini",
+        "description": "Numero di ordini web distinti"
+      },
+      {
+        "name": "shipping_cost",
+        "label": "Costo di spedizione",
+        "description": "Quanto è costata la spedizione delle righe di vendita web"
+      },
+      {
+        "name": "avg_order_value",
+        "label": "Valore medio dell'ordine",
+        "description": "Fatturato per ordine: fatturato diviso per il numero di ordini"
+      }
+    ],
+    "store_returns": [
+      {
+        "name": "refunded",
+        "label": "Rimborsi",
+        "description": "Importo rimborsato per i resi in negozio"
+      },
+      {
+        "name": "returned_quantity",
+        "label": "Unità rese",
+        "description": "Unità rese nell'insieme delle righe di reso in negozio"
+      },
+      {
+        "name": "returns",
+        "label": "Resi",
+        "description": "Numero di righe di negozio rese"
+      },
+      {
+        "name": "net_loss",
+        "label": "Perdita netta",
+        "description": "Quanto sono costati i resi in negozio all'azienda: spedizione di ritorno, imposta e spese di gestione, senza il rimborso stesso"
+      }
+    ],
+    "catalog_returns": [
+      {
+        "name": "refunded",
+        "label": "Rimborsi",
+        "description": "Importo rimborsato per i resi del catalogo"
+      },
+      {
+        "name": "returned_quantity",
+        "label": "Unità rese",
+        "description": "Unità rese nell'insieme delle righe di reso del catalogo"
+      },
+      {
+        "name": "returns",
+        "label": "Resi",
+        "description": "Numero di righe del catalogo rese"
+      },
+      {
+        "name": "net_loss",
+        "label": "Perdita netta",
+        "description": "Quanto sono costati i resi del catalogo all'azienda: spedizione di ritorno, imposta e spese di gestione, senza il rimborso stesso"
+      }
+    ],
+    "web_returns": [
+      {
+        "name": "refunded",
+        "label": "Rimborsi",
+        "description": "Importo rimborsato per i resi web"
+      },
+      {
+        "name": "returned_quantity",
+        "label": "Unità rese",
+        "description": "Unità rese nell'insieme delle righe di reso web"
+      },
+      {
+        "name": "returns",
+        "label": "Resi",
+        "description": "Numero di righe web rese"
+      },
+      {
+        "name": "net_loss",
+        "label": "Perdita netta",
+        "description": "Quanto sono costati i resi web all'azienda: spedizione di ritorno, imposta e spese di gestione, senza il rimborso stesso"
+      }
+    ],
+    "inventory": [
+      {
+        "name": "units_on_hand",
+        "label": "Unità in magazzino",
+        "description": "Unità in magazzino a un conteggio delle scorte, su tutti gli articoli e i magazzini. Su più conteggi è la media per conteggio, mai la loro somma"
+      }
+    ],
+    "store": [
+      {
+        "name": "total_employees",
+        "label": "Dipendenti",
+        "description": "Dipendenti dei negozi; ogni riga della tabella dei negozi è contata una sola volta, qualunque sia il numero di vendite; un negozio con più versioni conta una volta per versione"
+      },
+      {
+        "name": "floor_space",
+        "label": "Superficie",
+        "description": "Superficie dei negozi in piedi quadrati; ogni riga della tabella dei negozi è contata una sola volta; un negozio con più versioni conta una volta per versione"
+      }
+    ],
+    "customer": [
+      {
+        "name": "customers",
+        "label": "Clienti",
+        "description": "Numero di clienti, ciascuno contato una sola volta"
+      }
+    ],
+    "item": [
+      {
+        "name": "products",
+        "label": "Prodotti",
+        "description": "Numero di prodotti distinti: un articolo conservato in più versioni conta una sola volta"
+      }
+    ],
+    "promotion": [
+      {
+        "name": "promotion_cost",
+        "label": "Costo delle promozioni",
+        "description": "Costo delle promozioni, ciascuna contata una sola volta"
+      }
+    ]
+  }
+}

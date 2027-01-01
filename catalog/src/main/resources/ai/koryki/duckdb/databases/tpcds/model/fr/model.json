@@ -1,0 +1,2613 @@
+{
+  "description" : "TPC-DS est le banc d'essai d'aide à la décision du Transaction Processing Performance Council. Il représente un détaillant qui vend par trois canaux : des magasins, un catalogue de vente par correspondance et des sites web. Chaque canal a une table des ventes et une table des retours, et une autre table contient le stock des entrepôts. Les autres tables décrivent ce à quoi une vente se rapporte : jours, heures, articles, clients, magasins, etc. Chaque ligne de vente ou de retour est un article d'un achat ; les articles d'un même achat partagent un numéro de ticket (magasins) ou un numéro de commande (catalogue, web). Les colonnes dont le nom finit par _sk sont des clés qui mènent à une autre table. Les noms, les marques et les descriptions sont inventés.",
+  "entities" : [ {
+    "attributes" : [ {
+      "column" : "cc_call_center_id",
+      "comment" : "Code qui reste le même pour toutes les versions de la ligne. Comptez ses valeurs distinctes pour compter les choses plutôt que les versions.",
+      "label" : "Code du centre d'appels",
+      "name" : "call_center_id"
+    }, {
+      "column" : "cc_call_center_sk",
+      "comment" : "Clé de cette version de la ligne ; les autres tables s'en servent pour désigner la ligne. Une nouvelle version reçoit une nouvelle clé.",
+      "label" : "Clé du centre d'appels",
+      "name" : "call_center_sk"
+    }, {
+      "column" : "cc_city",
+      "comment" : "Ville de l'adresse.",
+      "label" : "Ville",
+      "name" : "city"
+    }, {
+      "column" : "cc_class",
+      "comment" : "Classe de taille du centre d'appels : small (petit), medium (moyen) ou large (grand).",
+      "label" : "Classe de taille",
+      "name" : "class"
+    }, {
+      "column" : "cc_closed_date_sk",
+      "comment" : "Jour de fermeture ; vide tant que l'établissement est ouvert. Renvoie à date_dim.",
+      "label" : "Date de fermeture",
+      "name" : "closed_date_sk"
+    }, {
+      "column" : "cc_company",
+      "comment" : "Numéro de la société de rattachement.",
+      "label" : "Numéro de société",
+      "name" : "company"
+    }, {
+      "column" : "cc_company_name",
+      "comment" : "Nom de la société de rattachement.",
+      "label" : "Nom de la société",
+      "name" : "company_name"
+    }, {
+      "column" : "cc_country",
+      "comment" : "Pays de l'adresse, en toutes lettres : United States.",
+      "label" : "Pays",
+      "name" : "country"
+    }, {
+      "column" : "cc_county",
+      "comment" : "Comté de l'adresse, par exemple Williamson County.",
+      "label" : "Comté",
+      "name" : "county"
+    }, {
+      "column" : "cc_division",
+      "comment" : "Numéro de la division de rattachement.",
+      "label" : "Numéro de division",
+      "name" : "division"
+    }, {
+      "column" : "cc_division_name",
+      "comment" : "Nom de la division de rattachement.",
+      "label" : "Nom de la division",
+      "name" : "division_name"
+    }, {
+      "column" : "cc_employees",
+      "comment" : "Nombre de personnes qui travaillent dans le centre d'appels.",
+      "label" : "Employés",
+      "name" : "employees"
+    }, {
+      "column" : "cc_gmt_offset",
+      "comment" : "Différence entre l'heure locale et l'heure de Greenwich en heures, par exemple -5.00 pour la côte est des États-Unis.",
+      "label" : "Décalage horaire",
+      "name" : "gmt_offset"
+    }, {
+      "column" : "cc_hours",
+      "comment" : "Horaires d'ouverture sous forme de texte, par exemple 8AM-4PM.",
+      "label" : "Horaires d'ouverture",
+      "name" : "hours"
+    }, {
+      "column" : "cc_manager",
+      "comment" : "Nom de la personne qui dirige l'établissement.",
+      "label" : "Responsable",
+      "name" : "manager"
+    }, {
+      "column" : "cc_market_manager",
+      "comment" : "Nom de la personne responsable de son marché.",
+      "label" : "Responsable du marché",
+      "name" : "market_manager"
+    }, {
+      "column" : "cc_mkt_class",
+      "comment" : "Classe du marché, un texte libre sans liste fixe de valeurs.",
+      "label" : "Classe de marché",
+      "name" : "mkt_class"
+    }, {
+      "column" : "cc_mkt_desc",
+      "comment" : "Description du marché, un texte libre.",
+      "label" : "Description du marché",
+      "name" : "mkt_desc"
+    }, {
+      "column" : "cc_mkt_id",
+      "comment" : "Numéro du marché de rattachement.",
+      "label" : "Numéro de marché",
+      "name" : "mkt_id"
+    }, {
+      "column" : "cc_name",
+      "comment" : "Nom du centre d'appels, une région comme NY Metro.",
+      "label" : "Nom",
+      "name" : "name"
+    }, {
+      "column" : "cc_open_date_sk",
+      "comment" : "Jour d'ouverture. Renvoie à date_dim.",
+      "label" : "Date d'ouverture",
+      "name" : "open_date_sk"
+    }, {
+      "column" : "cc_rec_end_date",
+      "comment" : "Dernier jour de validité de cette version de la ligne ; vide pour la version actuelle.",
+      "label" : "Valable jusqu'au",
+      "name" : "rec_end_date"
+    }, {
+      "column" : "cc_rec_start_date",
+      "comment" : "Premier jour de validité de cette version de la ligne.",
+      "label" : "Valable à partir du",
+      "name" : "rec_start_date"
+    }, {
+      "column" : "cc_sq_ft",
+      "comment" : "Surface du centre d'appels en pieds carrés.",
+      "label" : "Surface",
+      "name" : "sq_ft"
+    }, {
+      "column" : "cc_state",
+      "comment" : "État de l'adresse sous forme de code à deux lettres, par exemple TN pour le Tennessee.",
+      "label" : "État",
+      "name" : "state"
+    }, {
+      "column" : "cc_street_name",
+      "comment" : "Nom de la rue, sans son type ni le numéro.",
+      "label" : "Nom de la rue",
+      "name" : "street_name"
+    }, {
+      "column" : "cc_street_number",
+      "comment" : "Numéro de la maison dans la rue.",
+      "label" : "Numéro dans la rue",
+      "name" : "street_number"
+    }, {
+      "column" : "cc_street_type",
+      "comment" : "Type de rue, comme Avenue, Lane ou Boulevard. Un même type peut s'écrire de plusieurs façons, comme Drive et Dr.",
+      "label" : "Type de rue",
+      "name" : "street_type"
+    }, {
+      "column" : "cc_suite_number",
+      "comment" : "Bureau ou appartement dans l'immeuble, par exemple Suite 150.",
+      "label" : "Bureau",
+      "name" : "suite_number"
+    }, {
+      "column" : "cc_tax_percentage",
+      "comment" : "Taux de taxe de vente sous forme de fraction : 0.08 signifie 8 pour cent.",
+      "label" : "Taux de taxe de vente",
+      "name" : "tax_percentage"
+    }, {
+      "column" : "cc_zip",
+      "comment" : "Code postal de l'adresse, cinq chiffres sous forme de texte ; les zéros en tête comptent.",
+      "label" : "Code postal",
+      "name" : "zip"
+    } ],
+    "comment" : "Un centre d'appels qui prend les commandes sur catalogue.",
+    "description" : "Une ligne par version d'un centre d'appels : call_center_id reste le même d'une version à l'autre, rec_start_date et rec_end_date délimitent chacune. Les ventes et les retours du catalogue renvoient au centre d'appels qui a pris la commande.",
+    "label" : "Centre d'appels",
+    "name" : "call_center",
+    "table" : "call_center"
+  }, {
+    "attributes" : [ {
+      "column" : "cp_catalog_number",
+      "comment" : "Numéro du catalogue qui contient la page.",
+      "label" : "Numéro de catalogue",
+      "name" : "catalog_number"
+    }, {
+      "column" : "cp_catalog_page_id",
+      "comment" : "Code de 16 caractères qui désigne la ligne ; chaque ligne a le sien.",
+      "label" : "Code de la page de catalogue",
+      "name" : "catalog_page_id"
+    }, {
+      "column" : "cp_catalog_page_number",
+      "comment" : "Numéro de la page dans son catalogue.",
+      "label" : "Numéro de page",
+      "name" : "catalog_page_number"
+    }, {
+      "column" : "cp_catalog_page_sk",
+      "comment" : "Clé de la ligne ; les autres tables s'en servent pour la désigner.",
+      "label" : "Clé de la page de catalogue",
+      "name" : "catalog_page_sk"
+    }, {
+      "column" : "cp_department",
+      "comment" : "Rayon auquel la page appartient ; le même pour toutes les pages du jeu de données.",
+      "label" : "Rayon",
+      "name" : "department"
+    }, {
+      "column" : "cp_description",
+      "comment" : "Description de la page, un texte libre.",
+      "label" : "Description",
+      "name" : "description"
+    }, {
+      "column" : "cp_end_date_sk",
+      "comment" : "Dernier jour de validité de la page de catalogue. Renvoie à date_dim.",
+      "label" : "Date de fin",
+      "name" : "end_date_sk"
+    }, {
+      "column" : "cp_start_date_sk",
+      "comment" : "Premier jour de validité de la page de catalogue. Renvoie à date_dim.",
+      "label" : "Date de début",
+      "name" : "start_date_sk"
+    }, {
+      "column" : "cp_type",
+      "comment" : "Fréquence de parution du catalogue : monthly (mensuel), quarterly (trimestriel) ou bi-annual (semestriel).",
+      "label" : "Type de catalogue",
+      "name" : "type"
+    } ],
+    "comment" : "Une page d'un catalogue imprimé.",
+    "description" : "Une page d'un catalogue, valable de start_date à end_date. Les ventes et les retours du catalogue renvoient à la page depuis laquelle l'article a été commandé.",
+    "label" : "Page de catalogue",
+    "name" : "catalog_page",
+    "table" : "catalog_page"
+  }, {
+    "attributes" : [ {
+      "column" : "cr_call_center_sk",
+      "comment" : "Centre d'appels qui a pris la commande. Renvoie à call_center.",
+      "label" : "Centre d'appels",
+      "name" : "call_center_sk"
+    }, {
+      "column" : "cr_catalog_page_sk",
+      "comment" : "Page de catalogue depuis laquelle l'article a été commandé. Renvoie à catalog_page.",
+      "label" : "Page de catalogue",
+      "name" : "catalog_page_sk"
+    }, {
+      "column" : "cr_fee",
+      "comment" : "Frais de traitement du retour.",
+      "label" : "Frais de retour",
+      "name" : "fee"
+    }, {
+      "column" : "cr_item_sk",
+      "comment" : "Article concerné par la ligne. Renvoie à item.",
+      "label" : "Article",
+      "name" : "item_sk"
+    }, {
+      "column" : "cr_net_loss",
+      "comment" : "Ce que le retour a coûté à l'entreprise : frais de réexpédition, taxe et frais de traitement. Le remboursement lui-même n'est pas compris.",
+      "label" : "Perte nette",
+      "name" : "net_loss"
+    }, {
+      "column" : "cr_order_number",
+      "comment" : "Numéro de la commande ; les lignes d'une même commande le partagent. Avec l'article, il identifie la ligne.",
+      "label" : "Numéro de commande",
+      "name" : "order_number"
+    }, {
+      "column" : "cr_reason_sk",
+      "comment" : "Motif pour lequel la marchandise a été retournée. Renvoie à reason.",
+      "label" : "Motif du retour",
+      "name" : "reason_sk"
+    }, {
+      "column" : "cr_refunded_addr_sk",
+      "comment" : "Adresse du client qui a récupéré l'argent. Renvoie à customer_address.",
+      "label" : "Adresse du client remboursé",
+      "name" : "refunded_addr_sk"
+    }, {
+      "column" : "cr_refunded_cash",
+      "comment" : "Partie du remboursement versée en espèces.",
+      "label" : "Remboursé en espèces",
+      "name" : "refunded_cash"
+    }, {
+      "column" : "cr_refunded_cdemo_sk",
+      "comment" : "Profil du client qui a récupéré l'argent : sexe, situation familiale, niveau d'études, etc. Renvoie à customer_demographics.",
+      "label" : "Profil du client remboursé",
+      "name" : "refunded_cdemo_sk"
+    }, {
+      "column" : "cr_refunded_customer_sk",
+      "comment" : "Client qui a récupéré l'argent. Renvoie à customer.",
+      "label" : "Client remboursé",
+      "name" : "refunded_customer_sk"
+    }, {
+      "column" : "cr_refunded_hdemo_sk",
+      "comment" : "Foyer du client qui a récupéré l'argent : revenu, potentiel d'achat, véhicules. Renvoie à household_demographics.",
+      "label" : "Foyer du client remboursé",
+      "name" : "refunded_hdemo_sk"
+    }, {
+      "column" : "cr_return_amount",
+      "comment" : "Montant remboursé pour les unités, hors taxe : espèces, carte et avoir réunis.",
+      "label" : "Remboursement",
+      "name" : "return_amount"
+    }, {
+      "column" : "cr_return_amt_inc_tax",
+      "comment" : "Remboursement plus la taxe correspondante.",
+      "label" : "Remboursement avec taxe",
+      "name" : "return_amt_inc_tax"
+    }, {
+      "column" : "cr_return_quantity",
+      "comment" : "Unités retournées sur cette ligne.",
+      "label" : "Unités retournées",
+      "name" : "return_quantity"
+    }, {
+      "column" : "cr_return_ship_cost",
+      "comment" : "Ce que le renvoi de la marchandise a coûté.",
+      "label" : "Frais de réexpédition",
+      "name" : "return_ship_cost"
+    }, {
+      "column" : "cr_return_tax",
+      "comment" : "Taxe de vente sur le remboursement.",
+      "label" : "Taxe remboursée",
+      "name" : "return_tax"
+    }, {
+      "column" : "cr_returned_date_sk",
+      "comment" : "Jour où la marchandise est revenue. Renvoie à date_dim.",
+      "label" : "Date du retour",
+      "name" : "returned_date_sk"
+    }, {
+      "column" : "cr_returned_time_sk",
+      "comment" : "Heure à laquelle la marchandise est revenue. Renvoie à time_dim.",
+      "label" : "Heure du retour",
+      "name" : "returned_time_sk"
+    }, {
+      "column" : "cr_returning_addr_sk",
+      "comment" : "Adresse du client qui a renvoyé la marchandise. Renvoie à customer_address.",
+      "label" : "Adresse du client qui retourne",
+      "name" : "returning_addr_sk"
+    }, {
+      "column" : "cr_returning_cdemo_sk",
+      "comment" : "Profil du client qui a renvoyé la marchandise : sexe, situation familiale, niveau d'études, etc. Renvoie à customer_demographics.",
+      "label" : "Profil du client qui retourne",
+      "name" : "returning_cdemo_sk"
+    }, {
+      "column" : "cr_returning_customer_sk",
+      "comment" : "Client qui a renvoyé la marchandise ; souvent un autre que le client remboursé. Renvoie à customer.",
+      "label" : "Client qui retourne",
+      "name" : "returning_customer_sk"
+    }, {
+      "column" : "cr_returning_hdemo_sk",
+      "comment" : "Foyer du client qui a renvoyé la marchandise : revenu, potentiel d'achat, véhicules. Renvoie à household_demographics.",
+      "label" : "Foyer du client qui retourne",
+      "name" : "returning_hdemo_sk"
+    }, {
+      "column" : "cr_reversed_charge",
+      "comment" : "Partie du remboursement recréditée sur la carte du client.",
+      "label" : "Remboursé sur la carte",
+      "name" : "reversed_charge"
+    }, {
+      "column" : "cr_ship_mode_sk",
+      "comment" : "Comment la marchandise a été renvoyée. Renvoie à ship_mode.",
+      "label" : "Mode d'expédition",
+      "name" : "ship_mode_sk"
+    }, {
+      "column" : "cr_store_credit",
+      "comment" : "Partie du remboursement accordée comme avoir pour un autre achat.",
+      "label" : "Remboursé en avoir",
+      "name" : "store_credit"
+    }, {
+      "column" : "cr_warehouse_sk",
+      "comment" : "Entrepôt où la marchandise est revenue. Renvoie à warehouse.",
+      "label" : "Entrepôt",
+      "name" : "warehouse_sk"
+    } ],
+    "comment" : "Un article retourné d'une commande sur catalogue.",
+    "description" : "Une ligne par article retourné d'une commande sur catalogue, avec le remboursement et ce que le retour a coûté. Elle correspond à la ligne de catalog_sales qui a le même article et le même numéro de commande. Le client remboursé a récupéré l'argent, le client qui retourne a renvoyé la marchandise ; ce sont souvent deux personnes différentes.",
+    "label" : "Retours du catalogue",
+    "name" : "catalog_returns",
+    "table" : "catalog_returns"
+  }, {
+    "attributes" : [ {
+      "column" : "cs_bill_addr_sk",
+      "comment" : "Adresse à laquelle la facture est envoyée. Renvoie à customer_address.",
+      "label" : "Adresse de facturation",
+      "name" : "bill_addr_sk"
+    }, {
+      "column" : "cs_bill_cdemo_sk",
+      "comment" : "Profil du client qui reçoit la facture : sexe, situation familiale, niveau d'études, etc. Renvoie à customer_demographics.",
+      "label" : "Profil du client facturé",
+      "name" : "bill_cdemo_sk"
+    }, {
+      "column" : "cs_bill_customer_sk",
+      "comment" : "Client qui reçoit la facture ; c'est lui qu'on entend d'habitude par client d'une commande. Renvoie à customer.",
+      "label" : "Client facturé",
+      "name" : "bill_customer_sk"
+    }, {
+      "column" : "cs_bill_hdemo_sk",
+      "comment" : "Foyer du client qui reçoit la facture : revenu, potentiel d'achat, véhicules. Renvoie à household_demographics.",
+      "label" : "Foyer du client facturé",
+      "name" : "bill_hdemo_sk"
+    }, {
+      "column" : "cs_call_center_sk",
+      "comment" : "Centre d'appels qui a pris la commande. Renvoie à call_center.",
+      "label" : "Centre d'appels",
+      "name" : "call_center_sk"
+    }, {
+      "column" : "cs_catalog_page_sk",
+      "comment" : "Page de catalogue depuis laquelle l'article a été commandé. Renvoie à catalog_page.",
+      "label" : "Page de catalogue",
+      "name" : "catalog_page_sk"
+    }, {
+      "column" : "cs_coupon_amt",
+      "comment" : "Valeur des bons de réduction utilisés sur la ligne.",
+      "label" : "Bons de réduction",
+      "name" : "coupon_amt"
+    }, {
+      "column" : "cs_ext_discount_amt",
+      "comment" : "Remise sur la ligne : prix catalogue moins prix de vente, multiplié par le nombre d'unités.",
+      "label" : "Remise de la ligne",
+      "name" : "ext_discount_amt"
+    }, {
+      "column" : "cs_ext_list_price",
+      "comment" : "Prix catalogue unitaire multiplié par le nombre d'unités : la valeur avant toute remise.",
+      "label" : "Prix catalogue de la ligne",
+      "name" : "ext_list_price"
+    }, {
+      "column" : "cs_ext_sales_price",
+      "comment" : "Prix de vente unitaire multiplié par le nombre d'unités : après remise, avant bons de réduction, taxe et expédition.",
+      "label" : "Prix de vente de la ligne",
+      "name" : "ext_sales_price"
+    }, {
+      "column" : "cs_ext_ship_cost",
+      "comment" : "Ce que l'expédition de la ligne a coûté.",
+      "label" : "Frais d'expédition de la ligne",
+      "name" : "ext_ship_cost"
+    }, {
+      "column" : "cs_ext_tax",
+      "comment" : "Taxe de vente sur la ligne.",
+      "label" : "Taxe de la ligne",
+      "name" : "ext_tax"
+    }, {
+      "column" : "cs_ext_wholesale_cost",
+      "comment" : "Coût d'achat unitaire multiplié par le nombre d'unités.",
+      "label" : "Coût d'achat de la ligne",
+      "name" : "ext_wholesale_cost"
+    }, {
+      "column" : "cs_item_sk",
+      "comment" : "Article concerné par la ligne. Renvoie à item.",
+      "label" : "Article",
+      "name" : "item_sk"
+    }, {
+      "column" : "cs_list_price",
+      "comment" : "Prix d'une unité avant toute remise.",
+      "label" : "Prix catalogue unitaire",
+      "name" : "list_price"
+    }, {
+      "column" : "cs_net_paid",
+      "comment" : "Ce que le client a payé pour la ligne : prix de vente multiplié par le nombre d'unités, moins les bons de réduction, hors taxe et expédition.",
+      "label" : "Montant payé",
+      "name" : "net_paid"
+    }, {
+      "column" : "cs_net_paid_inc_ship",
+      "comment" : "Montant payé plus frais d'expédition, hors taxe.",
+      "label" : "Payé avec expédition",
+      "name" : "net_paid_inc_ship"
+    }, {
+      "column" : "cs_net_paid_inc_ship_tax",
+      "comment" : "Montant payé plus frais d'expédition et taxe.",
+      "label" : "Payé avec expédition et taxe",
+      "name" : "net_paid_inc_ship_tax"
+    }, {
+      "column" : "cs_net_paid_inc_tax",
+      "comment" : "Montant payé plus taxe.",
+      "label" : "Payé avec taxe",
+      "name" : "net_paid_inc_tax"
+    }, {
+      "column" : "cs_net_profit",
+      "comment" : "Bénéfice sur la ligne : montant payé moins le coût d'achat de la ligne. Négatif en cas de perte.",
+      "label" : "Bénéfice net",
+      "name" : "net_profit"
+    }, {
+      "column" : "cs_order_number",
+      "comment" : "Numéro de la commande ; les lignes d'une même commande le partagent. Avec l'article, il identifie la ligne.",
+      "label" : "Numéro de commande",
+      "name" : "order_number"
+    }, {
+      "column" : "cs_promo_sk",
+      "comment" : "Promotion appliquée à la vente. Renvoie à promotion.",
+      "label" : "Promotion",
+      "name" : "promo_sk"
+    }, {
+      "column" : "cs_quantity",
+      "comment" : "Unités vendues sur cette ligne.",
+      "label" : "Unités vendues",
+      "name" : "quantity"
+    }, {
+      "column" : "cs_sales_price",
+      "comment" : "Prix d'une unité après remise, avant bons de réduction.",
+      "label" : "Prix de vente unitaire",
+      "name" : "sales_price"
+    }, {
+      "column" : "cs_ship_addr_sk",
+      "comment" : "Adresse à laquelle la marchandise est envoyée. Renvoie à customer_address.",
+      "label" : "Adresse de livraison",
+      "name" : "ship_addr_sk"
+    }, {
+      "column" : "cs_ship_cdemo_sk",
+      "comment" : "Profil du client à qui la marchandise est envoyée : sexe, situation familiale, niveau d'études, etc. Renvoie à customer_demographics.",
+      "label" : "Profil du client destinataire",
+      "name" : "ship_cdemo_sk"
+    }, {
+      "column" : "cs_ship_customer_sk",
+      "comment" : "Client à qui la marchandise est envoyée ; souvent, mais pas toujours, le client facturé. Renvoie à customer.",
+      "label" : "Client destinataire",
+      "name" : "ship_customer_sk"
+    }, {
+      "column" : "cs_ship_date_sk",
+      "comment" : "Jour où la marchandise a été expédiée. Renvoie à date_dim.",
+      "label" : "Date d'expédition",
+      "name" : "ship_date_sk"
+    }, {
+      "column" : "cs_ship_hdemo_sk",
+      "comment" : "Foyer du client à qui la marchandise est envoyée : revenu, potentiel d'achat, véhicules. Renvoie à household_demographics.",
+      "label" : "Foyer du client destinataire",
+      "name" : "ship_hdemo_sk"
+    }, {
+      "column" : "cs_ship_mode_sk",
+      "comment" : "Comment la marchandise a été expédiée. Renvoie à ship_mode.",
+      "label" : "Mode d'expédition",
+      "name" : "ship_mode_sk"
+    }, {
+      "column" : "cs_sold_date_sk",
+      "comment" : "Jour de la vente. Renvoie à date_dim.",
+      "label" : "Date de vente",
+      "name" : "sold_date_sk"
+    }, {
+      "column" : "cs_sold_time_sk",
+      "comment" : "Heure de la vente. Renvoie à time_dim.",
+      "label" : "Heure de vente",
+      "name" : "sold_time_sk"
+    }, {
+      "column" : "cs_warehouse_sk",
+      "comment" : "Entrepôt depuis lequel la marchandise a été expédiée. Renvoie à warehouse.",
+      "label" : "Entrepôt",
+      "name" : "warehouse_sk"
+    }, {
+      "column" : "cs_wholesale_cost",
+      "comment" : "Ce qu'une unité a coûté à l'entreprise au moment de la vente.",
+      "label" : "Coût d'achat unitaire",
+      "name" : "wholesale_cost"
+    } ],
+    "comment" : "Un article vendu par le catalogue.",
+    "description" : "Une ligne par article d'une commande sur catalogue ; les lignes d'une même commande partagent le numéro de commande. Le client qui reçoit la facture peut être différent de celui qui reçoit la marchandise ; client, profil, foyer et adresse existent donc chacun deux fois : avec bill_ et avec ship_.",
+    "label" : "Ventes du catalogue",
+    "name" : "catalog_sales",
+    "table" : "catalog_sales"
+  }, {
+    "attributes" : [ {
+      "column" : "c_birth_country",
+      "comment" : "Pays où le client est né, en majuscules, par exemple FRANCE.",
+      "label" : "Pays de naissance",
+      "name" : "birth_country"
+    }, {
+      "column" : "c_birth_day",
+      "comment" : "Jour du mois où le client est né, de 1 à 31.",
+      "label" : "Jour de naissance",
+      "name" : "birth_day"
+    }, {
+      "column" : "c_birth_month",
+      "comment" : "Mois où le client est né, de 1 à 12.",
+      "label" : "Mois de naissance",
+      "name" : "birth_month"
+    }, {
+      "column" : "c_birth_year",
+      "comment" : "Année où le client est né.",
+      "label" : "Année de naissance",
+      "name" : "birth_year"
+    }, {
+      "column" : "c_current_addr_sk",
+      "comment" : "Adresse actuelle du client. L'adresse au moment d'un achat se trouve sur la vente. Renvoie à customer_address.",
+      "label" : "Adresse actuelle",
+      "name" : "current_addr_sk"
+    }, {
+      "column" : "c_current_cdemo_sk",
+      "comment" : "Profil actuel du client : sexe, situation familiale, niveau d'études, etc. Renvoie à customer_demographics.",
+      "label" : "Profil client actuel",
+      "name" : "current_cdemo_sk"
+    }, {
+      "column" : "c_current_hdemo_sk",
+      "comment" : "Profil actuel du foyer du client : revenu, potentiel d'achat, véhicules. Renvoie à household_demographics.",
+      "label" : "Profil actuel du foyer",
+      "name" : "current_hdemo_sk"
+    }, {
+      "column" : "c_customer_id",
+      "comment" : "Code de 16 caractères qui désigne la ligne ; chaque ligne a le sien.",
+      "label" : "Code client",
+      "name" : "customer_id"
+    }, {
+      "column" : "c_customer_sk",
+      "comment" : "Clé de la ligne ; les autres tables s'en servent pour la désigner.",
+      "label" : "Clé du client",
+      "name" : "customer_sk"
+    }, {
+      "column" : "c_email_address",
+      "comment" : "Adresse e-mail du client.",
+      "label" : "Adresse e-mail",
+      "name" : "email_address"
+    }, {
+      "column" : "c_first_name",
+      "comment" : "Prénom du client.",
+      "label" : "Prénom",
+      "name" : "first_name"
+    }, {
+      "column" : "c_first_sales_date_sk",
+      "comment" : "Jour du premier achat du client, tel qu'il est enregistré avec le client. Renvoie à date_dim.",
+      "label" : "Premier achat",
+      "name" : "first_sales_date_sk"
+    }, {
+      "column" : "c_first_shipto_date_sk",
+      "comment" : "Jour de la première livraison au client, tel qu'il est enregistré avec le client. Renvoie à date_dim.",
+      "label" : "Première livraison",
+      "name" : "first_shipto_date_sk"
+    }, {
+      "column" : "c_last_name",
+      "comment" : "Nom de famille du client.",
+      "label" : "Nom de famille",
+      "name" : "last_name"
+    }, {
+      "column" : "c_last_review_date_sk",
+      "comment" : "Jour du dernier avis du client. Renvoie à date_dim.",
+      "label" : "Dernier avis",
+      "name" : "last_review_date_sk"
+    }, {
+      "column" : "c_login",
+      "comment" : "Identifiant de connexion du client ; vide pour tous les clients du jeu de données.",
+      "label" : "Identifiant de connexion",
+      "name" : "login"
+    }, {
+      "column" : "c_preferred_cust_flag",
+      "comment" : "Y si le client est un client privilégié, sinon N.",
+      "label" : "Client privilégié",
+      "name" : "preferred_cust_flag"
+    }, {
+      "column" : "c_salutation",
+      "comment" : "Civilité : Mr., Mrs., Ms., Miss, Dr. ou Sir.",
+      "label" : "Civilité",
+      "name" : "salutation"
+    } ],
+    "comment" : "Une personne qui achète.",
+    "description" : "Une ligne par personne, avec nom, date de naissance et coordonnées. L'adresse, le profil client et le profil du foyer sont ici ceux d'aujourd'hui ; ceux du moment d'un achat se trouvent sur la vente.",
+    "label" : "Client",
+    "name" : "customer",
+    "table" : "customer"
+  }, {
+    "attributes" : [ {
+      "column" : "ca_address_id",
+      "comment" : "Code de 16 caractères qui désigne la ligne ; chaque ligne a le sien.",
+      "label" : "Code de l'adresse",
+      "name" : "address_id"
+    }, {
+      "column" : "ca_address_sk",
+      "comment" : "Clé de la ligne ; les autres tables s'en servent pour la désigner.",
+      "label" : "Clé de l'adresse",
+      "name" : "address_sk"
+    }, {
+      "column" : "ca_city",
+      "comment" : "Ville de l'adresse.",
+      "label" : "Ville",
+      "name" : "city"
+    }, {
+      "column" : "ca_country",
+      "comment" : "Pays de l'adresse, en toutes lettres : United States.",
+      "label" : "Pays",
+      "name" : "country"
+    }, {
+      "column" : "ca_county",
+      "comment" : "Comté de l'adresse, par exemple Williamson County.",
+      "label" : "Comté",
+      "name" : "county"
+    }, {
+      "column" : "ca_gmt_offset",
+      "comment" : "Différence entre l'heure locale et l'heure de Greenwich en heures, par exemple -5.00 pour la côte est des États-Unis.",
+      "label" : "Décalage horaire",
+      "name" : "gmt_offset"
+    }, {
+      "column" : "ca_location_type",
+      "comment" : "Type de logement à l'adresse : apartment (appartement), condo (copropriété) ou single family (maison individuelle).",
+      "label" : "Type de logement",
+      "name" : "location_type"
+    }, {
+      "column" : "ca_state",
+      "comment" : "État de l'adresse sous forme de code à deux lettres, par exemple TN pour le Tennessee.",
+      "label" : "État",
+      "name" : "state"
+    }, {
+      "column" : "ca_street_name",
+      "comment" : "Nom de la rue, sans son type ni le numéro.",
+      "label" : "Nom de la rue",
+      "name" : "street_name"
+    }, {
+      "column" : "ca_street_number",
+      "comment" : "Numéro de la maison dans la rue.",
+      "label" : "Numéro dans la rue",
+      "name" : "street_number"
+    }, {
+      "column" : "ca_street_type",
+      "comment" : "Type de rue, comme Avenue, Lane ou Boulevard. Un même type peut s'écrire de plusieurs façons, comme Drive et Dr.",
+      "label" : "Type de rue",
+      "name" : "street_type"
+    }, {
+      "column" : "ca_suite_number",
+      "comment" : "Bureau ou appartement dans l'immeuble, par exemple Suite 150.",
+      "label" : "Bureau",
+      "name" : "suite_number"
+    }, {
+      "column" : "ca_zip",
+      "comment" : "Code postal de l'adresse, cinq chiffres sous forme de texte ; les zéros en tête comptent.",
+      "label" : "Code postal",
+      "name" : "zip"
+    } ],
+    "comment" : "Une adresse postale.",
+    "description" : "Une ligne par adresse, et non par personne. Les clients y renvoient, de même que les ventes et les retours pour la facturation, la livraison et le remboursement.",
+    "label" : "Adresse",
+    "name" : "customer_address",
+    "table" : "customer_address"
+  }, {
+    "attributes" : [ {
+      "column" : "cd_credit_rating",
+      "comment" : "Solvabilité : Good (bonne), Low Risk (risque faible), High Risk (risque élevé) ou Unknown (inconnue).",
+      "label" : "Solvabilité",
+      "name" : "credit_rating"
+    }, {
+      "column" : "cd_demo_sk",
+      "comment" : "Clé de la ligne ; les autres tables s'en servent pour la désigner.",
+      "label" : "Clé du profil client",
+      "name" : "demo_sk"
+    }, {
+      "column" : "cd_dep_college_count",
+      "comment" : "Nombre de personnes à charge qui font des études supérieures, de 0 à 6.",
+      "label" : "Personnes à charge étudiantes",
+      "name" : "dep_college_count"
+    }, {
+      "column" : "cd_dep_count",
+      "comment" : "Nombre de personnes à la charge du client, de 0 à 6.",
+      "label" : "Personnes à charge",
+      "name" : "dep_count"
+    }, {
+      "column" : "cd_dep_employed_count",
+      "comment" : "Nombre de personnes à charge qui ont un emploi, de 0 à 6.",
+      "label" : "Personnes à charge en emploi",
+      "name" : "dep_employed_count"
+    }, {
+      "column" : "cd_education_status",
+      "comment" : "Niveau d'études le plus élevé : Primary, Secondary, College, 2 yr Degree, 4 yr Degree, Advanced Degree ou Unknown.",
+      "label" : "Niveau d'études",
+      "name" : "education_status"
+    }, {
+      "column" : "cd_gender",
+      "comment" : "Sexe : M pour masculin, F pour féminin.",
+      "label" : "Sexe",
+      "name" : "gender"
+    }, {
+      "column" : "cd_marital_status",
+      "comment" : "Situation familiale : M marié, S célibataire, D divorcé, W veuf, U inconnue.",
+      "label" : "Situation familiale",
+      "name" : "marital_status"
+    }, {
+      "column" : "cd_purchase_estimate",
+      "comment" : "Achats annuels estimés d'un tel client, de 500 à 10000 par pas de 500.",
+      "label" : "Achats estimés",
+      "name" : "purchase_estimate"
+    } ],
+    "comment" : "Une combinaison de sexe, situation familiale, niveau d'études et autres caractéristiques d'un client.",
+    "description" : "Une ligne par combinaison de sexe, situation familiale, niveau d'études, achats estimés, solvabilité et personnes à charge. De nombreux clients partagent une ligne : c'est un profil et non une personne ; ne comptez donc pas les lignes pour compter les clients.",
+    "label" : "Profil client",
+    "name" : "customer_demographics",
+    "table" : "customer_demographics"
+  }, {
+    "attributes" : [ {
+      "column" : "d_current_day",
+      "comment" : "Y pour le jour que le jeu de données considère comme aujourd'hui ; aucun jour n'est marqué dans ce jeu de données.",
+      "label" : "Aujourd'hui",
+      "name" : "current_day"
+    }, {
+      "column" : "d_current_month",
+      "comment" : "Y pour les jours du mois que le jeu de données considère comme le mois en cours, janvier 2003 ; ce n'est pas le mois d'aujourd'hui.",
+      "label" : "Ce mois-ci",
+      "name" : "current_month"
+    }, {
+      "column" : "d_current_quarter",
+      "comment" : "Y pour les jours du trimestre que le jeu de données considère comme le trimestre en cours, le premier de 2003 ; ce n'est pas le trimestre d'aujourd'hui.",
+      "label" : "Ce trimestre",
+      "name" : "current_quarter"
+    }, {
+      "column" : "d_current_week",
+      "comment" : "Y pour les jours de la semaine que le jeu de données considère comme la semaine en cours ; aucun n'est marqué dans ce jeu de données.",
+      "label" : "Cette semaine",
+      "name" : "current_week"
+    }, {
+      "column" : "d_current_year",
+      "comment" : "Y pour les jours de l'année que le jeu de données considère comme l'année en cours, 2003 ; ce n'est pas l'année d'aujourd'hui.",
+      "label" : "Cette année",
+      "name" : "current_year"
+    }, {
+      "column" : "d_date",
+      "comment" : "Le jour du calendrier.",
+      "label" : "Date",
+      "name" : "date"
+    }, {
+      "column" : "d_date_id",
+      "comment" : "Code de 16 caractères qui désigne la ligne ; chaque ligne a le sien.",
+      "label" : "Code de la date",
+      "name" : "date_id"
+    }, {
+      "column" : "d_date_sk",
+      "comment" : "Clé du jour ; les autres tables s'en servent pour le désigner. Les clés sont des numéros consécutifs ; leur différence est donc un nombre de jours.",
+      "label" : "Clé de la date",
+      "name" : "date_sk"
+    }, {
+      "column" : "d_day_name",
+      "comment" : "Nom du jour de la semaine en anglais, par exemple Monday.",
+      "label" : "Jour de la semaine",
+      "name" : "day_name"
+    }, {
+      "column" : "d_dom",
+      "comment" : "Jour du mois, de 1 à 31.",
+      "label" : "Jour du mois",
+      "name" : "dom"
+    }, {
+      "column" : "d_dow",
+      "comment" : "Jour de la semaine sous forme de nombre, de 0 pour dimanche à 6 pour samedi. Utile pour trier ; day_name contient le nom.",
+      "label" : "Numéro du jour de la semaine",
+      "name" : "dow"
+    }, {
+      "column" : "d_first_dom",
+      "comment" : "Clé de date du premier jour de ce mois.",
+      "label" : "Premier jour du mois (clé)",
+      "name" : "first_dom"
+    }, {
+      "column" : "d_following_holiday",
+      "comment" : "Y si la veille était un jour férié, sinon N.",
+      "label" : "Lendemain de jour férié",
+      "name" : "following_holiday"
+    }, {
+      "column" : "d_fy_quarter_seq",
+      "comment" : "Trimestres fiscaux comptés sur toutes les années ; identique à quarter_seq dans ce jeu de données.",
+      "label" : "Rang du trimestre fiscal",
+      "name" : "fy_quarter_seq"
+    }, {
+      "column" : "d_fy_week_seq",
+      "comment" : "Semaines fiscales comptées sur toutes les années ; identique à week_seq dans ce jeu de données.",
+      "label" : "Rang de la semaine fiscale",
+      "name" : "fy_week_seq"
+    }, {
+      "column" : "d_fy_year",
+      "comment" : "Année fiscale ; identique à l'année civile dans ce jeu de données.",
+      "label" : "Année fiscale",
+      "name" : "fy_year"
+    }, {
+      "column" : "d_holiday",
+      "comment" : "Y si le jour est férié, sinon N.",
+      "label" : "Jour férié",
+      "name" : "holiday"
+    }, {
+      "column" : "d_last_dom",
+      "comment" : "Devrait être la clé de date du dernier jour de ce mois, mais le générateur du jeu de données y met un autre jour. Déduisez plutôt la fin du mois de la date.",
+      "label" : "Dernier jour du mois (clé)",
+      "name" : "last_dom"
+    }, {
+      "column" : "d_month_seq",
+      "comment" : "Mois comptés sur toutes les années depuis janvier 1900, qui vaut 0 ; un numéro différent pour chaque mois, ce qui permet d'ordonner les mois d'une année à l'autre.",
+      "label" : "Rang du mois",
+      "name" : "month_seq"
+    }, {
+      "column" : "d_moy",
+      "comment" : "Mois de l'année, de 1 à 12. Le même numéro désigne ce mois dans toutes les années : utilisez-le avec l'année, ou month_seq, pour distinguer les années.",
+      "label" : "Mois",
+      "name" : "moy"
+    }, {
+      "column" : "d_qoy",
+      "comment" : "Trimestre de l'année, de 1 à 4. Le même numéro désigne ce trimestre dans toutes les années ; quarter_name contient aussi l'année.",
+      "label" : "Trimestre",
+      "name" : "qoy"
+    }, {
+      "column" : "d_quarter_name",
+      "comment" : "Trimestre avec son année, par exemple 2001Q1.",
+      "label" : "Trimestre avec année",
+      "name" : "quarter_name"
+    }, {
+      "column" : "d_quarter_seq",
+      "comment" : "Trimestres comptés sur toutes les années depuis le premier trimestre de 1900, qui vaut 1 ; un numéro différent pour chaque trimestre.",
+      "label" : "Rang du trimestre",
+      "name" : "quarter_seq"
+    }, {
+      "column" : "d_same_day_lq",
+      "comment" : "Clé de date du même jour un trimestre plus tôt.",
+      "label" : "Même jour du trimestre précédent (clé)",
+      "name" : "same_day_lq"
+    }, {
+      "column" : "d_same_day_ly",
+      "comment" : "Clé de date du même jour un an plus tôt.",
+      "label" : "Même jour de l'année précédente (clé)",
+      "name" : "same_day_ly"
+    }, {
+      "column" : "d_week_seq",
+      "comment" : "Semaines comptées sur toutes les années ; un numéro différent pour chaque semaine. Une semaine va ici du mardi au lundi.",
+      "label" : "Rang de la semaine",
+      "name" : "week_seq"
+    }, {
+      "column" : "d_weekend",
+      "comment" : "Y le vendredi et le samedi, sinon N. Dans TPC-DS, ces deux jours forment le week-end, et non samedi et dimanche comme d'habitude : son générateur de données dsdgen les définit ainsi. Pour samedi et dimanche, utilisez day_name.",
+      "label" : "Week-end",
+      "name" : "weekend"
+    }, {
+      "column" : "d_year",
+      "comment" : "Année civile, par exemple 2001.",
+      "label" : "Année",
+      "name" : "year"
+    } ],
+    "comment" : "Un jour du calendrier.",
+    "description" : "Une ligne par jour de 1900 à 2100, avec son année, son trimestre, son mois, sa semaine et son jour de la semaine. Le week-end est ici le vendredi et le samedi. Les ventes et les retours y renvoient, certains dans plusieurs rôles comme vente, expédition et retour. Les ventes du jeu de données vont de 1998 aux premiers jours de 2003.",
+    "label" : "Calendrier",
+    "name" : "date_dim",
+    "table" : "date_dim"
+  }, {
+    "attributes" : [ {
+      "column" : "hd_buy_potential",
+      "comment" : "Potentiel d'achat du foyer sous forme de tranche : 0-500, 501-1000, 1001-5000, 5001-10000, >10000 ou Unknown (inconnu).",
+      "label" : "Potentiel d'achat",
+      "name" : "buy_potential"
+    }, {
+      "column" : "hd_demo_sk",
+      "comment" : "Clé de la ligne ; les autres tables s'en servent pour la désigner.",
+      "label" : "Clé du profil du foyer",
+      "name" : "demo_sk"
+    }, {
+      "column" : "hd_dep_count",
+      "comment" : "Nombre de personnes à charge dans le foyer, de 0 à 9.",
+      "label" : "Personnes à charge",
+      "name" : "dep_count"
+    }, {
+      "column" : "hd_income_band_sk",
+      "comment" : "Tranche dans laquelle se situe le revenu du foyer. Renvoie à income_band.",
+      "label" : "Tranche de revenu",
+      "name" : "income_band_sk"
+    }, {
+      "column" : "hd_vehicle_count",
+      "comment" : "Nombre de véhicules du foyer, de 0 à 4 ; -1 signifie inconnu.",
+      "label" : "Véhicules",
+      "name" : "vehicle_count"
+    } ],
+    "comment" : "Une combinaison de tranche de revenu, potentiel d'achat et autres caractéristiques d'un foyer.",
+    "description" : "Une ligne par combinaison de tranche de revenu, potentiel d'achat, nombre de personnes à charge et nombre de véhicules. De nombreux foyers partagent une ligne : c'est un profil et non un foyer.",
+    "label" : "Profil du foyer",
+    "name" : "household_demographics",
+    "table" : "household_demographics"
+  }, {
+    "attributes" : [ {
+      "column" : "ib_income_band_sk",
+      "comment" : "Clé de la ligne ; les autres tables s'en servent pour la désigner.",
+      "label" : "Clé de la tranche de revenu",
+      "name" : "income_band_sk"
+    }, {
+      "column" : "ib_lower_bound",
+      "comment" : "Plus petit revenu de la tranche, inclus.",
+      "label" : "Revenu à partir de",
+      "name" : "lower_bound"
+    }, {
+      "column" : "ib_upper_bound",
+      "comment" : "Plus grand revenu de la tranche, inclus.",
+      "label" : "Revenu jusqu'à",
+      "name" : "upper_bound"
+    } ],
+    "comment" : "Une tranche de revenu.",
+    "description" : "Vingt tranches de 10 000 chacune, de 0 à 200 000. Le profil du foyer renvoie à l'une d'elles.",
+    "label" : "Tranche de revenu",
+    "name" : "income_band",
+    "table" : "income_band"
+  }, {
+    "attributes" : [ {
+      "column" : "inv_date_sk",
+      "comment" : "Jour où le stock a été compté. Renvoie à date_dim.",
+      "label" : "Date d'inventaire",
+      "name" : "date_sk"
+    }, {
+      "column" : "inv_item_sk",
+      "comment" : "Article qui a été compté. Renvoie à item.",
+      "label" : "Article",
+      "name" : "item_sk"
+    }, {
+      "column" : "inv_quantity_on_hand",
+      "comment" : "Unités de l'article dans l'entrepôt ce jour-là. C'est un niveau de stock : ne l'additionnez pas sur plusieurs jours.",
+      "label" : "Unités en stock",
+      "name" : "quantity_on_hand"
+    }, {
+      "column" : "inv_warehouse_sk",
+      "comment" : "Entrepôt dans lequel le stock a été compté. Renvoie à warehouse.",
+      "label" : "Entrepôt",
+      "name" : "warehouse_sk"
+    } ],
+    "comment" : "Stock d'un article dans un entrepôt un jour donné.",
+    "description" : "Une ligne par article, entrepôt et jour d'inventaire. Le stock est compté toutes les quelques semaines, pas tous les jours ; cherchez donc les jours disponibles. C'est un niveau : comparez des jours ou faites-en la moyenne, mais ne les additionnez pas.",
+    "label" : "Stock",
+    "name" : "inventory",
+    "table" : "inventory"
+  }, {
+    "attributes" : [ {
+      "column" : "i_brand",
+      "comment" : "Nom de la marque, par exemple exportischolar #2.",
+      "label" : "Marque",
+      "name" : "brand"
+    }, {
+      "column" : "i_brand_id",
+      "comment" : "Numéro de la marque.",
+      "label" : "Numéro de marque",
+      "name" : "brand_id"
+    }, {
+      "column" : "i_category",
+      "comment" : "Catégorie de l'article, le niveau supérieur de l'assortiment : Books, Children, Electronics, Home, Jewelry, Men, Music, Shoes, Sports ou Women.",
+      "label" : "Catégorie",
+      "name" : "category"
+    }, {
+      "column" : "i_category_id",
+      "comment" : "Numéro de la catégorie, de 1 à 10.",
+      "label" : "Numéro de catégorie",
+      "name" : "category_id"
+    }, {
+      "column" : "i_class",
+      "comment" : "Classe de l'article dans sa catégorie, par exemple pop ou country dans Music.",
+      "label" : "Classe",
+      "name" : "class"
+    }, {
+      "column" : "i_class_id",
+      "comment" : "Numéro de la classe dans sa catégorie ; le même numéro désigne une autre classe dans une autre catégorie.",
+      "label" : "Numéro de classe",
+      "name" : "class_id"
+    }, {
+      "column" : "i_color",
+      "comment" : "Couleur de l'article, en minuscules, par exemple almond ou yellow.",
+      "label" : "Couleur",
+      "name" : "color"
+    }, {
+      "column" : "i_container",
+      "comment" : "Contenant dans lequel l'article est emballé ; Unknown pour tous les articles du jeu de données.",
+      "label" : "Conditionnement",
+      "name" : "container"
+    }, {
+      "column" : "i_current_price",
+      "comment" : "Prix catalogue actuel d'une unité. Le prix au moment d'une vente se trouve sur la vente.",
+      "label" : "Prix actuel",
+      "name" : "current_price"
+    }, {
+      "column" : "i_formulation",
+      "comment" : "Formule de l'article, un code inventé.",
+      "label" : "Formule",
+      "name" : "formulation"
+    }, {
+      "column" : "i_item_desc",
+      "comment" : "Description de l'article, un texte libre.",
+      "label" : "Description de l'article",
+      "name" : "item_desc"
+    }, {
+      "column" : "i_item_id",
+      "comment" : "Code qui reste le même pour toutes les versions de la ligne. Comptez ses valeurs distinctes pour compter les choses plutôt que les versions.",
+      "label" : "Code de l'article",
+      "name" : "item_id"
+    }, {
+      "column" : "i_item_sk",
+      "comment" : "Clé de cette version de la ligne ; les autres tables s'en servent pour désigner la ligne. Une nouvelle version reçoit une nouvelle clé.",
+      "label" : "Clé de l'article",
+      "name" : "item_sk"
+    }, {
+      "column" : "i_manager_id",
+      "comment" : "Numéro de la personne responsable de l'article.",
+      "label" : "Numéro du responsable",
+      "name" : "manager_id"
+    }, {
+      "column" : "i_manufact",
+      "comment" : "Nom du fabricant.",
+      "label" : "Fabricant",
+      "name" : "manufact"
+    }, {
+      "column" : "i_manufact_id",
+      "comment" : "Numéro du fabricant.",
+      "label" : "Numéro de fabricant",
+      "name" : "manufact_id"
+    }, {
+      "column" : "i_product_name",
+      "comment" : "Nom du produit.",
+      "label" : "Nom du produit",
+      "name" : "product_name"
+    }, {
+      "column" : "i_rec_end_date",
+      "comment" : "Dernier jour de validité de cette version de la ligne ; vide pour la version actuelle.",
+      "label" : "Valable jusqu'au",
+      "name" : "rec_end_date"
+    }, {
+      "column" : "i_rec_start_date",
+      "comment" : "Premier jour de validité de cette version de la ligne.",
+      "label" : "Valable à partir du",
+      "name" : "rec_start_date"
+    }, {
+      "column" : "i_size",
+      "comment" : "Taille de l'article : petite, small, medium, large, extra large, economy ou N/A.",
+      "label" : "Taille",
+      "name" : "size"
+    }, {
+      "column" : "i_units",
+      "comment" : "Unité dans laquelle l'article est vendu, par exemple Box ou Dozen.",
+      "label" : "Unité de mesure",
+      "name" : "units"
+    }, {
+      "column" : "i_wholesale_cost",
+      "comment" : "Prix que l'entreprise paie actuellement pour une unité. Le coût au moment d'une vente se trouve sur la vente.",
+      "label" : "Coût d'achat",
+      "name" : "wholesale_cost"
+    } ],
+    "comment" : "Un produit vendu.",
+    "description" : "Une ligne par version d'un produit : item_id reste le même d'une version à l'autre, rec_start_date et rec_end_date délimitent chacune. L'assortiment est organisé par catégorie, classe et marque.",
+    "label" : "Article",
+    "name" : "item",
+    "table" : "item"
+  }, {
+    "attributes" : [ {
+      "column" : "p_channel_catalog",
+      "comment" : "Y si la promotion a eu lieu dans le catalogue, sinon N ; N pour toutes les promotions du jeu de données.",
+      "label" : "Dans le catalogue",
+      "name" : "channel_catalog"
+    }, {
+      "column" : "p_channel_demo",
+      "comment" : "Y si la promotion a eu lieu sous forme de démonstration, sinon N ; N pour toutes les promotions du jeu de données.",
+      "label" : "En démonstration",
+      "name" : "channel_demo"
+    }, {
+      "column" : "p_channel_details",
+      "comment" : "Détails sur le déroulement de la promotion, un texte libre.",
+      "label" : "Détails des canaux",
+      "name" : "channel_details"
+    }, {
+      "column" : "p_channel_dmail",
+      "comment" : "Y si la promotion a été envoyée par courrier, sinon N. C'est le seul canal utilisé dans ce jeu de données.",
+      "label" : "Par courrier",
+      "name" : "channel_dmail"
+    }, {
+      "column" : "p_channel_email",
+      "comment" : "Y si la promotion a été envoyée par e-mail, sinon N ; N pour toutes les promotions du jeu de données.",
+      "label" : "Par e-mail",
+      "name" : "channel_email"
+    }, {
+      "column" : "p_channel_event",
+      "comment" : "Y si la promotion a eu lieu lors d'un événement, sinon N ; N pour toutes les promotions du jeu de données.",
+      "label" : "Lors d'un événement",
+      "name" : "channel_event"
+    }, {
+      "column" : "p_channel_press",
+      "comment" : "Y si la promotion a paru dans la presse, sinon N ; N pour toutes les promotions du jeu de données.",
+      "label" : "Dans la presse",
+      "name" : "channel_press"
+    }, {
+      "column" : "p_channel_radio",
+      "comment" : "Y si la promotion est passée à la radio, sinon N ; N pour toutes les promotions du jeu de données.",
+      "label" : "À la radio",
+      "name" : "channel_radio"
+    }, {
+      "column" : "p_channel_tv",
+      "comment" : "Y si la promotion est passée à la télévision, sinon N ; N pour toutes les promotions du jeu de données.",
+      "label" : "À la télévision",
+      "name" : "channel_tv"
+    }, {
+      "column" : "p_cost",
+      "comment" : "Ce que la promotion a coûté ; 1000.00 pour toutes les promotions du jeu de données.",
+      "label" : "Coût",
+      "name" : "cost"
+    }, {
+      "column" : "p_discount_active",
+      "comment" : "Y si la remise de la promotion est active, sinon N ; N pour toutes les promotions du jeu de données.",
+      "label" : "Remise active",
+      "name" : "discount_active"
+    }, {
+      "column" : "p_end_date_sk",
+      "comment" : "Dernier jour de la promotion. Renvoie à date_dim.",
+      "label" : "Date de fin",
+      "name" : "end_date_sk"
+    }, {
+      "column" : "p_item_sk",
+      "comment" : "Article mis en avant par la promotion. Renvoie à item.",
+      "label" : "Article en promotion",
+      "name" : "item_sk"
+    }, {
+      "column" : "p_promo_id",
+      "comment" : "Code de 16 caractères qui désigne la ligne ; chaque ligne a le sien.",
+      "label" : "Code de la promotion",
+      "name" : "promo_id"
+    }, {
+      "column" : "p_promo_name",
+      "comment" : "Nom de la promotion. Plusieurs promotions peuvent porter le même nom.",
+      "label" : "Nom de la promotion",
+      "name" : "promo_name"
+    }, {
+      "column" : "p_promo_sk",
+      "comment" : "Clé de la ligne ; les autres tables s'en servent pour la désigner.",
+      "label" : "Clé de la promotion",
+      "name" : "promo_sk"
+    }, {
+      "column" : "p_purpose",
+      "comment" : "Objectif de la promotion ; Unknown pour toutes les promotions du jeu de données.",
+      "label" : "Objectif",
+      "name" : "purpose"
+    }, {
+      "column" : "p_response_target",
+      "comment" : "Réponse visée par la promotion ; 1 pour toutes les promotions du jeu de données.",
+      "label" : "Réponse visée",
+      "name" : "response_target"
+    }, {
+      "column" : "p_start_date_sk",
+      "comment" : "Premier jour de la promotion. Renvoie à date_dim.",
+      "label" : "Date de début",
+      "name" : "start_date_sk"
+    } ],
+    "comment" : "Une promotion ou une campagne publicitaire.",
+    "description" : "Une ligne par promotion, avec l'article mis en avant, sa période, son coût et les canaux de publicité utilisés. Les ventes renvoient à la promotion appliquée.",
+    "label" : "Promotion",
+    "name" : "promotion",
+    "table" : "promotion"
+  }, {
+    "attributes" : [ {
+      "column" : "r_reason_desc",
+      "comment" : "Le motif en toutes lettres, par exemple Package was damaged ou Did not fit. Certains n'ont qu'un numéro, comme reason 23.",
+      "label" : "Motif",
+      "name" : "reason_desc"
+    }, {
+      "column" : "r_reason_id",
+      "comment" : "Code de 16 caractères qui désigne la ligne ; chaque ligne a le sien.",
+      "label" : "Code du motif",
+      "name" : "reason_id"
+    }, {
+      "column" : "r_reason_sk",
+      "comment" : "Clé de la ligne ; les autres tables s'en servent pour la désigner.",
+      "label" : "Clé du motif",
+      "name" : "reason_sk"
+    } ],
+    "comment" : "Un motif de retour.",
+    "description" : "Une ligne par motif de retour de marchandise, par exemple une mauvaise taille ou un emballage abîmé. Les trois sortes de retours y renvoient.",
+    "label" : "Motif du retour",
+    "name" : "reason",
+    "table" : "reason"
+  }, {
+    "attributes" : [ {
+      "column" : "sm_carrier",
+      "comment" : "Société qui transporte la marchandise, en majuscules, par exemple AIRBORNE.",
+      "label" : "Transporteur",
+      "name" : "carrier"
+    }, {
+      "column" : "sm_code",
+      "comment" : "Moyen de transport : AIR (avion), SEA (bateau), SURFACE (route) ou BIKE (vélo).",
+      "label" : "Moyen de transport",
+      "name" : "code"
+    }, {
+      "column" : "sm_contract",
+      "comment" : "Code du contrat avec le transporteur.",
+      "label" : "Contrat",
+      "name" : "contract"
+    }, {
+      "column" : "sm_ship_mode_id",
+      "comment" : "Code de 16 caractères qui désigne la ligne ; chaque ligne a le sien.",
+      "label" : "Code du mode d'expédition",
+      "name" : "ship_mode_id"
+    }, {
+      "column" : "sm_ship_mode_sk",
+      "comment" : "Clé de la ligne ; les autres tables s'en servent pour la désigner.",
+      "label" : "Clé du mode d'expédition",
+      "name" : "ship_mode_sk"
+    }, {
+      "column" : "sm_type",
+      "comment" : "Rapidité d'expédition de la marchandise : REGULAR, EXPRESS, TWO DAY, NEXT DAY, OVERNIGHT ou LIBRARY.",
+      "label" : "Rapidité",
+      "name" : "type"
+    } ],
+    "comment" : "Une façon d'expédier.",
+    "description" : "Une ligne par façon d'expédier : rapidité, moyen de transport, transporteur et contrat. Les ventes du catalogue, les ventes web et les retours du catalogue y renvoient.",
+    "label" : "Mode d'expédition",
+    "name" : "ship_mode",
+    "table" : "ship_mode"
+  }, {
+    "attributes" : [ {
+      "column" : "s_city",
+      "comment" : "Ville de l'adresse.",
+      "label" : "Ville",
+      "name" : "city"
+    }, {
+      "column" : "s_closed_date_sk",
+      "comment" : "Jour de fermeture ; vide tant que l'établissement est ouvert. Renvoie à date_dim.",
+      "label" : "Date de fermeture",
+      "name" : "closed_date_sk"
+    }, {
+      "column" : "s_company_id",
+      "comment" : "Numéro de la société de rattachement.",
+      "label" : "Numéro de société",
+      "name" : "company_id"
+    }, {
+      "column" : "s_company_name",
+      "comment" : "Nom de la société de rattachement.",
+      "label" : "Nom de la société",
+      "name" : "company_name"
+    }, {
+      "column" : "s_country",
+      "comment" : "Pays de l'adresse, en toutes lettres : United States.",
+      "label" : "Pays",
+      "name" : "country"
+    }, {
+      "column" : "s_county",
+      "comment" : "Comté de l'adresse, par exemple Williamson County.",
+      "label" : "Comté",
+      "name" : "county"
+    }, {
+      "column" : "s_division_id",
+      "comment" : "Numéro de la division de rattachement.",
+      "label" : "Numéro de division",
+      "name" : "division_id"
+    }, {
+      "column" : "s_division_name",
+      "comment" : "Nom de la division de rattachement.",
+      "label" : "Nom de la division",
+      "name" : "division_name"
+    }, {
+      "column" : "s_floor_space",
+      "comment" : "Surface du magasin en pieds carrés.",
+      "label" : "Surface",
+      "name" : "floor_space"
+    }, {
+      "column" : "s_geography_class",
+      "comment" : "Classe de la zone où se trouve le magasin ; Unknown pour tous les magasins du jeu de données.",
+      "label" : "Classe géographique",
+      "name" : "geography_class"
+    }, {
+      "column" : "s_gmt_offset",
+      "comment" : "Différence entre l'heure locale et l'heure de Greenwich en heures, par exemple -5.00 pour la côte est des États-Unis.",
+      "label" : "Décalage horaire",
+      "name" : "gmt_offset"
+    }, {
+      "column" : "s_hours",
+      "comment" : "Horaires d'ouverture sous forme de texte, par exemple 8AM-4PM.",
+      "label" : "Horaires d'ouverture",
+      "name" : "hours"
+    }, {
+      "column" : "s_manager",
+      "comment" : "Nom de la personne qui dirige l'établissement.",
+      "label" : "Responsable",
+      "name" : "manager"
+    }, {
+      "column" : "s_market_desc",
+      "comment" : "Description du marché, un texte libre.",
+      "label" : "Description du marché",
+      "name" : "market_desc"
+    }, {
+      "column" : "s_market_id",
+      "comment" : "Numéro du marché de rattachement.",
+      "label" : "Numéro de marché",
+      "name" : "market_id"
+    }, {
+      "column" : "s_market_manager",
+      "comment" : "Nom de la personne responsable de son marché.",
+      "label" : "Responsable du marché",
+      "name" : "market_manager"
+    }, {
+      "column" : "s_number_employees",
+      "comment" : "Nombre de personnes qui travaillent dans le magasin.",
+      "label" : "Employés",
+      "name" : "number_employees"
+    }, {
+      "column" : "s_rec_end_date",
+      "comment" : "Dernier jour de validité de cette version de la ligne ; vide pour la version actuelle.",
+      "label" : "Valable jusqu'au",
+      "name" : "rec_end_date"
+    }, {
+      "column" : "s_rec_start_date",
+      "comment" : "Premier jour de validité de cette version de la ligne.",
+      "label" : "Valable à partir du",
+      "name" : "rec_start_date"
+    }, {
+      "column" : "s_state",
+      "comment" : "État de l'adresse sous forme de code à deux lettres, par exemple TN pour le Tennessee.",
+      "label" : "État",
+      "name" : "state"
+    }, {
+      "column" : "s_store_id",
+      "comment" : "Code qui reste le même pour toutes les versions de la ligne. Comptez ses valeurs distinctes pour compter les choses plutôt que les versions.",
+      "label" : "Code du magasin",
+      "name" : "store_id"
+    }, {
+      "column" : "s_store_name",
+      "comment" : "Nom du magasin. Plusieurs magasins peuvent porter le même nom ; le code du magasin les distingue.",
+      "label" : "Nom du magasin",
+      "name" : "store_name"
+    }, {
+      "column" : "s_store_sk",
+      "comment" : "Clé de cette version de la ligne ; les autres tables s'en servent pour désigner la ligne. Une nouvelle version reçoit une nouvelle clé.",
+      "label" : "Clé du magasin",
+      "name" : "store_sk"
+    }, {
+      "column" : "s_street_name",
+      "comment" : "Nom de la rue, sans son type ni le numéro.",
+      "label" : "Nom de la rue",
+      "name" : "street_name"
+    }, {
+      "column" : "s_street_number",
+      "comment" : "Numéro de la maison dans la rue.",
+      "label" : "Numéro dans la rue",
+      "name" : "street_number"
+    }, {
+      "column" : "s_street_type",
+      "comment" : "Type de rue, comme Avenue, Lane ou Boulevard. Un même type peut s'écrire de plusieurs façons, comme Drive et Dr.",
+      "label" : "Type de rue",
+      "name" : "street_type"
+    }, {
+      "column" : "s_suite_number",
+      "comment" : "Bureau ou appartement dans l'immeuble, par exemple Suite 150.",
+      "label" : "Bureau",
+      "name" : "suite_number"
+    }, {
+      "column" : "s_tax_percentage",
+      "comment" : "Taux de taxe de vente sous forme de fraction : 0.08 signifie 8 pour cent.",
+      "label" : "Taux de taxe de vente",
+      "name" : "tax_percentage"
+    }, {
+      "column" : "s_zip",
+      "comment" : "Code postal de l'adresse, cinq chiffres sous forme de texte ; les zéros en tête comptent.",
+      "label" : "Code postal",
+      "name" : "zip"
+    } ],
+    "comment" : "Un magasin physique.",
+    "description" : "Une ligne par version d'un magasin : store_id reste le même d'une version à l'autre, rec_start_date et rec_end_date délimitent chacune. Avec son nom, son responsable, sa taille, son marché, son adresse et son taux de taxe.",
+    "label" : "Magasin",
+    "name" : "store",
+    "table" : "store"
+  }, {
+    "attributes" : [ {
+      "column" : "sr_addr_sk",
+      "comment" : "Adresse du client à ce moment-là ; son adresse actuelle se trouve avec le client. Renvoie à customer_address.",
+      "label" : "Adresse",
+      "name" : "addr_sk"
+    }, {
+      "column" : "sr_cdemo_sk",
+      "comment" : "Profil du client à ce moment-là : sexe, situation familiale, niveau d'études, etc. Renvoie à customer_demographics.",
+      "label" : "Profil client",
+      "name" : "cdemo_sk"
+    }, {
+      "column" : "sr_customer_sk",
+      "comment" : "Client qui a rapporté la marchandise ; pas toujours celui qui l'a achetée. Renvoie à customer.",
+      "label" : "Client",
+      "name" : "customer_sk"
+    }, {
+      "column" : "sr_fee",
+      "comment" : "Frais de traitement du retour.",
+      "label" : "Frais de retour",
+      "name" : "fee"
+    }, {
+      "column" : "sr_hdemo_sk",
+      "comment" : "Profil du foyer du client à ce moment-là : revenu, potentiel d'achat, véhicules. Renvoie à household_demographics.",
+      "label" : "Profil du foyer",
+      "name" : "hdemo_sk"
+    }, {
+      "column" : "sr_item_sk",
+      "comment" : "Article concerné par la ligne. Renvoie à item.",
+      "label" : "Article",
+      "name" : "item_sk"
+    }, {
+      "column" : "sr_net_loss",
+      "comment" : "Ce que le retour a coûté à l'entreprise : frais de réexpédition, taxe et frais de traitement. Le remboursement lui-même n'est pas compris.",
+      "label" : "Perte nette",
+      "name" : "net_loss"
+    }, {
+      "column" : "sr_reason_sk",
+      "comment" : "Motif pour lequel la marchandise a été retournée. Renvoie à reason.",
+      "label" : "Motif du retour",
+      "name" : "reason_sk"
+    }, {
+      "column" : "sr_refunded_cash",
+      "comment" : "Partie du remboursement versée en espèces.",
+      "label" : "Remboursé en espèces",
+      "name" : "refunded_cash"
+    }, {
+      "column" : "sr_return_amt",
+      "comment" : "Montant remboursé pour les unités, hors taxe : espèces, carte et avoir réunis.",
+      "label" : "Remboursement",
+      "name" : "return_amt"
+    }, {
+      "column" : "sr_return_amt_inc_tax",
+      "comment" : "Remboursement plus la taxe correspondante.",
+      "label" : "Remboursement avec taxe",
+      "name" : "return_amt_inc_tax"
+    }, {
+      "column" : "sr_return_quantity",
+      "comment" : "Unités retournées sur cette ligne.",
+      "label" : "Unités retournées",
+      "name" : "return_quantity"
+    }, {
+      "column" : "sr_return_ship_cost",
+      "comment" : "Ce que le renvoi de la marchandise a coûté.",
+      "label" : "Frais de réexpédition",
+      "name" : "return_ship_cost"
+    }, {
+      "column" : "sr_return_tax",
+      "comment" : "Taxe de vente sur le remboursement.",
+      "label" : "Taxe remboursée",
+      "name" : "return_tax"
+    }, {
+      "column" : "sr_return_time_sk",
+      "comment" : "Heure à laquelle la marchandise est revenue. Renvoie à time_dim.",
+      "label" : "Heure du retour",
+      "name" : "return_time_sk"
+    }, {
+      "column" : "sr_returned_date_sk",
+      "comment" : "Jour où la marchandise est revenue. Renvoie à date_dim.",
+      "label" : "Date du retour",
+      "name" : "returned_date_sk"
+    }, {
+      "column" : "sr_reversed_charge",
+      "comment" : "Partie du remboursement recréditée sur la carte du client.",
+      "label" : "Remboursé sur la carte",
+      "name" : "reversed_charge"
+    }, {
+      "column" : "sr_store_credit",
+      "comment" : "Partie du remboursement accordée comme avoir pour un autre achat.",
+      "label" : "Remboursé en avoir",
+      "name" : "store_credit"
+    }, {
+      "column" : "sr_store_sk",
+      "comment" : "Magasin auquel la ligne appartient. Renvoie à store.",
+      "label" : "Magasin",
+      "name" : "store_sk"
+    }, {
+      "column" : "sr_ticket_number",
+      "comment" : "Numéro du ticket de caisse ; les lignes d'un même achat le partagent. Avec l'article, il identifie la ligne.",
+      "label" : "Numéro de ticket",
+      "name" : "ticket_number"
+    } ],
+    "comment" : "Un article retourné dans un magasin.",
+    "description" : "Une ligne par article retourné, avec le remboursement et ce que le retour a coûté, pour toute la ligne. Elle correspond à la ligne de store_sales qui a le même article et le même numéro de ticket.",
+    "label" : "Retours en magasin",
+    "name" : "store_returns",
+    "table" : "store_returns"
+  }, {
+    "attributes" : [ {
+      "column" : "ss_addr_sk",
+      "comment" : "Adresse du client à ce moment-là ; son adresse actuelle se trouve avec le client. Renvoie à customer_address.",
+      "label" : "Adresse",
+      "name" : "addr_sk"
+    }, {
+      "column" : "ss_cdemo_sk",
+      "comment" : "Profil du client à ce moment-là : sexe, situation familiale, niveau d'études, etc. Renvoie à customer_demographics.",
+      "label" : "Profil client",
+      "name" : "cdemo_sk"
+    }, {
+      "column" : "ss_coupon_amt",
+      "comment" : "Valeur des bons de réduction utilisés sur la ligne.",
+      "label" : "Bons de réduction",
+      "name" : "coupon_amt"
+    }, {
+      "column" : "ss_customer_sk",
+      "comment" : "Client qui a acheté ; vide s'il n'est pas connu. Renvoie à customer.",
+      "label" : "Client",
+      "name" : "customer_sk"
+    }, {
+      "column" : "ss_ext_discount_amt",
+      "comment" : "Remise sur la ligne telle que le jeu de données l'enregistre pour les magasins : la valeur des bons de réduction, identique à coupon_amt. La différence entre prix catalogue et prix de vente est ext_list_price moins ext_sales_price.",
+      "label" : "Remise de la ligne",
+      "name" : "ext_discount_amt"
+    }, {
+      "column" : "ss_ext_list_price",
+      "comment" : "Prix catalogue unitaire multiplié par le nombre d'unités : la valeur avant toute remise.",
+      "label" : "Prix catalogue de la ligne",
+      "name" : "ext_list_price"
+    }, {
+      "column" : "ss_ext_sales_price",
+      "comment" : "Prix de vente unitaire multiplié par le nombre d'unités : après remise, avant bons de réduction, taxe et expédition.",
+      "label" : "Prix de vente de la ligne",
+      "name" : "ext_sales_price"
+    }, {
+      "column" : "ss_ext_tax",
+      "comment" : "Taxe de vente sur la ligne.",
+      "label" : "Taxe de la ligne",
+      "name" : "ext_tax"
+    }, {
+      "column" : "ss_ext_wholesale_cost",
+      "comment" : "Coût d'achat unitaire multiplié par le nombre d'unités.",
+      "label" : "Coût d'achat de la ligne",
+      "name" : "ext_wholesale_cost"
+    }, {
+      "column" : "ss_hdemo_sk",
+      "comment" : "Profil du foyer du client à ce moment-là : revenu, potentiel d'achat, véhicules. Renvoie à household_demographics.",
+      "label" : "Profil du foyer",
+      "name" : "hdemo_sk"
+    }, {
+      "column" : "ss_item_sk",
+      "comment" : "Article concerné par la ligne. Renvoie à item.",
+      "label" : "Article",
+      "name" : "item_sk"
+    }, {
+      "column" : "ss_list_price",
+      "comment" : "Prix d'une unité avant toute remise.",
+      "label" : "Prix catalogue unitaire",
+      "name" : "list_price"
+    }, {
+      "column" : "ss_net_paid",
+      "comment" : "Ce que le client a payé pour la ligne : prix de vente multiplié par le nombre d'unités, moins les bons de réduction, hors taxe et expédition.",
+      "label" : "Montant payé",
+      "name" : "net_paid"
+    }, {
+      "column" : "ss_net_paid_inc_tax",
+      "comment" : "Montant payé plus taxe.",
+      "label" : "Payé avec taxe",
+      "name" : "net_paid_inc_tax"
+    }, {
+      "column" : "ss_net_profit",
+      "comment" : "Bénéfice sur la ligne : montant payé moins le coût d'achat de la ligne. Négatif en cas de perte.",
+      "label" : "Bénéfice net",
+      "name" : "net_profit"
+    }, {
+      "column" : "ss_promo_sk",
+      "comment" : "Promotion appliquée à la vente. Renvoie à promotion.",
+      "label" : "Promotion",
+      "name" : "promo_sk"
+    }, {
+      "column" : "ss_quantity",
+      "comment" : "Unités vendues sur cette ligne.",
+      "label" : "Unités vendues",
+      "name" : "quantity"
+    }, {
+      "column" : "ss_sales_price",
+      "comment" : "Prix d'une unité après remise, avant bons de réduction.",
+      "label" : "Prix de vente unitaire",
+      "name" : "sales_price"
+    }, {
+      "column" : "ss_sold_date_sk",
+      "comment" : "Jour de la vente. Renvoie à date_dim.",
+      "label" : "Date de vente",
+      "name" : "sold_date_sk"
+    }, {
+      "column" : "ss_sold_time_sk",
+      "comment" : "Heure de la vente. Renvoie à time_dim.",
+      "label" : "Heure de vente",
+      "name" : "sold_time_sk"
+    }, {
+      "column" : "ss_store_sk",
+      "comment" : "Magasin auquel la ligne appartient. Renvoie à store.",
+      "label" : "Magasin",
+      "name" : "store_sk"
+    }, {
+      "column" : "ss_ticket_number",
+      "comment" : "Numéro du ticket de caisse ; les lignes d'un même achat le partagent. Avec l'article, il identifie la ligne.",
+      "label" : "Numéro de ticket",
+      "name" : "ticket_number"
+    }, {
+      "column" : "ss_wholesale_cost",
+      "comment" : "Ce qu'une unité a coûté à l'entreprise au moment de la vente.",
+      "label" : "Coût d'achat unitaire",
+      "name" : "wholesale_cost"
+    } ],
+    "comment" : "Un article vendu en magasin.",
+    "description" : "Une ligne par article d'un ticket de caisse ; les lignes d'un même achat partagent le numéro de ticket. list_price, sales_price et wholesale_cost sont des valeurs unitaires ; les colonnes qui commencent par ext_ ou net_ valent pour toute la ligne.",
+    "label" : "Ventes en magasin",
+    "name" : "store_sales",
+    "table" : "store_sales"
+  }, {
+    "attributes" : [ {
+      "column" : "t_am_pm",
+      "comment" : "Moitié de la journée : AM jusqu'à midi, PM ensuite.",
+      "label" : "AM ou PM",
+      "name" : "am_pm"
+    }, {
+      "column" : "t_hour",
+      "comment" : "Heure de la journée, de 0 à 23.",
+      "label" : "Heure",
+      "name" : "hour"
+    }, {
+      "column" : "t_meal_time",
+      "comment" : "Repas auquel l'heure correspond : breakfast (petit-déjeuner, 6 à 9 heures), lunch (déjeuner, 12 à 14) ou dinner (dîner, 17 à 19), chaque fois jusqu'à la fin de la dernière heure ; vide le reste du temps.",
+      "label" : "Repas",
+      "name" : "meal_time"
+    }, {
+      "column" : "t_minute",
+      "comment" : "Minute de l'heure, de 0 à 59.",
+      "label" : "Minute",
+      "name" : "minute"
+    }, {
+      "column" : "t_second",
+      "comment" : "Seconde de la minute, de 0 à 59.",
+      "label" : "Seconde",
+      "name" : "second"
+    }, {
+      "column" : "t_shift",
+      "comment" : "Équipe de travail : first (première, 7 à 14 heures), second (deuxième, 15 à 22) ou third (troisième, 23 à 6), chaque fois jusqu'à la fin de la dernière heure.",
+      "label" : "Équipe",
+      "name" : "shift"
+    }, {
+      "column" : "t_sub_shift",
+      "comment" : "Partie de la journée : morning (matin, 6 à 11 heures), afternoon (après-midi, 12 à 16), evening (soir, 17 à 23) ou night (nuit, 0 à 5), chaque fois jusqu'à la fin de la dernière heure.",
+      "label" : "Partie de la journée",
+      "name" : "sub_shift"
+    }, {
+      "column" : "t_time",
+      "comment" : "Secondes depuis minuit, de 0 à 86399.",
+      "label" : "Secondes depuis minuit",
+      "name" : "time"
+    }, {
+      "column" : "t_time_id",
+      "comment" : "Code de 16 caractères qui désigne la ligne ; chaque ligne a le sien.",
+      "label" : "Code de l'heure",
+      "name" : "time_id"
+    }, {
+      "column" : "t_time_sk",
+      "comment" : "Clé de la ligne ; les autres tables s'en servent pour la désigner.",
+      "label" : "Clé de l'heure",
+      "name" : "time_sk"
+    } ],
+    "comment" : "Une seconde de la journée.",
+    "description" : "Une ligne par seconde d'une journée, avec son heure, sa minute, son équipe, sa partie de la journée et son repas. Les ventes et les retours y renvoient pour leur heure.",
+    "label" : "Heure de la journée",
+    "name" : "time_dim",
+    "table" : "time_dim"
+  }, {
+    "attributes" : [ {
+      "column" : "w_city",
+      "comment" : "Ville de l'adresse.",
+      "label" : "Ville",
+      "name" : "city"
+    }, {
+      "column" : "w_country",
+      "comment" : "Pays de l'adresse, en toutes lettres : United States.",
+      "label" : "Pays",
+      "name" : "country"
+    }, {
+      "column" : "w_county",
+      "comment" : "Comté de l'adresse, par exemple Williamson County.",
+      "label" : "Comté",
+      "name" : "county"
+    }, {
+      "column" : "w_gmt_offset",
+      "comment" : "Différence entre l'heure locale et l'heure de Greenwich en heures, par exemple -5.00 pour la côte est des États-Unis.",
+      "label" : "Décalage horaire",
+      "name" : "gmt_offset"
+    }, {
+      "column" : "w_state",
+      "comment" : "État de l'adresse sous forme de code à deux lettres, par exemple TN pour le Tennessee.",
+      "label" : "État",
+      "name" : "state"
+    }, {
+      "column" : "w_street_name",
+      "comment" : "Nom de la rue, sans son type ni le numéro.",
+      "label" : "Nom de la rue",
+      "name" : "street_name"
+    }, {
+      "column" : "w_street_number",
+      "comment" : "Numéro de la maison dans la rue.",
+      "label" : "Numéro dans la rue",
+      "name" : "street_number"
+    }, {
+      "column" : "w_street_type",
+      "comment" : "Type de rue, comme Avenue, Lane ou Boulevard. Un même type peut s'écrire de plusieurs façons, comme Drive et Dr.",
+      "label" : "Type de rue",
+      "name" : "street_type"
+    }, {
+      "column" : "w_suite_number",
+      "comment" : "Bureau ou appartement dans l'immeuble, par exemple Suite 150.",
+      "label" : "Bureau",
+      "name" : "suite_number"
+    }, {
+      "column" : "w_warehouse_id",
+      "comment" : "Code de 16 caractères qui désigne la ligne ; chaque ligne a le sien.",
+      "label" : "Code de l'entrepôt",
+      "name" : "warehouse_id"
+    }, {
+      "column" : "w_warehouse_name",
+      "comment" : "Nom de l'entrepôt.",
+      "label" : "Nom de l'entrepôt",
+      "name" : "warehouse_name"
+    }, {
+      "column" : "w_warehouse_sk",
+      "comment" : "Clé de la ligne ; les autres tables s'en servent pour la désigner.",
+      "label" : "Clé de l'entrepôt",
+      "name" : "warehouse_sk"
+    }, {
+      "column" : "w_warehouse_sq_ft",
+      "comment" : "Surface de l'entrepôt en pieds carrés.",
+      "label" : "Surface",
+      "name" : "warehouse_sq_ft"
+    }, {
+      "column" : "w_zip",
+      "comment" : "Code postal de l'adresse, cinq chiffres sous forme de texte ; les zéros en tête comptent.",
+      "label" : "Code postal",
+      "name" : "zip"
+    } ],
+    "comment" : "Un entrepôt.",
+    "description" : "Une ligne par entrepôt, avec sa taille et son adresse. Le stock est compté par entrepôt, et les commandes sur catalogue et sur le web sont expédiées depuis un entrepôt.",
+    "label" : "Entrepôt",
+    "name" : "warehouse",
+    "table" : "warehouse"
+  }, {
+    "attributes" : [ {
+      "column" : "wp_access_date_sk",
+      "comment" : "Jour où la page a été ouverte pour la dernière fois. Renvoie à date_dim.",
+      "label" : "Dernier accès",
+      "name" : "access_date_sk"
+    }, {
+      "column" : "wp_autogen_flag",
+      "comment" : "Y si la page est générée automatiquement, sinon N.",
+      "label" : "Page générée",
+      "name" : "autogen_flag"
+    }, {
+      "column" : "wp_char_count",
+      "comment" : "Nombre de caractères sur la page.",
+      "label" : "Caractères",
+      "name" : "char_count"
+    }, {
+      "column" : "wp_creation_date_sk",
+      "comment" : "Jour où la page a été créée. Renvoie à date_dim.",
+      "label" : "Date de création",
+      "name" : "creation_date_sk"
+    }, {
+      "column" : "wp_customer_sk",
+      "comment" : "Client à qui la page appartient ; vide pour une page qui n'appartient à personne en particulier. Renvoie à customer.",
+      "label" : "Client",
+      "name" : "customer_sk"
+    }, {
+      "column" : "wp_image_count",
+      "comment" : "Nombre d'images sur la page.",
+      "label" : "Images",
+      "name" : "image_count"
+    }, {
+      "column" : "wp_link_count",
+      "comment" : "Nombre de liens sur la page.",
+      "label" : "Liens",
+      "name" : "link_count"
+    }, {
+      "column" : "wp_max_ad_count",
+      "comment" : "Plus grand nombre de publicités affichées par la page.",
+      "label" : "Maximum de publicités",
+      "name" : "max_ad_count"
+    }, {
+      "column" : "wp_rec_end_date",
+      "comment" : "Dernier jour de validité de cette version de la ligne ; vide pour la version actuelle.",
+      "label" : "Valable jusqu'au",
+      "name" : "rec_end_date"
+    }, {
+      "column" : "wp_rec_start_date",
+      "comment" : "Premier jour de validité de cette version de la ligne.",
+      "label" : "Valable à partir du",
+      "name" : "rec_start_date"
+    }, {
+      "column" : "wp_type",
+      "comment" : "Type de la page : welcome, general, order, feedback, ad, protected ou dynamic.",
+      "label" : "Type de page",
+      "name" : "type"
+    }, {
+      "column" : "wp_url",
+      "comment" : "Adresse Internet (URL) de la page ; la même pour toutes les pages du jeu de données.",
+      "label" : "Adresse de la page",
+      "name" : "url"
+    }, {
+      "column" : "wp_web_page_id",
+      "comment" : "Code qui reste le même pour toutes les versions de la ligne. Comptez ses valeurs distinctes pour compter les choses plutôt que les versions.",
+      "label" : "Code de la page web",
+      "name" : "web_page_id"
+    }, {
+      "column" : "wp_web_page_sk",
+      "comment" : "Clé de cette version de la ligne ; les autres tables s'en servent pour désigner la ligne. Une nouvelle version reçoit une nouvelle clé.",
+      "label" : "Clé de la page web",
+      "name" : "web_page_sk"
+    } ],
+    "comment" : "Une page d'un site web.",
+    "description" : "Une ligne par version d'une page : web_page_id reste le même d'une version à l'autre, rec_start_date et rec_end_date délimitent chacune. Avec son type et son contenu. Les ventes et les retours web renvoient à la page.",
+    "label" : "Page web",
+    "name" : "web_page",
+    "table" : "web_page"
+  }, {
+    "attributes" : [ {
+      "column" : "wr_account_credit",
+      "comment" : "Partie du remboursement créditée sur le compte du client.",
+      "label" : "Remboursé sur le compte",
+      "name" : "account_credit"
+    }, {
+      "column" : "wr_fee",
+      "comment" : "Frais de traitement du retour.",
+      "label" : "Frais de retour",
+      "name" : "fee"
+    }, {
+      "column" : "wr_item_sk",
+      "comment" : "Article concerné par la ligne. Renvoie à item.",
+      "label" : "Article",
+      "name" : "item_sk"
+    }, {
+      "column" : "wr_net_loss",
+      "comment" : "Ce que le retour a coûté à l'entreprise : frais de réexpédition, taxe et frais de traitement. Le remboursement lui-même n'est pas compris.",
+      "label" : "Perte nette",
+      "name" : "net_loss"
+    }, {
+      "column" : "wr_order_number",
+      "comment" : "Numéro de la commande ; les lignes d'une même commande le partagent. Avec l'article, il identifie la ligne.",
+      "label" : "Numéro de commande",
+      "name" : "order_number"
+    }, {
+      "column" : "wr_reason_sk",
+      "comment" : "Motif pour lequel la marchandise a été retournée. Renvoie à reason.",
+      "label" : "Motif du retour",
+      "name" : "reason_sk"
+    }, {
+      "column" : "wr_refunded_addr_sk",
+      "comment" : "Adresse du client qui a récupéré l'argent. Renvoie à customer_address.",
+      "label" : "Adresse du client remboursé",
+      "name" : "refunded_addr_sk"
+    }, {
+      "column" : "wr_refunded_cash",
+      "comment" : "Partie du remboursement versée en espèces.",
+      "label" : "Remboursé en espèces",
+      "name" : "refunded_cash"
+    }, {
+      "column" : "wr_refunded_cdemo_sk",
+      "comment" : "Profil du client qui a récupéré l'argent : sexe, situation familiale, niveau d'études, etc. Renvoie à customer_demographics.",
+      "label" : "Profil du client remboursé",
+      "name" : "refunded_cdemo_sk"
+    }, {
+      "column" : "wr_refunded_customer_sk",
+      "comment" : "Client qui a récupéré l'argent. Renvoie à customer.",
+      "label" : "Client remboursé",
+      "name" : "refunded_customer_sk"
+    }, {
+      "column" : "wr_refunded_hdemo_sk",
+      "comment" : "Foyer du client qui a récupéré l'argent : revenu, potentiel d'achat, véhicules. Renvoie à household_demographics.",
+      "label" : "Foyer du client remboursé",
+      "name" : "refunded_hdemo_sk"
+    }, {
+      "column" : "wr_return_amt",
+      "comment" : "Montant remboursé pour les unités, hors taxe : espèces, carte et avoir réunis.",
+      "label" : "Remboursement",
+      "name" : "return_amt"
+    }, {
+      "column" : "wr_return_amt_inc_tax",
+      "comment" : "Remboursement plus la taxe correspondante.",
+      "label" : "Remboursement avec taxe",
+      "name" : "return_amt_inc_tax"
+    }, {
+      "column" : "wr_return_quantity",
+      "comment" : "Unités retournées sur cette ligne.",
+      "label" : "Unités retournées",
+      "name" : "return_quantity"
+    }, {
+      "column" : "wr_return_ship_cost",
+      "comment" : "Ce que le renvoi de la marchandise a coûté.",
+      "label" : "Frais de réexpédition",
+      "name" : "return_ship_cost"
+    }, {
+      "column" : "wr_return_tax",
+      "comment" : "Taxe de vente sur le remboursement.",
+      "label" : "Taxe remboursée",
+      "name" : "return_tax"
+    }, {
+      "column" : "wr_returned_date_sk",
+      "comment" : "Jour où la marchandise est revenue. Renvoie à date_dim.",
+      "label" : "Date du retour",
+      "name" : "returned_date_sk"
+    }, {
+      "column" : "wr_returned_time_sk",
+      "comment" : "Heure à laquelle la marchandise est revenue. Renvoie à time_dim.",
+      "label" : "Heure du retour",
+      "name" : "returned_time_sk"
+    }, {
+      "column" : "wr_returning_addr_sk",
+      "comment" : "Adresse du client qui a renvoyé la marchandise. Renvoie à customer_address.",
+      "label" : "Adresse du client qui retourne",
+      "name" : "returning_addr_sk"
+    }, {
+      "column" : "wr_returning_cdemo_sk",
+      "comment" : "Profil du client qui a renvoyé la marchandise : sexe, situation familiale, niveau d'études, etc. Renvoie à customer_demographics.",
+      "label" : "Profil du client qui retourne",
+      "name" : "returning_cdemo_sk"
+    }, {
+      "column" : "wr_returning_customer_sk",
+      "comment" : "Client qui a renvoyé la marchandise ; souvent un autre que le client remboursé. Renvoie à customer.",
+      "label" : "Client qui retourne",
+      "name" : "returning_customer_sk"
+    }, {
+      "column" : "wr_returning_hdemo_sk",
+      "comment" : "Foyer du client qui a renvoyé la marchandise : revenu, potentiel d'achat, véhicules. Renvoie à household_demographics.",
+      "label" : "Foyer du client qui retourne",
+      "name" : "returning_hdemo_sk"
+    }, {
+      "column" : "wr_reversed_charge",
+      "comment" : "Partie du remboursement recréditée sur la carte du client.",
+      "label" : "Remboursé sur la carte",
+      "name" : "reversed_charge"
+    }, {
+      "column" : "wr_web_page_sk",
+      "comment" : "Page web sur laquelle l'article a été commandé. Renvoie à web_page.",
+      "label" : "Page web",
+      "name" : "web_page_sk"
+    } ],
+    "comment" : "Un article retourné d'une commande web.",
+    "description" : "Une ligne par article retourné d'une commande web, avec le remboursement et ce que le retour a coûté. Elle correspond à la ligne de web_sales qui a le même article et le même numéro de commande. Le client remboursé a récupéré l'argent, le client qui retourne a renvoyé la marchandise ; ce sont souvent deux personnes différentes.",
+    "label" : "Retours web",
+    "name" : "web_returns",
+    "table" : "web_returns"
+  }, {
+    "attributes" : [ {
+      "column" : "ws_bill_addr_sk",
+      "comment" : "Adresse à laquelle la facture est envoyée. Renvoie à customer_address.",
+      "label" : "Adresse de facturation",
+      "name" : "bill_addr_sk"
+    }, {
+      "column" : "ws_bill_cdemo_sk",
+      "comment" : "Profil du client qui reçoit la facture : sexe, situation familiale, niveau d'études, etc. Renvoie à customer_demographics.",
+      "label" : "Profil du client facturé",
+      "name" : "bill_cdemo_sk"
+    }, {
+      "column" : "ws_bill_customer_sk",
+      "comment" : "Client qui reçoit la facture ; c'est lui qu'on entend d'habitude par client d'une commande. Renvoie à customer.",
+      "label" : "Client facturé",
+      "name" : "bill_customer_sk"
+    }, {
+      "column" : "ws_bill_hdemo_sk",
+      "comment" : "Foyer du client qui reçoit la facture : revenu, potentiel d'achat, véhicules. Renvoie à household_demographics.",
+      "label" : "Foyer du client facturé",
+      "name" : "bill_hdemo_sk"
+    }, {
+      "column" : "ws_coupon_amt",
+      "comment" : "Valeur des bons de réduction utilisés sur la ligne.",
+      "label" : "Bons de réduction",
+      "name" : "coupon_amt"
+    }, {
+      "column" : "ws_ext_discount_amt",
+      "comment" : "Remise sur la ligne : prix catalogue moins prix de vente, multiplié par le nombre d'unités.",
+      "label" : "Remise de la ligne",
+      "name" : "ext_discount_amt"
+    }, {
+      "column" : "ws_ext_list_price",
+      "comment" : "Prix catalogue unitaire multiplié par le nombre d'unités : la valeur avant toute remise.",
+      "label" : "Prix catalogue de la ligne",
+      "name" : "ext_list_price"
+    }, {
+      "column" : "ws_ext_sales_price",
+      "comment" : "Prix de vente unitaire multiplié par le nombre d'unités : après remise, avant bons de réduction, taxe et expédition.",
+      "label" : "Prix de vente de la ligne",
+      "name" : "ext_sales_price"
+    }, {
+      "column" : "ws_ext_ship_cost",
+      "comment" : "Ce que l'expédition de la ligne a coûté.",
+      "label" : "Frais d'expédition de la ligne",
+      "name" : "ext_ship_cost"
+    }, {
+      "column" : "ws_ext_tax",
+      "comment" : "Taxe de vente sur la ligne.",
+      "label" : "Taxe de la ligne",
+      "name" : "ext_tax"
+    }, {
+      "column" : "ws_ext_wholesale_cost",
+      "comment" : "Coût d'achat unitaire multiplié par le nombre d'unités.",
+      "label" : "Coût d'achat de la ligne",
+      "name" : "ext_wholesale_cost"
+    }, {
+      "column" : "ws_item_sk",
+      "comment" : "Article concerné par la ligne. Renvoie à item.",
+      "label" : "Article",
+      "name" : "item_sk"
+    }, {
+      "column" : "ws_list_price",
+      "comment" : "Prix d'une unité avant toute remise.",
+      "label" : "Prix catalogue unitaire",
+      "name" : "list_price"
+    }, {
+      "column" : "ws_net_paid",
+      "comment" : "Ce que le client a payé pour la ligne : prix de vente multiplié par le nombre d'unités, moins les bons de réduction, hors taxe et expédition.",
+      "label" : "Montant payé",
+      "name" : "net_paid"
+    }, {
+      "column" : "ws_net_paid_inc_ship",
+      "comment" : "Montant payé plus frais d'expédition, hors taxe.",
+      "label" : "Payé avec expédition",
+      "name" : "net_paid_inc_ship"
+    }, {
+      "column" : "ws_net_paid_inc_ship_tax",
+      "comment" : "Montant payé plus frais d'expédition et taxe.",
+      "label" : "Payé avec expédition et taxe",
+      "name" : "net_paid_inc_ship_tax"
+    }, {
+      "column" : "ws_net_paid_inc_tax",
+      "comment" : "Montant payé plus taxe.",
+      "label" : "Payé avec taxe",
+      "name" : "net_paid_inc_tax"
+    }, {
+      "column" : "ws_net_profit",
+      "comment" : "Bénéfice sur la ligne : montant payé moins le coût d'achat de la ligne. Négatif en cas de perte.",
+      "label" : "Bénéfice net",
+      "name" : "net_profit"
+    }, {
+      "column" : "ws_order_number",
+      "comment" : "Numéro de la commande ; les lignes d'une même commande le partagent. Avec l'article, il identifie la ligne.",
+      "label" : "Numéro de commande",
+      "name" : "order_number"
+    }, {
+      "column" : "ws_promo_sk",
+      "comment" : "Promotion appliquée à la vente. Renvoie à promotion.",
+      "label" : "Promotion",
+      "name" : "promo_sk"
+    }, {
+      "column" : "ws_quantity",
+      "comment" : "Unités vendues sur cette ligne.",
+      "label" : "Unités vendues",
+      "name" : "quantity"
+    }, {
+      "column" : "ws_sales_price",
+      "comment" : "Prix d'une unité après remise, avant bons de réduction.",
+      "label" : "Prix de vente unitaire",
+      "name" : "sales_price"
+    }, {
+      "column" : "ws_ship_addr_sk",
+      "comment" : "Adresse à laquelle la marchandise est envoyée. Renvoie à customer_address.",
+      "label" : "Adresse de livraison",
+      "name" : "ship_addr_sk"
+    }, {
+      "column" : "ws_ship_cdemo_sk",
+      "comment" : "Profil du client à qui la marchandise est envoyée : sexe, situation familiale, niveau d'études, etc. Renvoie à customer_demographics.",
+      "label" : "Profil du client destinataire",
+      "name" : "ship_cdemo_sk"
+    }, {
+      "column" : "ws_ship_customer_sk",
+      "comment" : "Client à qui la marchandise est envoyée ; souvent, mais pas toujours, le client facturé. Renvoie à customer.",
+      "label" : "Client destinataire",
+      "name" : "ship_customer_sk"
+    }, {
+      "column" : "ws_ship_date_sk",
+      "comment" : "Jour où la marchandise a été expédiée. Renvoie à date_dim.",
+      "label" : "Date d'expédition",
+      "name" : "ship_date_sk"
+    }, {
+      "column" : "ws_ship_hdemo_sk",
+      "comment" : "Foyer du client à qui la marchandise est envoyée : revenu, potentiel d'achat, véhicules. Renvoie à household_demographics.",
+      "label" : "Foyer du client destinataire",
+      "name" : "ship_hdemo_sk"
+    }, {
+      "column" : "ws_ship_mode_sk",
+      "comment" : "Comment la marchandise a été expédiée. Renvoie à ship_mode.",
+      "label" : "Mode d'expédition",
+      "name" : "ship_mode_sk"
+    }, {
+      "column" : "ws_sold_date_sk",
+      "comment" : "Jour de la vente. Renvoie à date_dim.",
+      "label" : "Date de vente",
+      "name" : "sold_date_sk"
+    }, {
+      "column" : "ws_sold_time_sk",
+      "comment" : "Heure de la vente. Renvoie à time_dim.",
+      "label" : "Heure de vente",
+      "name" : "sold_time_sk"
+    }, {
+      "column" : "ws_warehouse_sk",
+      "comment" : "Entrepôt depuis lequel la marchandise a été expédiée. Renvoie à warehouse.",
+      "label" : "Entrepôt",
+      "name" : "warehouse_sk"
+    }, {
+      "column" : "ws_web_page_sk",
+      "comment" : "Page web sur laquelle l'article a été commandé. Renvoie à web_page.",
+      "label" : "Page web",
+      "name" : "web_page_sk"
+    }, {
+      "column" : "ws_web_site_sk",
+      "comment" : "Site web sur lequel la commande a été passée. Renvoie à web_site.",
+      "label" : "Site web",
+      "name" : "web_site_sk"
+    }, {
+      "column" : "ws_wholesale_cost",
+      "comment" : "Ce qu'une unité a coûté à l'entreprise au moment de la vente.",
+      "label" : "Coût d'achat unitaire",
+      "name" : "wholesale_cost"
+    } ],
+    "comment" : "Un article vendu par un site web.",
+    "description" : "Une ligne par article d'une commande web ; les lignes d'une même commande partagent le numéro de commande. Comme dans catalog_sales, client, profil, foyer et adresse existent chacun deux fois : avec bill_ et avec ship_.",
+    "label" : "Ventes web",
+    "name" : "web_sales",
+    "table" : "web_sales"
+  }, {
+    "attributes" : [ {
+      "column" : "web_city",
+      "comment" : "Ville de l'adresse.",
+      "label" : "Ville",
+      "name" : "city"
+    }, {
+      "column" : "web_class",
+      "comment" : "Classe du site web ; Unknown pour tous les sites du jeu de données.",
+      "label" : "Classe",
+      "name" : "class"
+    }, {
+      "column" : "web_close_date_sk",
+      "comment" : "Jour de fermeture du site web ; vide tant qu'il est ouvert. Renvoie à date_dim.",
+      "label" : "Date de fermeture",
+      "name" : "close_date_sk"
+    }, {
+      "column" : "web_company_id",
+      "comment" : "Numéro de la société de rattachement.",
+      "label" : "Numéro de société",
+      "name" : "company_id"
+    }, {
+      "column" : "web_company_name",
+      "comment" : "Nom de la société de rattachement.",
+      "label" : "Nom de la société",
+      "name" : "company_name"
+    }, {
+      "column" : "web_country",
+      "comment" : "Pays de l'adresse, en toutes lettres : United States.",
+      "label" : "Pays",
+      "name" : "country"
+    }, {
+      "column" : "web_county",
+      "comment" : "Comté de l'adresse, par exemple Williamson County.",
+      "label" : "Comté",
+      "name" : "county"
+    }, {
+      "column" : "web_gmt_offset",
+      "comment" : "Différence entre l'heure locale et l'heure de Greenwich en heures, par exemple -5.00 pour la côte est des États-Unis.",
+      "label" : "Décalage horaire",
+      "name" : "gmt_offset"
+    }, {
+      "column" : "web_manager",
+      "comment" : "Nom de la personne qui dirige l'établissement.",
+      "label" : "Responsable",
+      "name" : "manager"
+    }, {
+      "column" : "web_market_manager",
+      "comment" : "Nom de la personne responsable de son marché.",
+      "label" : "Responsable du marché",
+      "name" : "market_manager"
+    }, {
+      "column" : "web_mkt_class",
+      "comment" : "Classe du marché, un texte libre sans liste fixe de valeurs.",
+      "label" : "Classe de marché",
+      "name" : "mkt_class"
+    }, {
+      "column" : "web_mkt_desc",
+      "comment" : "Description du marché, un texte libre.",
+      "label" : "Description du marché",
+      "name" : "mkt_desc"
+    }, {
+      "column" : "web_mkt_id",
+      "comment" : "Numéro du marché de rattachement.",
+      "label" : "Numéro de marché",
+      "name" : "mkt_id"
+    }, {
+      "column" : "web_name",
+      "comment" : "Nom du site web, par exemple site_0.",
+      "label" : "Nom",
+      "name" : "name"
+    }, {
+      "column" : "web_open_date_sk",
+      "comment" : "Jour d'ouverture. Renvoie à date_dim.",
+      "label" : "Date d'ouverture",
+      "name" : "open_date_sk"
+    }, {
+      "column" : "web_rec_end_date",
+      "comment" : "Dernier jour de validité de cette version de la ligne ; vide pour la version actuelle.",
+      "label" : "Valable jusqu'au",
+      "name" : "rec_end_date"
+    }, {
+      "column" : "web_rec_start_date",
+      "comment" : "Premier jour de validité de cette version de la ligne.",
+      "label" : "Valable à partir du",
+      "name" : "rec_start_date"
+    }, {
+      "column" : "web_site_id",
+      "comment" : "Code qui reste le même pour toutes les versions de la ligne. Comptez ses valeurs distinctes pour compter les choses plutôt que les versions.",
+      "label" : "Code du site web",
+      "name" : "site_id"
+    }, {
+      "column" : "web_site_sk",
+      "comment" : "Clé de cette version de la ligne ; les autres tables s'en servent pour désigner la ligne. Une nouvelle version reçoit une nouvelle clé.",
+      "label" : "Clé du site web",
+      "name" : "site_sk"
+    }, {
+      "column" : "web_state",
+      "comment" : "État de l'adresse sous forme de code à deux lettres, par exemple TN pour le Tennessee.",
+      "label" : "État",
+      "name" : "state"
+    }, {
+      "column" : "web_street_name",
+      "comment" : "Nom de la rue, sans son type ni le numéro.",
+      "label" : "Nom de la rue",
+      "name" : "street_name"
+    }, {
+      "column" : "web_street_number",
+      "comment" : "Numéro de la maison dans la rue.",
+      "label" : "Numéro dans la rue",
+      "name" : "street_number"
+    }, {
+      "column" : "web_street_type",
+      "comment" : "Type de rue, comme Avenue, Lane ou Boulevard. Un même type peut s'écrire de plusieurs façons, comme Drive et Dr.",
+      "label" : "Type de rue",
+      "name" : "street_type"
+    }, {
+      "column" : "web_suite_number",
+      "comment" : "Bureau ou appartement dans l'immeuble, par exemple Suite 150.",
+      "label" : "Bureau",
+      "name" : "suite_number"
+    }, {
+      "column" : "web_tax_percentage",
+      "comment" : "Taux de taxe de vente sous forme de fraction : 0.08 signifie 8 pour cent.",
+      "label" : "Taux de taxe de vente",
+      "name" : "tax_percentage"
+    }, {
+      "column" : "web_zip",
+      "comment" : "Code postal de l'adresse, cinq chiffres sous forme de texte ; les zéros en tête comptent.",
+      "label" : "Code postal",
+      "name" : "zip"
+    } ],
+    "comment" : "Un site web qui vend.",
+    "description" : "Une ligne par version d'un site web : site_id reste le même d'une version à l'autre, rec_start_date et rec_end_date délimitent chacune. Les ventes web renvoient au site sur lequel la commande a été passée.",
+    "label" : "Site web",
+    "name" : "web_site",
+    "table" : "web_site"
+  } ],
+  "label" : "tpcds",
+  "links" : [ {
+    "comment" : "Jour de fermeture ; vide tant que l'établissement est ouvert.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "date de fermeture",
+    "name" : "same_closed_date",
+    "relations" : [ "fk_call_center_cc_closed_date_sk", "fk_store_s_closed_date_sk" ]
+  }, {
+    "comment" : "Jour d'ouverture.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "date d'ouverture",
+    "name" : "same_open_date",
+    "relations" : [ "fk_call_center_cc_open_date_sk", "fk_web_site_web_open_date_sk" ]
+  }, {
+    "comment" : "Dernier jour de validité de la page de catalogue ou de la promotion.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "date de fin",
+    "name" : "same_end_date",
+    "relations" : [ "fk_catalog_page_cp_end_date_sk", "fk_promotion_p_end_date_sk" ]
+  }, {
+    "comment" : "Premier jour de validité de la page de catalogue ou de la promotion.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "date de début",
+    "name" : "same_start_date",
+    "relations" : [ "fk_catalog_page_cp_start_date_sk", "fk_promotion_p_start_date_sk" ]
+  }, {
+    "comment" : "La vente à laquelle un retour appartient : même article et même numéro de ticket ou de commande.",
+    "description" : "Mène d'un retour à la vente à laquelle il appartient, par l'article et par le numéro de ticket ou de commande.",
+    "label" : "vente",
+    "name" : "same_sale",
+    "relations" : [ "fk_catalog_returns_catalog_sales", "fk_store_returns_store_sales", "fk_web_returns_web_sales" ]
+  }, {
+    "comment" : "Centre d'appels qui a pris la commande.",
+    "description" : "Mène à call_center par la clé étrangère du même rôle.",
+    "label" : "centre d'appels",
+    "name" : "same_call_center",
+    "relations" : [ "fk_catalog_returns_cr_call_center_sk", "fk_catalog_sales_cs_call_center_sk" ]
+  }, {
+    "comment" : "Page de catalogue depuis laquelle l'article a été commandé.",
+    "description" : "Mène à catalog_page par la clé étrangère du même rôle.",
+    "label" : "page de catalogue",
+    "name" : "same_catalog_page",
+    "relations" : [ "fk_catalog_returns_cr_catalog_page_sk", "fk_catalog_sales_cs_catalog_page_sk" ]
+  }, {
+    "comment" : "L'article de la vente, du retour, de l'inventaire ou de la promotion.",
+    "description" : "Mène à item par la clé étrangère du même rôle.",
+    "label" : "article",
+    "name" : "same_item",
+    "relations" : [ "fk_catalog_returns_cr_item_sk", "fk_catalog_sales_cs_item_sk", "fk_inventory_inv_item_sk", "fk_promotion_p_item_sk", "fk_store_returns_sr_item_sk", "fk_store_sales_ss_item_sk", "fk_web_returns_wr_item_sk", "fk_web_sales_ws_item_sk" ]
+  }, {
+    "comment" : "Motif pour lequel la marchandise a été retournée.",
+    "description" : "Mène à reason par la clé étrangère du même rôle.",
+    "label" : "motif du retour",
+    "name" : "same_reason",
+    "relations" : [ "fk_catalog_returns_cr_reason_sk", "fk_store_returns_sr_reason_sk", "fk_web_returns_wr_reason_sk" ]
+  }, {
+    "comment" : "Adresse du client qui a récupéré l'argent.",
+    "description" : "Mène à customer_address par la clé étrangère du même rôle.",
+    "label" : "adresse du client remboursé",
+    "name" : "same_refunded_addr",
+    "relations" : [ "fk_catalog_returns_cr_refunded_addr_sk", "fk_web_returns_wr_refunded_addr_sk" ]
+  }, {
+    "comment" : "Profil du client qui a récupéré l'argent : sexe, situation familiale, niveau d'études, etc.",
+    "description" : "Mène à customer_demographics par la clé étrangère du même rôle.",
+    "label" : "profil du client remboursé",
+    "name" : "same_refunded_cdemo",
+    "relations" : [ "fk_catalog_returns_cr_refunded_cdemo_sk", "fk_web_returns_wr_refunded_cdemo_sk" ]
+  }, {
+    "comment" : "Client qui a récupéré l'argent.",
+    "description" : "Mène à customer par la clé étrangère du même rôle.",
+    "label" : "client remboursé",
+    "name" : "same_refunded_customer",
+    "relations" : [ "fk_catalog_returns_cr_refunded_customer_sk", "fk_web_returns_wr_refunded_customer_sk" ]
+  }, {
+    "comment" : "Foyer du client qui a récupéré l'argent : revenu, potentiel d'achat, véhicules.",
+    "description" : "Mène à household_demographics par la clé étrangère du même rôle.",
+    "label" : "foyer du client remboursé",
+    "name" : "same_refunded_hdemo",
+    "relations" : [ "fk_catalog_returns_cr_refunded_hdemo_sk", "fk_web_returns_wr_refunded_hdemo_sk" ]
+  }, {
+    "comment" : "Jour où la marchandise est revenue.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "date du retour",
+    "name" : "same_returned_date",
+    "relations" : [ "fk_catalog_returns_cr_returned_date_sk", "fk_store_returns_sr_returned_date_sk", "fk_web_returns_wr_returned_date_sk" ]
+  }, {
+    "comment" : "Heure à laquelle la marchandise est revenue.",
+    "description" : "Mène à time_dim par la clé étrangère du même rôle.",
+    "label" : "heure du retour",
+    "name" : "same_returned_time",
+    "relations" : [ "fk_catalog_returns_cr_returned_time_sk", "fk_web_returns_wr_returned_time_sk" ]
+  }, {
+    "comment" : "Adresse du client qui a renvoyé la marchandise.",
+    "description" : "Mène à customer_address par la clé étrangère du même rôle.",
+    "label" : "adresse du client qui retourne",
+    "name" : "same_returning_addr",
+    "relations" : [ "fk_catalog_returns_cr_returning_addr_sk", "fk_web_returns_wr_returning_addr_sk" ]
+  }, {
+    "comment" : "Profil du client qui a renvoyé la marchandise : sexe, situation familiale, niveau d'études, etc.",
+    "description" : "Mène à customer_demographics par la clé étrangère du même rôle.",
+    "label" : "profil du client qui retourne",
+    "name" : "same_returning_cdemo",
+    "relations" : [ "fk_catalog_returns_cr_returning_cdemo_sk", "fk_web_returns_wr_returning_cdemo_sk" ]
+  }, {
+    "comment" : "Client qui a renvoyé la marchandise ; souvent un autre que le client remboursé.",
+    "description" : "Mène à customer par la clé étrangère du même rôle.",
+    "label" : "client qui retourne",
+    "name" : "same_returning_customer",
+    "relations" : [ "fk_catalog_returns_cr_returning_customer_sk", "fk_web_returns_wr_returning_customer_sk" ]
+  }, {
+    "comment" : "Foyer du client qui a renvoyé la marchandise : revenu, potentiel d'achat, véhicules.",
+    "description" : "Mène à household_demographics par la clé étrangère du même rôle.",
+    "label" : "foyer du client qui retourne",
+    "name" : "same_returning_hdemo",
+    "relations" : [ "fk_catalog_returns_cr_returning_hdemo_sk", "fk_web_returns_wr_returning_hdemo_sk" ]
+  }, {
+    "comment" : "Comment la marchandise est expédiée, au client ou en retour.",
+    "description" : "Mène à ship_mode par la clé étrangère du même rôle.",
+    "label" : "mode d'expédition",
+    "name" : "same_ship_mode",
+    "relations" : [ "fk_catalog_returns_cr_ship_mode_sk", "fk_catalog_sales_cs_ship_mode_sk", "fk_web_sales_ws_ship_mode_sk" ]
+  }, {
+    "comment" : "L'entrepôt depuis lequel la marchandise est expédiée, où elle revient ou dans lequel elle est comptée.",
+    "description" : "Mène à warehouse par la clé étrangère du même rôle.",
+    "label" : "entrepôt",
+    "name" : "same_warehouse",
+    "relations" : [ "fk_catalog_returns_cr_warehouse_sk", "fk_catalog_sales_cs_warehouse_sk", "fk_inventory_inv_warehouse_sk", "fk_web_sales_ws_warehouse_sk" ]
+  }, {
+    "comment" : "Adresse à laquelle la facture est envoyée.",
+    "description" : "Mène à customer_address par la clé étrangère du même rôle.",
+    "label" : "adresse de facturation",
+    "name" : "same_bill_addr",
+    "relations" : [ "fk_catalog_sales_cs_bill_addr_sk", "fk_web_sales_ws_bill_addr_sk" ]
+  }, {
+    "comment" : "Profil du client qui reçoit la facture : sexe, situation familiale, niveau d'études, etc.",
+    "description" : "Mène à customer_demographics par la clé étrangère du même rôle.",
+    "label" : "profil du client facturé",
+    "name" : "same_bill_cdemo",
+    "relations" : [ "fk_catalog_sales_cs_bill_cdemo_sk", "fk_web_sales_ws_bill_cdemo_sk" ]
+  }, {
+    "comment" : "Client qui reçoit la facture ; c'est lui qu'on entend d'habitude par client d'une commande.",
+    "description" : "Mène à customer par la clé étrangère du même rôle.",
+    "label" : "client facturé",
+    "name" : "same_bill_customer",
+    "relations" : [ "fk_catalog_sales_cs_bill_customer_sk", "fk_web_sales_ws_bill_customer_sk" ]
+  }, {
+    "comment" : "Foyer du client qui reçoit la facture : revenu, potentiel d'achat, véhicules.",
+    "description" : "Mène à household_demographics par la clé étrangère du même rôle.",
+    "label" : "foyer du client facturé",
+    "name" : "same_bill_hdemo",
+    "relations" : [ "fk_catalog_sales_cs_bill_hdemo_sk", "fk_web_sales_ws_bill_hdemo_sk" ]
+  }, {
+    "comment" : "Promotion appliquée à la vente.",
+    "description" : "Mène à promotion par la clé étrangère du même rôle.",
+    "label" : "promotion",
+    "name" : "same_promo",
+    "relations" : [ "fk_catalog_sales_cs_promo_sk", "fk_store_sales_ss_promo_sk", "fk_web_sales_ws_promo_sk" ]
+  }, {
+    "comment" : "Adresse à laquelle la marchandise est envoyée.",
+    "description" : "Mène à customer_address par la clé étrangère du même rôle.",
+    "label" : "adresse de livraison",
+    "name" : "same_ship_addr",
+    "relations" : [ "fk_catalog_sales_cs_ship_addr_sk", "fk_web_sales_ws_ship_addr_sk" ]
+  }, {
+    "comment" : "Profil du client à qui la marchandise est envoyée : sexe, situation familiale, niveau d'études, etc.",
+    "description" : "Mène à customer_demographics par la clé étrangère du même rôle.",
+    "label" : "profil du client destinataire",
+    "name" : "same_ship_cdemo",
+    "relations" : [ "fk_catalog_sales_cs_ship_cdemo_sk", "fk_web_sales_ws_ship_cdemo_sk" ]
+  }, {
+    "comment" : "Client à qui la marchandise est envoyée ; souvent, mais pas toujours, le client facturé.",
+    "description" : "Mène à customer par la clé étrangère du même rôle.",
+    "label" : "client destinataire",
+    "name" : "same_ship_customer",
+    "relations" : [ "fk_catalog_sales_cs_ship_customer_sk", "fk_web_sales_ws_ship_customer_sk" ]
+  }, {
+    "comment" : "Jour où la marchandise a été expédiée.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "date d'expédition",
+    "name" : "same_ship_date",
+    "relations" : [ "fk_catalog_sales_cs_ship_date_sk", "fk_web_sales_ws_ship_date_sk" ]
+  }, {
+    "comment" : "Foyer du client à qui la marchandise est envoyée : revenu, potentiel d'achat, véhicules.",
+    "description" : "Mène à household_demographics par la clé étrangère du même rôle.",
+    "label" : "foyer du client destinataire",
+    "name" : "same_ship_hdemo",
+    "relations" : [ "fk_catalog_sales_cs_ship_hdemo_sk", "fk_web_sales_ws_ship_hdemo_sk" ]
+  }, {
+    "comment" : "Jour de la vente.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "date de vente",
+    "name" : "same_sold_date",
+    "relations" : [ "fk_catalog_sales_cs_sold_date_sk", "fk_store_sales_ss_sold_date_sk", "fk_web_sales_ws_sold_date_sk" ]
+  }, {
+    "comment" : "Heure de la vente.",
+    "description" : "Mène à time_dim par la clé étrangère du même rôle.",
+    "label" : "heure de vente",
+    "name" : "same_sold_time",
+    "relations" : [ "fk_catalog_sales_cs_sold_time_sk", "fk_store_sales_ss_sold_time_sk", "fk_web_sales_ws_sold_time_sk" ]
+  }, {
+    "comment" : "Adresse actuelle du client. L'adresse au moment d'un achat se trouve sur la vente.",
+    "description" : "Mène à customer_address par la clé étrangère du même rôle.",
+    "label" : "adresse actuelle",
+    "name" : "same_current_addr",
+    "relations" : [ "fk_customer_c_current_addr_sk" ]
+  }, {
+    "comment" : "Profil actuel du client : sexe, situation familiale, niveau d'études, etc.",
+    "description" : "Mène à customer_demographics par la clé étrangère du même rôle.",
+    "label" : "profil client actuel",
+    "name" : "same_current_cdemo",
+    "relations" : [ "fk_customer_c_current_cdemo_sk" ]
+  }, {
+    "comment" : "Profil actuel du foyer du client : revenu, potentiel d'achat, véhicules.",
+    "description" : "Mène à household_demographics par la clé étrangère du même rôle.",
+    "label" : "profil actuel du foyer",
+    "name" : "same_current_hdemo",
+    "relations" : [ "fk_customer_c_current_hdemo_sk" ]
+  }, {
+    "comment" : "Jour du premier achat du client, tel qu'il est enregistré avec le client.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "premier achat",
+    "name" : "same_first_sales_date",
+    "relations" : [ "fk_customer_c_first_sales_date_sk" ]
+  }, {
+    "comment" : "Jour de la première livraison au client, tel qu'il est enregistré avec le client.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "première livraison",
+    "name" : "same_first_shipto_date",
+    "relations" : [ "fk_customer_c_first_shipto_date_sk" ]
+  }, {
+    "comment" : "Jour du dernier avis du client.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "dernier avis",
+    "name" : "same_last_review_date",
+    "relations" : [ "fk_customer_c_last_review_date_sk" ]
+  }, {
+    "comment" : "Tranche dans laquelle se situe le revenu du foyer.",
+    "description" : "Mène à income_band par la clé étrangère du même rôle.",
+    "label" : "tranche de revenu",
+    "name" : "same_income_band",
+    "relations" : [ "fk_household_demographics_hd_income_band_sk" ]
+  }, {
+    "comment" : "Jour où le stock a été compté.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "date d'inventaire",
+    "name" : "same_date",
+    "relations" : [ "fk_inventory_inv_date_sk" ]
+  }, {
+    "comment" : "Adresse du client à ce moment-là ; son adresse actuelle se trouve avec le client.",
+    "description" : "Mène à customer_address par la clé étrangère du même rôle.",
+    "label" : "adresse",
+    "name" : "same_addr",
+    "relations" : [ "fk_store_returns_sr_addr_sk", "fk_store_sales_ss_addr_sk" ]
+  }, {
+    "comment" : "Profil du client à ce moment-là : sexe, situation familiale, niveau d'études, etc.",
+    "description" : "Mène à customer_demographics par la clé étrangère du même rôle.",
+    "label" : "profil client",
+    "name" : "same_cdemo",
+    "relations" : [ "fk_store_returns_sr_cdemo_sk", "fk_store_sales_ss_cdemo_sk" ]
+  }, {
+    "comment" : "Le client d'une vente en magasin, d'un retour en magasin ou d'une page web.",
+    "description" : "Mène à customer par la clé étrangère du même rôle.",
+    "label" : "client",
+    "name" : "same_customer",
+    "relations" : [ "fk_store_returns_sr_customer_sk", "fk_store_sales_ss_customer_sk", "fk_web_page_wp_customer_sk" ]
+  }, {
+    "comment" : "Profil du foyer du client à ce moment-là : revenu, potentiel d'achat, véhicules.",
+    "description" : "Mène à household_demographics par la clé étrangère du même rôle.",
+    "label" : "profil du foyer",
+    "name" : "same_hdemo",
+    "relations" : [ "fk_store_returns_sr_hdemo_sk", "fk_store_sales_ss_hdemo_sk" ]
+  }, {
+    "comment" : "Heure à laquelle la marchandise est revenue.",
+    "description" : "Mène à time_dim par la clé étrangère du même rôle.",
+    "label" : "heure du retour",
+    "name" : "same_return_time",
+    "relations" : [ "fk_store_returns_sr_return_time_sk" ]
+  }, {
+    "comment" : "Magasin auquel la ligne appartient.",
+    "description" : "Mène à store par la clé étrangère du même rôle.",
+    "label" : "magasin",
+    "name" : "same_store",
+    "relations" : [ "fk_store_returns_sr_store_sk", "fk_store_sales_ss_store_sk" ]
+  }, {
+    "comment" : "Jour où la page a été ouverte pour la dernière fois.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "dernier accès",
+    "name" : "same_access_date",
+    "relations" : [ "fk_web_page_wp_access_date_sk" ]
+  }, {
+    "comment" : "Jour où la page a été créée.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "date de création",
+    "name" : "same_creation_date",
+    "relations" : [ "fk_web_page_wp_creation_date_sk" ]
+  }, {
+    "comment" : "Page web sur laquelle l'article a été commandé.",
+    "description" : "Mène à web_page par la clé étrangère du même rôle.",
+    "label" : "page web",
+    "name" : "same_web_page",
+    "relations" : [ "fk_web_returns_wr_web_page_sk", "fk_web_sales_ws_web_page_sk" ]
+  }, {
+    "comment" : "Site web sur lequel la commande a été passée.",
+    "description" : "Mène à web_site par la clé étrangère du même rôle.",
+    "label" : "site web",
+    "name" : "same_web_site",
+    "relations" : [ "fk_web_sales_ws_web_site_sk" ]
+  }, {
+    "comment" : "Jour de fermeture du site web ; vide tant qu'il est ouvert.",
+    "description" : "Mène à date_dim par la clé étrangère du même rôle.",
+    "label" : "date de fermeture",
+    "name" : "same_close_date",
+    "relations" : [ "fk_web_site_web_close_date_sk" ]
+  } ],
+  "name" : "tpcds",
+  "notions" : { }
+}

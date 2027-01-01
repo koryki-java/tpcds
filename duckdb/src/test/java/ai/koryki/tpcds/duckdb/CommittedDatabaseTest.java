@@ -130,6 +130,68 @@ class CommittedDatabaseTest {
         assertTrue(orphans.isEmpty(), () -> "relations with orphans: " + orphans);
     }
 
+    /**
+     * A business key says which thing a row is about: the whole key tells the rows apart, and what
+     * orders the versions of a thing has a value, or says what a missing one means.
+     */
+    @Test
+    void everyBusinessKeyHolds() throws SQLException {
+        List<String> wrong = new ArrayList<>();
+        int stated = 0;
+        for (JsonNode table : catalog.get("tables")) {
+            if (!table.has("businessKey")) {
+                continue;
+            }
+            stated++;
+            String name = table.get("name").asString();
+            List<String> key = new ArrayList<>();
+            for (JsonNode k : table.get("businessKey")) {
+                key.add(k.get("column").asString());
+                String empty =
+                        "SELECT count(*) FROM " + name + " WHERE " + key.getLast() + " IS NULL";
+                if (k.has("ordered") && !k.has("nulls") && count(empty) > 0) {
+                    wrong.add(name + ": " + key.getLast() + " may be empty");
+                }
+            }
+            if (repeats(name, key)) {
+                wrong.add(name + ": " + key + " is not unique");
+            }
+        }
+        assertEquals(14, stated);
+        assertTrue(wrong.isEmpty(), () -> "business keys that do not hold: " + wrong);
+    }
+
+    /**
+     * What the catalog calls unique is trusted: a day is shown without its number because of it.
+     */
+    @Test
+    void everyUniqueKeyHolds() throws SQLException {
+        List<String> wrong = new ArrayList<>();
+        int stated = 0;
+        for (JsonNode table : catalog.get("tables")) {
+            for (JsonNode unique : table.path("uniqueKeys")) {
+                stated++;
+                List<String> key = new ArrayList<>();
+                unique.forEach(c -> key.add(c.asString()));
+                if (repeats(table.get("name").asString(), key)) {
+                    wrong.add(table.get("name").asString() + ": " + key);
+                }
+            }
+        }
+        assertTrue(stated > 0);
+        assertTrue(wrong.isEmpty(), () -> "unique keys that repeat: " + wrong);
+    }
+
+    private static boolean repeats(String table, List<String> key) throws SQLException {
+        return count(
+                        "SELECT count(*) FROM (SELECT 1 FROM %s WHERE %s IS NOT NULL GROUP BY %s HAVING count(*) > 1)"
+                                .formatted(
+                                        table,
+                                        String.join(" IS NOT NULL AND ", key),
+                                        String.join(", ", key)))
+                > 0;
+    }
+
     private static List<String> strings(String sql) throws SQLException {
         List<String> values = new ArrayList<>();
         try (Statement s = connection.createStatement();
