@@ -18,7 +18,7 @@ The measures are `catalog/src/main/resources/ai/koryki/duckdb/databases/tpcds/me
 and the two ingredients of its multi-dataset metrics: `customers` (customer) and `total_employees` (store).
 
 The goldens are written and checked by the test `ai.koryki.measure.generator.tpcds.AggRewriterFixturesTest` of
-[koryki-java/measures](https://github.com/koryki-java/measures) (`./gradlew tpcdsTest`; `-Dfixtures.write=true` writes
+[koryki-java/measure](https://github.com/koryki-java/measure) (`./gradlew tpcdsTest`; `-Dfixtures.write=true` writes
 them). `./gradlew :fixture:test` here checks the corpus alone.
 
 ## Questions, one per chart type
@@ -26,7 +26,7 @@ them). `./gradlew :fixture:test` here checks the corpus alone.
 One question in plain English for each chart type of the Financial Times fixtures in
 [koryki-java/visualize](https://github.com/koryki-java/visualize)
 (`fixtures/src/main/resources/ai/koryki/visualize/fixture/ft`), asked of the TPC-DS sample. The sales run from 1998 to
-the first days of 2003; The words are those of the measures in `measures.json`, for store sales: "revenue" is what the customers paid, after
+the first days of 2003. The words are those of the measures in `measures.json`, for store sales: "revenue" is what the customers paid, after
 discounts and before tax (`sum(ss_net_paid)`), not "total sales" (`sum(ss_ext_sales_price)`); "tickets", "units sold",
 "customers" and "products" are the measures of these names. The questions have not yet
 been run through the model.
